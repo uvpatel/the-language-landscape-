@@ -8,73 +8,90 @@ export const termsAndConditions: LegalClause[] = [
   {
     title: "About Us",
     paragraphs: [
-      "The Language Landscapes Inc. (TLL) provides premier language education, cultural immersion courses, examination preparation (including TEF, TCF, and DELF), and corporate linguistic training programs. Our services are accessible through digital platforms and interactive learning environments connecting learners internationally.",
+      "The Language Landscapes Inc. is a language learning institute offering courses, training programs, and educational services across various languages and proficiency levels.",
     ],
   },
   {
     title: "Use of Website",
     paragraphs: [
-      "You may access and use our website and learning resources solely for lawful personal, educational, and professional developmental purposes. You agree not to copy, reverse-engineer, distribute, or disrupt any content, software, or digital infrastructure associated with our domain or academy.",
+      "By using this website, you agree to:",
+    ],
+    list: [
+      "Use it only for lawful purposes.",
+      "Not misuse, copy, or distribute content without permission.",
+      "Provide accurate information when filling forms or registering.",
+      "We reserve the right to restrict or terminate access if misuse is detected.",
     ],
   },
   {
-    title: "Course Enrolment & Access",
+    title: "Course Enrollment & Access",
     paragraphs: [
-      "Enrolment is subject to availability, eligibility verification, and completion of the onboarding process. Course access credentials, batch timings, digital learning materials, and session recordings are strictly personal to the registered learner and may not be shared, transferred, or sub-licensed to any third party.",
+      "Enrollment is confirmed only upon successful payment. Access to course materials is limited to enrolled learners. Course schedules, formats, and trainers are subject to change if necessary.",
     ],
   },
   {
     title: "Fees & Payment",
     paragraphs: [
-      "All course fees must be paid in full prior to course commencement unless an approved structured instalment schedule is agreed in writing. Payments must be processed through authorized financial channels. All listed fees are exclusive of any applicable local transaction taxes or bank conversion charges unless specified otherwise.",
+      "All fees must be paid in full or as per the agreed payment plan. Fees once paid are non-transferable unless explicitly stated. The Language Landscapes Inc. reserves the right to revise pricing at any time.",
     ],
   },
   {
     title: "Cancellation & Refund Policy",
     paragraphs: [
-      "Course cancellations requested prior to the start of the first instructional session may be eligible for a refund minus administrative processing charges. Once course sessions have commenced or customized curriculum materials have been issued, fees are strictly non-refundable. Under exceptional, documented circumstances, batch transfers or credit deferrals may be granted at the sole discretion of TLL management.",
+      "Fees are generally non-refundable once a course has commenced. Requests for cancellation must be made in writing. In exceptional cases, partial refunds or credits may be considered at The Language Landscapes Inc.’s discretion.",
     ],
   },
   {
     title: "Code of Conduct",
     paragraphs: [
-      "We foster a collaborative, inclusive, respectful, and academically rigorous learning environment. Harassment, discrimination, abusive behavior, unauthorized recording of sessions, or disruption of virtual classrooms will result in immediate termination of enrolment without entitlement to a refund.",
+      "We value a respectful and inclusive learning environment. Learners are expected to:",
+    ],
+    list: [
+      "Be respectful to instructors and fellow learners.",
+      "Avoid disruptive or inappropriate behavior.",
+      "Participate sincerely in sessions.",
+      "Violation may result in removal without refund.",
     ],
   },
   {
     title: "Intellectual Property",
     paragraphs: [
-      "All educational curricula, pedagogical frameworks, proprietary exercise materials, audio/video assets, logos, and website copy remain the exclusive intellectual property of The Language Landscapes Inc. No material may be published, repurposed, recorded, or commercially exploited without our prior written consent.",
+      "All course materials, content, and resources provided by The Language Landscapes Inc. are the intellectual property of the institute. You may not reproduce, share, or distribute them without written consent.",
     ],
   },
   {
     title: "Limitation of Liability",
     paragraphs: [
-      "While we strive for pedagogical excellence and test-taking success, TLL does not guarantee specific exam score outcomes, immigration approvals, or career opportunities. To the fullest extent permitted by law, TLL and its educators shall not be liable for any indirect, incidental, consequential, or punitive damages arising from the use of our educational services.",
+      "While we strive for excellence, The Language Landscapes Inc. is not liable for:",
+    ],
+    list: [
+      "Technical disruptions during online sessions.",
+      "Personal outcomes such as immigration success, or exam results.",
+      "Any indirect or consequential damages.",
     ],
   },
   {
     title: "Privacy",
     paragraphs: [
-      "Your personal and academic data is collected, handled, and protected in accordance with our Privacy Policy. By agreeing to these Terms, you consent to data practices outlined therein.",
+      "Your personal information is handled in accordance with our Privacy Policy. We do not sell or misuse your data.",
     ],
   },
   {
     title: "Changes to Terms",
     paragraphs: [
-      "We reserve the right to review, update, and modify these Terms & Conditions periodically to reflect evolving pedagogical standards, operational updates, or legal compliance. Continued engagement with our services following updates constitutes acceptance of the amended terms.",
+      "The Language Landscapes Inc. reserves the right to update these Terms & Conditions at any time. Continued use of our services implies acceptance of the updated terms.",
     ],
   },
   {
     title: "Governing Law",
     paragraphs: [
-      "These Terms & Conditions shall be governed by and construed in accordance with the applicable laws of the jurisdictions in which The Language Landscapes operates (including India and Canada), without regard to conflict of law principles. Any legal disputes arising hereunder shall be subject to the exclusive jurisdiction of the competent courts of the governing operational entity.",
+      "These Terms shall be governed by and interpreted in accordance with the applicable laws of India and Canada, depending on the location of the user and the nature of the services provided. Any disputes arising shall be subject to the jurisdiction of India, unless otherwise required under applicable Canadian laws.",
     ],
   },
   {
     title: "Contact Us",
     paragraphs: [
-      "For questions regarding these Terms & Conditions, contact us at connect@thelanguagefoundation.com.",
+      "For any questions regarding these Terms, please contact us at: connect@thelanguagefoundation.com.",
     ],
   },
 ];
@@ -83,99 +100,99 @@ export const privacyPolicy: LegalClause[] = [
   {
     title: "Information We Collect",
     paragraphs: [
-      "We collect personal information necessary to deliver educational services, academic administration, and platform operations:",
+      "When you engage with us, we may collect:",
     ],
     list: [
-      "Personal identification: full name, email address, phone number, residential country, and language proficiency level.",
-      "Academic records: diagnostic placement scores, assignment submissions, course progression metrics, and attendance logs.",
-      "Financial transactions: payment confirmations and invoice receipts (processed securely via certified third-party payment gateways; we do not store full payment card details).",
-      "Technical usage data: IP address, browser type, operating system, and analytical cookies that assist in improving site performance.",
+      "Personal Information: Name, email address, phone number, and location.",
+      "Enrollment Details: Course preferences, learning history, and payment information.",
+      "Technical Data: IP address, browser type, and website usage data.",
+      "Communication Data: Messages, feedback, or inquiries shared with us.",
     ],
   },
   {
     title: "How We Use Your Information",
     paragraphs: [
-      "We use the collected information for specific, legitimate educational and administrative purposes:",
+      "We use your information to:",
     ],
     list: [
-      "Coordinating course registrations, placement assessments, and classroom scheduling.",
-      "Delivering live interactive instruction, individualized mentor evaluations, and study guidance.",
-      "Issuing formal certificates of completion, course transcripts, and academic recommendations.",
-      "Communicating essential schedule changes, service updates, and responding to inquiries.",
-      "Ensuring compliance with applicable legal, accounting, and regulatory standards.",
+      "Provide and manage our courses and services.",
+      "Communicate updates, schedules, and important information.",
+      "Improve our website, programs, and user experience.",
+      "Send relevant offers, newsletters, or learning resources (only if you opt in).",
+      "Comply with legal and regulatory requirements.",
     ],
   },
   {
     title: "Data Sharing & Disclosure",
     paragraphs: [
-      "We respect your privacy and never sell, rent, or trade your personal information. Information is shared only with:",
+      "We respect your privacy. Your data is:",
     ],
     list: [
-      "Assigned educators and academic coordinators strictly to facilitate your learning curriculum.",
-      "Vetted third-party service providers (such as secure video conferencing, cloud storage, and payment processors) under strict confidentiality agreements.",
-      "Legal and regulatory authorities when strictly mandated by applicable statutory obligations or judicial orders.",
+      "Never sold to third parties.",
+      "Shared only with trusted service providers (such as payment processors or learning platforms).",
+      "Disclosed only when required by law or to protect our legal rights.",
     ],
   },
   {
     title: "Data Protection & Security",
     paragraphs: [
-      "We implement industry-standard technical, organizational, and physical security measures to safeguard your personal data from unauthorized access, accidental loss, misuse, or alteration. All electronic communications and data transmissions are encrypted using standard TLS protocols.",
+      "Your data is safeguarded using appropriate technical and organizational measures. While no system is completely foolproof, we take all reasonable steps to protect your information from unauthorized access, misuse, or loss.",
     ],
   },
   {
     title: "International Users (India & Canada)",
     paragraphs: [
-      "The Language Landscapes serves international learners primarily across India and Canada, as well as globally. Your personal information may be processed and stored in secure data facilities located in India, Canada, or globally distributed cloud networks. We ensure cross-border data handling complies with relevant statutory standards, including Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) and India's Digital Personal Data Protection Act (DPDPA).",
+      "As we serve learners globally, your data may be processed in India or Canada. We ensure that such processing complies with applicable data protection laws, including Indian data protection regulations and Canadian privacy laws, including PIPEDA (Personal Information Protection and Electronic Documents Act). By using our services, you consent to this transfer and processing of your data.",
     ],
   },
   {
     title: "Learning Resources",
     paragraphs: [
-      "Curriculum materials, workbooks, practice portals, and recorded classroom interactions provided during courses are hosted on secure academic repositories. Access is monitored to ensure copyright compliance and to safeguard the privacy of participating learners and educators.",
+      "TLF provides carefully curated in-house learning resources, study materials, and reference documents throughout the duration of the course. These resources will be shared at the appropriate stages of your learning journey, based on the curriculum and course progression. In the meantime, learners are expected to maintain regular class notes and actively participate during sessions, as note-taking forms an essential part of the learning process.",
     ],
   },
   {
     title: "Attendance for Referred Students",
     paragraphs: [
-      "Where a learner has been enrolled or sponsored through an authorized partner, institutional affiliate, academic referral program, or corporate sponsor, attendance records, progress milestones, and evaluation summaries may be shared with the referring institution or sponsor in accordance with their contractual sponsorship agreement.",
+      "Students who have enrolled through a referral program are expected to maintain regular attendance. If a referred student remains absent for four (4) to five (5) consecutive scheduled classes without prior communication or approval, the complimentary or discounted arrangement associated with the referral may be withdrawn. Any subsequent sessions attended thereafter will be chargeable as per the applicable fee structure.",
     ],
   },
   {
     title: "Your Rights",
     paragraphs: [
-      "Depending on your jurisdiction, you retain statutory rights regarding your personal information:",
+      "You have the right to:",
     ],
     list: [
-      "The right to request access to the personal data we hold about you.",
-      "The right to request correction of inaccurate, incomplete, or outdated records.",
-      "The right to request deletion of your data, subject to statutory recordkeeping requirements.",
-      "The right to withdraw consent for non-essential communications or marketing updates.",
+      "Access and review your personal data.",
+      "Request corrections or updates.",
+      "Withdraw consent for communications at any time.",
+      "Request deletion of your data (subject to legal or operational requirements). To exercise these rights, simply write to us.",
     ],
   },
   {
     title: "Cookies & Tracking",
     paragraphs: [
-      "Our website utilizes essential and performance cookies to maintain site security, remember your preferences, and analyze visitor traffic. You can modify your browser settings to decline non-essential cookies, though certain interactive features may experience reduced functionality.",
+      "Our website may use cookies to enhance your browsing experience. These help us understand user behavior and improve functionality. You can choose to disable cookies through your browser settings.",
     ],
   },
   {
     title: "Third-Party Links",
     paragraphs: [
-      "Our website and materials may contain links to external examination bodies (such as France Éducation international or CCIP) or partner platforms. We do not control and are not responsible for the privacy policies, content, or practices of third-party domains.",
+      "Our website may contain links to external platforms. We are not responsible for the privacy practices of these third-party websites.",
     ],
   },
   {
     title: "Updates to This Policy",
     paragraphs: [
-      "We may update this Privacy Policy periodically to reflect pedagogical developments, system enhancements, or statutory changes. Any updates will take effect upon publication with a revised effective date. We encourage regular review of this policy.",
+      "We may update this Privacy Policy from time to time. Any changes will be reflected on this page, and continued use of our services implies acceptance of the updated policy.",
     ],
   },
   {
     title: "Contact Us",
     paragraphs: [
-      "For questions regarding this Privacy Policy, or to exercise your privacy rights, contact us at connect@thelanguagefoundation.com.",
+      "For questions, concerns, or requests related to your data, reach out to us at: connect@thelanguagefoundation.com.",
     ],
   },
 ];
 
-export const privacyEffectiveDate = "1 January 2026";
+export const privacyEffectiveDate = "1st January, 2026";

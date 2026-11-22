@@ -270,10 +270,34 @@ export default function ProgramCard({
                   className="overflow-hidden"
                 >
                   <div className="space-y-9 pt-9">
-                    {/* Learning Journey */}
+                    {/* Why step into this path */}
+                    {program.whyStepIn && (
+                      <div>
+                        <h5 className="mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#A39B8E]">
+                          Why step into this path
+                        </h5>
+                        <p className="text-sm leading-7 text-[#77736C]">
+                          {program.whyStepIn}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* What this course offers */}
+                    {program.whatOffers && (
+                      <div>
+                        <h5 className="mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#A39B8E]">
+                          What this course offers
+                        </h5>
+                        <p className="text-sm leading-7 text-[#77736C]">
+                          {program.whatOffers}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Step by Step with TLL */}
                     <div>
                       <h5 className="mb-5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#A39B8E]">
-                        Your learning journey
+                        Step by Step with TLL
                       </h5>
 
                       <div className="space-y-4">
@@ -294,10 +318,10 @@ export default function ProgramCard({
                       </div>
                     </div>
 
-                    {/* Outcomes */}
+                    {/* Beyond the classroom */}
                     <div>
                       <h5 className="mb-5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#A39B8E]">
-                        What you will gain
+                        Beyond the classroom
                       </h5>
 
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -320,11 +344,11 @@ export default function ProgramCard({
                       </div>
                     </div>
 
-                    {/* Testimonials */}
+                    {/* Success Stories */}
                     {program.testimonials.length > 0 && (
                       <div>
                         <h5 className="mb-5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#A39B8E]">
-                          Student experiences
+                          Success Stories
                         </h5>
 
                         <div className="space-y-5">
@@ -348,19 +372,25 @@ export default function ProgramCard({
                       </div>
                     )}
 
-                    {/* CTA */}
-                    <Link
-                      href="/contact"
-                      className="group/cta inline-flex items-center gap-3 bg-[#B52A27] px-6 py-4 text-[10px] font-medium uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#92211F]"
-                    >
-                      {program.cta}
+                    {/* Closing CTA */}
+                    <div>
+                      <p className="mb-4 text-xs font-medium text-[#292620]">
+                        Your language journey begins with a conversation. Let’s get started!
+                      </p>
 
-                      <IconArrowDownRight
-                        size={16}
-                        stroke={1.5}
-                        className="transition-transform duration-300 group-hover/cta:translate-x-1 group-hover/cta:translate-y-1"
-                      />
-                    </Link>
+                      <Link
+                        href="/contact"
+                        className="group/cta inline-flex items-center gap-3 bg-[#B52A27] px-6 py-4 text-[10px] font-medium uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#92211F]"
+                      >
+                        {program.cta}
+
+                        <IconArrowDownRight
+                          size={16}
+                          stroke={1.5}
+                          className="transition-transform duration-300 group-hover/cta:translate-x-1 group-hover/cta:translate-y-1"
+                        />
+                      </Link>
+                    </div>
                   </div>
                 </motion.div>
               )}

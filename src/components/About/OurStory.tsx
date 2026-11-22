@@ -3,10 +3,10 @@
 import { Reveal, SectionLabel } from "./shared";
 
 const paragraphs = [
-  "The Language Landscapes, originating in India, a land of unparalleled linguistic diversity, was founded with the aim of understanding the profound connection between language and life.",
-  "This question inspired an exploration of traditions, culture and human interaction, ultimately revealing that language is at the very root of human existence.",
-  "For our founder, what began as a challenge became a source of empowerment through the study of foreign languages. Her lifelong passion for languages reshaped her identity, transforming what was once foreign into an integral part of her inner dialogue, almost a second mother tongue.",
-  "At The Language Landscapes, we embrace the power of language in shaping thoughts, forming narratives and preserving heritage.",
+  "The Language Landscapes, originating from India - a land of unparalleled linguistic diversity - was founded with the aim of understanding the profound connection between language and life.",
+  "TLL is the result of a deep, human curiosity: What does it truly mean to speak, to be heard, and to belong? This question inspired further exploration into traditions, culture, and human interaction, ultimately revealing that language is at the very root of human existence.",
+  "For the founder, what began as a challenge became a source of empowerment through the study of foreign languages. Her lifelong passion for languages reshaped her identity, transforming what was once foreign into an integral part of her inner dialogue - almost a second mother tongue.",
+  "At The Language Landscapes, we embrace the power of language in shaping thoughts, forming narratives, and preserving heritage.",
 ];
 
 export default function OurStory() {
@@ -60,13 +60,13 @@ export default function OurStory() {
                   Our pursuit
                 </p>
                 <p className="mt-3 text-base leading-8 text-[#514A45]">
-                  To make language learning accessible, support linguistic
-                  preservation and encourage creative expression across
-                  cultures and communities.
+                  Our pursuit is to make language learning accessible, support
+                  linguistic preservation, and encourage creative expression
+                  across cultures and communities.
                 </p>
                 <p className="mt-5 font-[family-name:var(--font-heading)] text-xl text-[#B32526]">
-                  Whether you are a curious beginner or a professional seeking
-                  fluency, this is a space where your voice matters.
+                  Whether you’re a curious beginner or a professional seeking
+                  fluency, TLL is a space where your voice matters.
                 </p>
               </div>
             </Reveal>

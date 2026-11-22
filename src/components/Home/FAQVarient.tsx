@@ -7,29 +7,29 @@ import { IconPlus } from "@tabler/icons-react";
 
 const faqs = [
   {
-    question: "How can I enroll in a TLL program?",
+    question: "Who can enroll in your courses?",
     answer:
-      "You can get started by contacting The Language Landscapes through our enquiry form or WhatsApp. Share your learning goals and our team will guide you through the enrollment process.",
+      "Anyone with a curiosity for languages. Whether you’re a student, working professional, or complete beginner, our programs are designed to meet you where you are.",
   },
   {
-    question: "Which language programs does TLL offer?",
+    question: "What makes TLL different from other institutes?",
     answer:
-      "TLL offers French Studies, TEF and TCF preparation, Kids Programs, Corporate Training, Teachers Training and opportunities to explore more languages.",
+      "We don’t just teach a language, we build confidence to use it. Our focus is on real-world application, cultural understanding, and personalized learning.",
   },
   {
-    question: "Are classes conducted online?",
+    question: "How are the classes conducted?",
     answer:
-      "TLL presents an online learning experience. Contact our team to confirm the current class format, available batches and schedules for your chosen program.",
+      "Our sessions are interactive and practical, conducted online in groups or one-on-one sessions. Expect real conversations, activities, and guided practice - not just theory.",
   },
   {
-    question: "Does TLL provide preparation for language exams?",
+    question: "Do you prepare students for exams like TEF, TCF, or DELF?",
     answer:
-      "Yes. TLL offers preparation for TEF, TCF and DELF examinations. Get in touch with our team to learn about available levels, course structure and upcoming batches.",
+      "Yes, we offer structured preparation for TEF Canada, TCF, and DELF, with focused training, mock tests, and expert guidance.",
   },
   {
-    question: "What are the course fees and payment options?",
+    question: "How do I enroll?",
     answer:
-      "Course fees vary depending on the selected program. Contact The Language Landscapes to receive the latest fee details and information about available payment methods.",
+      "Simply reach out to us via email or fill out the inquiry form on our website. We’ll guide you through the next steps.",
   },
 ];
 

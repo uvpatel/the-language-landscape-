@@ -192,10 +192,10 @@ export default function HeroSection() {
               transition={{ duration: 0.8, delay: 0.3, ease }}
               className="mt-8 max-w-[540px] text-base leading-8 text-[#514A45] sm:text-lg sm:leading-9"
             >
-              Discover the world through languages, cultures and human
-              expression. Begin your journey with The Language Landscapes,
-              where every language opens a new way of seeing, thinking and
-              connecting.
+             Language, in all its forms - spoken and unspoken - serves as a bridge to understanding oneself
+and the world. From music to gestures, dance, film, theatre and even silence, every form of
+human expression carries the depth of language. It’s what transforms experience into meaning,
+and meaning into understanding. Join us and start your journey to find yourself.
             </motion.p>
 
             <motion.div

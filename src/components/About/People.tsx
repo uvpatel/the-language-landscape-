@@ -13,10 +13,9 @@ const team = [
     imageShape: "rounded-tl-[140px] rounded-tr-[20px] rounded-br-[140px] rounded-bl-[20px]",
     imagePosition: "object-center",
     paragraphs: [
-      "An avid reader, Janki's love affair with the written word started very early on.",
-      "Writing became her way of making sense of fleeting thoughts, half-held memories and feelings that have no name. Words have always been her way of listening, of reaching out gently to the world and hoping it reaches back.",
-      "At The Language Landscapes, she seeks to help shape voices that celebrate diversity, learning and connection.",
-      "Her drive is to be part of something deeply meaningful: the celebration of human expression in all its forms.",
+      "An avid reader, her love affair with the written word started very early on. It started with writing to make sense of things - the fleeting thoughts, the half-held memories, the feelings that have no name. Words have always been her way of listening, of reaching out gently to the world and hoping it reaches back. She doesn’t claim to know much, only that stories have a way of softening what life hardens.",
+      "At The Language Landscapes, she seeks to help shape voices that celebrate diversity, learning, and connection. The drive is to be a part of something deeply meaningful: the celebration of human expression in all its forms.",
+      "She continues to learn, observe, be moved by the smallest moments and has a firm belief that all you need is a little delusion and audacity, and you can do anything in life.",
     ],
     quote:
       "All you need is a little delusion and audacity, and you can do anything in life.",
@@ -28,10 +27,9 @@ const team = [
     imageShape: "rounded-tl-[80px] rounded-tr-[80px] rounded-br-[80px] rounded-bl-xl",
     imagePosition: "object-center",
     paragraphs: [
-      "An interior architect who moves fluidly between the poetic and practical realms, Shailja continues to work in the space between research and imagination.",
-      "A thinker as much as a maker, her canvas spans interior and graphic design, exhibition storytelling and educational spaces, all through the lens of design thinking.",
-      "At The Language Landscapes, she is the creative force turning ideas into immersive experiences.",
-      "Her vision is a global platform where language education transforms, aligning deeply with contemporary learning systems: experiential, intuitive and endlessly inspiring.",
+      "An interior architect who moves fluidly between the poetic and the practical realms, she continues to be in a sweet space between research and imagination. A thinker as much as a maker, her canvas spans from interior and graphic design to exhibit storytelling and educational spaces - all through the lens of design thinking.",
+      "At The Language Landscapes, she’s the creative force turning ideas into immersive experiences. With her signature style tuned to aesthetics and a mind sculpted by strategy, she’s the kind who doesn’t see design as just a subject, but as a living, breathing journey.",
+      "Her vision? A global platform where language education transforms, aligning deeply with contemporary learning systems — experiential, intuitive, and endlessly inspiring.",
     ],
     quote:
       "Design is not just a subject, but a living, breathing journey.",

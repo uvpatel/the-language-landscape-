@@ -24,7 +24,7 @@ const pillars = [
     number: "01",
     title: "Listening",
     description:
-      "Develop an ear for pronunciation, accents and natural conversations.",
+      "Learn to understand spoken French in real-life conversations and media references. Improve your grasping power for accents, tones, and everyday phrases.",
     detail: "Understand the world around you.",
     icon: IconHeadphones,
   },
@@ -32,7 +32,7 @@ const pillars = [
     number: "02",
     title: "Speaking",
     description:
-      "Build confidence through communication, interaction and expression.",
+      "Gain confidence in speaking through guided practice, role-plays, and conversations with a special focus on pronunciation and fluency.",
     detail: "Find the confidence to express.",
     icon: IconMessageCircle,
   },
@@ -40,7 +40,7 @@ const pillars = [
     number: "03",
     title: "Reading",
     description:
-      "Understand written language, context and different forms of communication.",
+      "Build your reading skills through simple stories, articles, and texts. Understand meaning, context, and vocabulary with ease.",
     detail: "Discover meaning in every word.",
     icon: IconBook2,
   },
@@ -48,7 +48,7 @@ const pillars = [
     number: "04",
     title: "Writing",
     description:
-      "Express thoughts, ideas and information with clarity and accuracy.",
+      "Practice writing sentences, paragraphs, emails, and essays. Express your thoughts clearly and correctly with proper structure and flow.",
     detail: "Give your thoughts a voice.",
     icon: IconPencil,
   },
@@ -56,7 +56,7 @@ const pillars = [
     number: "05",
     title: "Grammar",
     description:
-      "Understand the structures and patterns that make communication meaningful.",
+      "Master the rules of French grammar in a simple and practical way. Learn tenses, sentence structures, and how to form correct expressions.",
     detail: "Build a strong language foundation.",
     icon: IconLanguage,
   },

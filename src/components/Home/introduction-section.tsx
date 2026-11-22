@@ -154,8 +154,8 @@ export function IntroductionSection() {
               />
 
               <p className="max-w-lg text-lg leading-8 text-[#514A45]">
-                Language, in all its forms — spoken and unspoken — is a
-                bridge to understanding ourselves and the world around us.
+                Language, in all its forms — spoken and unspoken — serves as a
+                bridge to understanding oneself and the world.
               </p>
             </motion.div>
 
@@ -168,11 +168,10 @@ export function IntroductionSection() {
               className="mt-12"
             >
               <p className="max-w-lg text-[15px] leading-8 text-[#81766C]">
-                Born in India, a land of extraordinary linguistic diversity,
-                The Language Landscapes celebrates the richness of human
-                expression and the connections that language makes possible.
-                Whether you are a curious beginner or a professional seeking
-                fluency, TLL is a space where your voice matters.
+                From music to gestures, dance, film, theatre and even silence,
+                every form of human expression carries the depth of language.
+                It’s what transforms experience into meaning, and meaning into
+                understanding. Join us and start your journey to find yourself.
               </p>
 
               <Link

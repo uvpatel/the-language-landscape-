@@ -9,31 +9,31 @@ const pillars = [
     number: "01",
     title: "Listening",
     description:
-      "Understand spoken language, accents and everyday conversations.",
+      "Learn to understand spoken French in real-life conversations and media references. Improve your grasping power for accents, tones, and everyday phrases.",
   },
   {
     number: "02",
     title: "Speaking",
     description:
-      "Express your thoughts and communicate with confidence.",
+      "Gain confidence in speaking through guided practice, role-plays, and conversations with a special focus on pronunciation and fluency.",
   },
   {
     number: "03",
     title: "Reading",
     description:
-      "Develop comprehension through texts, stories and real-world content.",
+      "Build your reading skills through simple stories, articles, and texts. Understand meaning, context, and vocabulary with ease.",
   },
   {
     number: "04",
     title: "Writing",
     description:
-      "Build clarity and accuracy through structured written expression.",
+      "Practice writing sentences, paragraphs, emails, and essays. Express your thoughts clearly and correctly with proper structure and flow.",
   },
   {
     number: "05",
     title: "Grammar",
     description:
-      "Understand language structures and develop a strong foundation.",
+      "Master the rules of French grammar in a simple and practical way. Learn tenses, sentence structures, and how to form correct expressions.",
   },
 ];
 

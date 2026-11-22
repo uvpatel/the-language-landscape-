@@ -96,9 +96,20 @@ export default function MeetFounder() {
                   spirit, she finds joy in building, creating and inspiring.
                 </p>
               </Reveal>
+              <Reveal delay={0.3}>
+                <p>
+                  Outside of work, she thrives on sunlight, beaches, nature, clean
+                  food, and conversations that are both witty and intelligent —
+                  because life&apos;s too short for small talk. Solitude is her
+                  best brainstorming partner, and perseverance is her secret weapon.
+                  A true Aquarius, she believes in helping others, standing her
+                  ground, and carving her own path — even when it means going against
+                  the tide.
+                </p>
+              </Reveal>
             </div>
 
-            <Reveal delay={0.3}>
+            <Reveal delay={0.34}>
               <p className="mt-9 border-l-2 border-[#B32526] pl-6 font-[family-name:var(--font-heading)] text-xl leading-snug text-[#292624] sm:text-2xl">
                 At the core of it all, she is here to make a difference, one
                 language, one idea and one meaningful connection at a time.

@@ -18,9 +18,8 @@ import { motion, useReducedMotion } from "motion/react";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Programms", href: "/programs" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Courses", href: "/programs" },
+  { label: "FAQs", href: "/contact#faqs" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -97,16 +96,15 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-[310px] text-sm leading-6 text-[#6F6963]">
-              A space where languages, cultures and people come together.
-              Discover the confidence to communicate with the world.
+              Step in curious. Step out multilingual.
             </p>
             <div className="mt-5 flex gap-3">
-              {[IconBrandInstagram, IconBrandFacebook, IconBrandLinkedin].map(
+              {[IconBrandInstagram, IconBrandLinkedin].map(
                 (Icon, index) => (
                   <a
                     key={index}
                     href="#"
-                    aria-label={["Instagram", "Facebook", "LinkedIn"][index]}
+                    aria-label={["Instagram", "LinkedIn"][index]}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-[#292624]/10 text-[#514A45] transition-colors hover:border-[#A32429] hover:text-[#A32429]"
                   >
                     <Icon size={17} stroke={1.6} />
@@ -121,12 +119,7 @@ export function Footer() {
               Explore
             </h2>
             <ul className="space-y-3 text-[15px] text-[#6F6963]">
-              {[
-                ...navigation.slice(0, 2),
-                { label: "Our programs", href: "/#programs" },
-                { label: "Our approach", href: "/#approach" },
-                { label: "Contact", href: "/#contact" },
-              ].map((item) => (
+              {navigation.map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="transition-colors hover:text-[#A32429]">
                     {item.label}
@@ -138,47 +131,51 @@ export function Footer() {
 
           <motion.div variants={reveal} className="border-[#292624]/10 md:border-l md:px-10">
             <h2 className="mb-5 text-[11px] font-bold tracking-[0.2em] text-[#A32429] uppercase">
-              Our programs
+              Let&apos;s Talk Languages
             </h2>
-            <ul className="space-y-3 text-[15px] text-[#6F6963]">
-              {["French Language", "TEF & TCF Preparation", "DELF Preparation", "Kids Programs", "Corporate Training", "Teacher Training"].map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <div className="space-y-3 text-[15px] leading-6 text-[#6F6963]">
+              <p className="font-medium text-[#292624]">
+                Questions? Ideas? Collaborations?
+              </p>
+              <a
+                href="mailto:connect@thelanguagefoundation.com"
+                className="flex items-start gap-2 text-sm text-[#A32429] transition-colors hover:underline"
+              >
+                <IconMail size={16} stroke={1.5} className="mt-1 shrink-0" />
+                <span className="break-all">connect@thelanguagefoundation.com</span>
+              </a>
+              <p className="text-xs italic text-[#81766C]">
+                Or simply say bonjour — we’ll take it from there.
+              </p>
+            </div>
           </motion.div>
 
           <motion.div variants={reveal} className="border-[#292624]/10 md:border-l md:pl-10">
             <h2 className="mb-5 text-[11px] font-bold tracking-[0.2em] text-[#A32429] uppercase">
-              Get in touch
+              Connect with us
             </h2>
             <div className="space-y-4 text-[15px] leading-6 text-[#6F6963]">
-              <a
-                href="mailto:connect@thelanguagefoundation.com"
-                className="flex items-start gap-4 transition-colors hover:text-[#A32429]"
-              >
-                <IconMail size={18} stroke={1.5} className="mt-1 shrink-0" />
-                <span>Write to us</span>
-              </a>
               <a
                 href="https://wa.me/916353145434"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-start gap-4 transition-colors hover:text-[#A32429]"
+                className="flex items-center gap-3 transition-colors hover:text-[#A32429]"
               >
-                <IconPhone size={18} stroke={1.5} className="mt-1 shrink-0" />
+                <IconPhone size={18} stroke={1.5} className="shrink-0 text-[#A32429]" />
                 <span>+91 6353 145 434</span>
               </a>
               <a
-                href="#contact"
-                className="flex items-start gap-4 transition-colors hover:text-[#A32429]"
+                href="https://wa.me/3673800601"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 transition-colors hover:text-[#A32429]"
               >
-                <IconMapPin size={18} stroke={1.5} className="mt-1 shrink-0" />
-                <span>
-                  Visit The Language Landscape
-                  <br />
-                  Contact us for our location.
-                </span>
+                <IconPhone size={18} stroke={1.5} className="shrink-0 text-[#A32429]" />
+                <span>+367-380-0601</span>
               </a>
+              <div className="pt-2 text-xs text-[#81766C]">
+                <p>Available on WhatsApp for inquiries and consultations.</p>
+              </div>
             </div>
           </motion.div>
         </motion.div>
