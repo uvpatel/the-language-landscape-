@@ -324,6 +324,15 @@ export function LegalBook() {
                             <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
                               {termsAndConditions[1].paragraphs[0]}
                             </p>
+                            {termsAndConditions[1].list && (
+                              <ul className="mt-3 space-y-1.5 pl-4 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                                {termsAndConditions[1].list.map((item, idx) => (
+                                  <li key={idx} className="list-disc pl-1">
+                                    {item}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
                         </div>
                       </LegalBookPage>
@@ -405,6 +414,15 @@ export function LegalBook() {
                             <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
                               {termsAndConditions[5].paragraphs[0]}
                             </p>
+                            {termsAndConditions[5].list && (
+                              <ul className="mt-3 space-y-1.5 pl-4 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                                {termsAndConditions[5].list.map((item, idx) => (
+                                  <li key={idx} className="list-disc pl-1">
+                                    {item}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
                         </div>
                       </LegalBookPage>
@@ -448,6 +466,15 @@ export function LegalBook() {
                             <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
                               {termsAndConditions[7].paragraphs[0]}
                             </p>
+                            {termsAndConditions[7].list && (
+                              <ul className="mt-3 space-y-1.5 pl-4 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                                {termsAndConditions[7].list.map((item, idx) => (
+                                  <li key={idx} className="list-disc pl-1">
+                                    {item}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
                         </div>
                       </LegalBookPage>

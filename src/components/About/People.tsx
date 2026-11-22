@@ -43,14 +43,14 @@ export default function People() {
     <section className="bg-[#F8F5EF] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <Reveal>
-          <SectionLabel>05 — The people behind the purpose</SectionLabel>
+          <SectionLabel>05 — The people </SectionLabel>
         </Reveal>
 
         <Reveal>
           <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl lg:text-6xl">
-            A team built on
+            The People behind 
             <span className="mt-1 block text-[#B32526]">
-              curiosity and craft.
+              the Purpose
             </span>
           </h2>
         </Reveal>
