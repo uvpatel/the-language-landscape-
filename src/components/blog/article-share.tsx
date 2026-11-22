@@ -82,24 +82,7 @@ export function ArticleShare({ title, excerpt, url }: ArticleShareProps) {
           )}
 
           {/* Copy Link */}
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex h-10 items-center gap-2 rounded-xs border border-[#292624]/15 bg-[#F8F5EF] px-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#292624] transition-all hover:border-[#B32526] hover:text-[#B32526]"
-            aria-label="Copy link to article"
-          >
-            {copied ? (
-              <>
-                <IconCheck size={16} stroke={2} className="text-emerald-700" />
-                <span className="text-emerald-700">Copied!</span>
-              </>
-            ) : (
-              <>
-                <IconCopy size={16} stroke={1.8} />
-                <span>Copy Link</span>
-              </>
-            )}
-          </button>
+       
 
           {/* LinkedIn */}
           <a
