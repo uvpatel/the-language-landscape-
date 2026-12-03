@@ -2,7 +2,7 @@ import { FounderSection } from "@/components/Home/founder-section";
 
 import { IntroductionSection } from "@/components/Home/introduction-section";
 
-import FinalCTASection from "@/components/Home/final-cta-section";
+
 import FAQSectionVariant from "@/components/Home/FAQVarient";
 import Testimonial from "@/components/Home/testimonial";
 
@@ -14,13 +14,10 @@ export default function Home() {
     <>
      <HeroSection />
      <IntroductionSection />    
-     <FounderSection />
     
      <LearningApproachSection2 />
-
-     <FAQSectionVariant />
-     <Testimonial />
-     <FinalCTASection />
+    
+  
     </>
   );
 }

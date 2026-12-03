@@ -4,7 +4,6 @@ import {
   getFeaturedArticle,
   getCategoryCounts,
 } from "@/lib/blog/posts";
-import { BlogHero } from "@/components/blog/blog-hero";
 import { FeaturedArticleSection } from "@/components/blog/featured-article";
 import { BlogCategoriesSection } from "@/components/blog/blog-categories";
 import { LatestArticlesSection } from "@/components/blog/latest-articles";
@@ -34,8 +33,7 @@ export default async function BlogPage() {
   return (
     <main className="min-h-screen bg-[#F8F5EF]">
       {/* Section 01 — Blog Hero */}
-      <BlogHero />
-
+     
       {/* Section 02 — Featured Article */}
       <FeaturedArticleSection article={featuredArticle} />
 

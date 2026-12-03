@@ -323,16 +323,11 @@ and meaning into understanding. Join us and start your journey to find yourself.
 
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 pt-6 sm:mt-20 sm:flex-row">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#81766C]">
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#81766C] sm:text-base">
             Step in curious. Step out multilingual.
           </p>
 
-          <div className="flex items-center gap-3">
-            <IconArrowDown size={15} stroke={1.5} className="text-[#B32526]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#81766C]">
-              Explore the language landscape
-            </span>
-          </div>
+          
         </div>
       </div>
     </section>

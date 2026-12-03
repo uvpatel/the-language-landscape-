@@ -27,7 +27,7 @@ Write your editorial article here using Markdown. Use headings, blockquotes, bul
         category: "Culture & Expression",
         tags: ["Language", "Culture"],
         author: {
-          name: "The Language Landscapes",
+          name: "The Language Landscapes Inc.",
           image: "/banasarithakkar.png",
         },
         status: "draft",

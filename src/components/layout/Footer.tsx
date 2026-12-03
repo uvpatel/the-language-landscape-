@@ -18,7 +18,7 @@ import { motion, useReducedMotion } from "motion/react";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Courses", href: "/programs" },
+  { label: "Programs", href: "/programs" },
   { label: "FAQs", href: "/contact#faqs" },
 ];
 

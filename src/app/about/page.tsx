@@ -11,12 +11,11 @@ export default function AboutPage() {
   return (
     <div>
         <AboutHero />
-        <OurStory />
+        {/* <OurStory /> */}
         <OurPhilosohpy />
         <OurApproach />
         <MeetFounder />
         <People />
-        <ClosingStatement />
     </div>
   )
 }

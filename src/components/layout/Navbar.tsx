@@ -51,7 +51,7 @@ export function Navbar() {
           <span className="font-serif text-[19px] leading-[0.95] tracking-[-0.6px] text-[#292624] md:text-[21px]">
             The Language
             <br />
-            Landscapes
+            Landscapes .inc
           </span>
         </Link>
 

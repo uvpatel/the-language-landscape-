@@ -18,17 +18,8 @@ export default function OurStory() {
         </Reveal>
 
         <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
-          {/* Left: heading + pull question */}
+          {/* Left: pull question */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Reveal>
-              <h2 className="font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl lg:text-6xl">
-                Rooted in diversity.
-                <span className="mt-1 block text-[#B32526]">
-                  Connected through language.
-                </span>
-              </h2>
-            </Reveal>
-
             <Reveal delay={0.15}>
               <blockquote className="mt-10 border-l-2 border-[#B32526] pl-6">
                 <p className="font-[family-name:var(--font-heading)] text-2xl leading-snug text-[#514A45] sm:text-3xl">

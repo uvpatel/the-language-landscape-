@@ -4,6 +4,7 @@ import ProgramIntro from "@/components/Programs/ProgramIntro";
 import ProgramSections from "@/components/Programs/ProgramSections";
 import OurLearning from "@/components/Programs/OurLearning";
 import FinalCTA from "@/components/Programs/FinalCTA";
+import Testimonial from "@/components/Home/testimonial";
 
 export default function ProgramsPage() {
     return (
@@ -12,6 +13,7 @@ export default function ProgramsPage() {
             <ProgramIntro />
             <ProgramSections />
             <OurLearning />
+             <Testimonial />
             <FinalCTA />
         </main>
     );

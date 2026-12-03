@@ -109,7 +109,7 @@ export function IntroductionSection() {
             variants={revealVariants}
             className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#81766C]"
           >
-            02 — The TLL philosophy
+         
           </motion.p>
         </motion.div>
 
