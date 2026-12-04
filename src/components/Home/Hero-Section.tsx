@@ -1,374 +1,314 @@
-
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState, type PointerEvent } from "react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
-const languages = [
-  { name: "Sanskrit", native: "संस्कृत", x: 54, y: 5 },
-  { name: "French", native: "Français", x: 31, y: 18 },
-  { name: "English", native: "English", x: 79, y: 21 },
-  { name: "Arabic", native: "العربية", x: 12, y: 38 },
-  { name: "Chinese", native: "中文", x: 85, y: 43 },
-  { name: "German", native: "Deutsch", x: 7, y: 60 },
-  { name: "Japanese", native: "日本語", x: 88, y: 67 },
-  { name: "Latin", native: "Latine", x: 24, y: 81 },
-  { name: "Korean", native: "한국어", x: 75, y: 88 },
-  { name: "Spanish", native: "Español", x: 52, y: 97 },
+const SERIF = "font-['Instrument_Serif','Cormorant_Garamond',Georgia,serif]";
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const LANGUAGES = [
+  { name: "Sanskrit", native: "संस्कृत", hello: "नमो नमः", lang: "sa" },
+  { name: "English", native: "English", hello: "Hello", lang: "en" },
+  { name: "Chinese", native: "中文", hello: "你好", lang: "zh" },
+  { name: "Japanese", native: "日本語", hello: "こんにちは", lang: "ja" },
+  { name: "Korean", native: "한국어", hello: "안녕하세요", lang: "ko" },
+  { name: "Spanish", native: "Español", hello: "Hola", lang: "es" },
+  { name: "Latin", native: "Latine", hello: "Salve", lang: "la" },
+  { name: "German", native: "Deutsch", hello: "Hallo", lang: "de" },
+  { name: "Arabic", native: "العربية", hello: "مرحبا", lang: "ar" },
+  { name: "French", native: "Français", hello: "Bonjour", lang: "fr" },
 ];
 
-const landmarks = [
-  { name: "eiffel", x: 20, y: 13, width: 62, rotate: -2 },
-  { name: "pagoda", x: 89, y: 29, width: 75, rotate: 3 },
-  { name: "colosseum", x: 20, y: 69, width: 85, rotate: -4 },
-  { name: "torii", x: 78, y: 64, width: 80, rotate: 0 },
-  { name: "temple", x: 73, y: 81, width: 85, rotate: 2 },
-  { name: "temple2", x: 40, y: 88, width: 70, rotate: -2 },
+/** Position on a circle, in % of the square stage. 0deg = top. */
+const polar = (deg: number, radius: number) => {
+  const rad = (deg * Math.PI) / 180;
+  return {
+    x: +(50 + radius * Math.sin(rad)).toFixed(3),
+    y: +(50 - radius * Math.cos(rad)).toFixed(3),
+  };
+};
+
+const LANDMARKS = [
+  // pagoda
+  { angle: 54, d: "M32 4v8M18 22q14-4 14-10 0 6 14 10zM23 22v10M41 22v10M12 40q20-4 20-8 0 4 20 8zM20 40v18M44 40v18M12 58h40M29 58V48h6v10" },
+  // torii gate
+  { angle: 126, d: "M6 14q26 8 52 0M10 22h44M17 18l-2 40M47 18l2 40M32 17v13M14 30h36" },
+  // colosseum
+  { angle: 234, d: "M8 56V26q24-12 48 0v30zM8 36q24-10 48 0M8 46q24-8 48 0M16 56v-6a3 3 0 016 0v6M29 56v-8a3 3 0 016 0v8M42 56v-6a3 3 0 016 0v6" },
+  // eiffel tower
+  { angle: 306, d: "M32 4v8M32 12q-2 28-16 46M32 12q2 28 16 46M27 26h10M23 40h18M22 58q10-18 20 0" },
 ];
 
-function Landmark({ type }: { type: string }) {
-  const fill = "#A88E76";
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+};
 
-  if (type === "eiffel") {
-    return (
-      <svg viewBox="0 0 100 160" fill="none">
-        <g stroke={fill} strokeWidth="3" strokeLinecap="round">
-          <path d="M50 5 L42 65 L14 150 M50 5 L58 65 L86 150 M14 150 H86" />
-          <path d="M35 93 H65 M24 123 H76 M39 65 H61 M31 105 L69 105 M42 65 L58 93 M58 65 L42 93 M14 150 L50 65 L86 150" />
-          <path d="M50 5 V150 M35 93 L65 123 M65 93 L35 123" />
-        </g>
-        <path d="M45 150 L50 137 L55 150Z" fill={fill} />
-      </svg>
-    );
-  }
-
-  if (type === "pagoda" || type === "temple" || type === "temple2") {
-    return (
-      <svg viewBox="0 0 130 110" fill="none">
-        <g fill={fill}>
-          <path d="M65 5 L68 15 H62Z" />
-          <path d="M42 24 Q65 12 88 24 L105 30 Q65 35 25 30Z" opacity=".85" />
-          <path d="M49 30 H81 V48 H49Z" />
-          <path d="M35 48 Q65 35 95 48 L115 54 Q65 59 15 54Z" />
-          <path d="M43 57 H87 V72 H43Z" />
-          <path d="M28 72 Q65 60 102 72 L125 79 Q65 84 5 79Z" />
-          <path d="M38 82 H92 V104 H38Z" opacity=".75" />
-          <path d="M55 24 V104 M75 24 V104" fill="none" stroke="#F8F5EF" strokeWidth="2" opacity=".5" />
-        </g>
-      </svg>
-    );
-  }
-
-  if (type === "colosseum") {
-    return (
-      <svg viewBox="0 0 150 95" fill="none">
-        <path d="M10 27 Q75 -2 140 27 L132 88 H18Z" fill={fill} opacity=".75" />
-        <path d="M10 27 Q75 -2 140 27" stroke={fill} strokeWidth="5" />
-        {[28, 50, 72, 94, 116].map((x) => (
-          <g key={x} fill="#F8F5EF" opacity=".85">
-            <path d={`M${x} 42 Q${x + 8} 28 ${x + 16} 42 V64 H${x}Z`} />
-            <path d={`M${x} 69 Q${x + 8} 55 ${x + 16} 69 V87 H${x}Z`} />
-          </g>
-        ))}
-        <path d="M15 87 H135" stroke={fill} strokeWidth="4" />
-      </svg>
-    );
-  }
-
-  if (type === "torii") {
-    return (
-      <svg viewBox="0 0 130 110" fill="none">
-        <g fill={fill}>
-          <path d="M12 17 Q65 3 118 17 L113 25 Q65 15 17 25Z" />
-          <path d="M22 29 H108 V36 H22Z" />
-          <path d="M34 31 H43 V101 H34Z M87 31 H96 V101 H87Z" />
-          <path d="M23 43 H107 V48 H23Z" opacity=".65" />
-        </g>
-      </svg>
-    );
-  }
-
-  return null;
+function Arrow() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+      <path d="M4 12l8-8M5 4h7v7" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
 }
 
-export default function TLLHero() {
-  const reduceMotion = useReducedMotion();
+function LanguageOrbit() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(1);
+  const [paused, setPaused] = useState(false);
 
-  const reveal = (delay: number) => ({
-    initial: { opacity: 0, y: reduceMotion ? 0 : 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: reduceMotion ? 0 : 0.85,
-      delay: reduceMotion ? 0 : delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  });
+  useEffect(() => {
+    if (paused || reduce) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % LANGUAGES.length), 2600);
+    return () => clearInterval(id);
+  }, [paused, reduce]);
+
+  // Gentle 3D tilt that follows the cursor
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const spring = { stiffness: 80, damping: 18 };
+  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-7, 7]), spring);
+  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [7, -7]), spring);
+
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+
+  const onLeave = () => {
+    px.set(0);
+    py.set(0);
+    setPaused(false);
+  };
+
+  const current = LANGUAGES[active];
+  const target = polar(active * 36, 42);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#F8F5EF] text-[#292624]">
-      {/* Background atmosphere */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-40 top-[10%] h-[600px] w-[600px] rounded-full bg-[#E9D8C8]/20 blur-[120px]" />
-        <div className="absolute -left-40 bottom-0 h-[500px] w-[500px] rounded-full bg-[#B32526]/[0.025] blur-[120px]" />
-      </div>
+    <div onPointerMove={onMove} onPointerLeave={onLeave} className="relative mx-auto w-full max-w-[680px] [container-type:inline-size] [perspective:1200px]">
+      <motion.div style={{ rotateX, rotateY }} className="relative aspect-square w-full [transform-style:preserve-3d]">
+        {/* Ambient glow */}
+        <motion.div
+          aria-hidden
+          animate={reduce ? undefined : { scale: [1, 1.06, 1], opacity: [0.7, 1, 0.7] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(155,34,38,0.13),rgba(193,154,107,0.08)_45%,transparent_70%)]"
+        />
 
-      <section className="relative mx-auto grid min-h-screen max-w-[1600px] items-center gap-8 px-6 py-14 md:px-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-0 lg:px-[6.2%] lg:py-12">
+        {/* Rings, globe lines and active connector */}
+        <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 size-full overflow-visible">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#9b2226" strokeOpacity="0.18" strokeWidth="0.18" />
+          <circle cx="50" cy="50" r="33" fill="none" stroke="#a98467" strokeOpacity="0.28" strokeWidth="0.15" />
+          <g fill="none" stroke="#a98467" strokeOpacity="0.22" strokeWidth="0.15">
+            <circle cx="50" cy="50" r="24" />
+            <ellipse cx="50" cy="50" rx="11" ry="24" />
+            <ellipse cx="50" cy="50" rx="24" ry="9" />
+            <path d="M26 50h48M50 26v48" />
+          </g>
+          <motion.line
+            key={active}
+            x1="50"
+            y1="50"
+            x2={target.x}
+            y2={target.y}
+            stroke="#9b2226"
+            strokeWidth="0.25"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.55 }}
+            transition={{ duration: 0.7, ease: EASE }}
+          />
+        </svg>
 
-        {/* LEFT CONTENT */}
-        <div className="relative z-10 max-w-[790px]">
-
+        {/* Orbiting dots */}
+        {[
+          { r: 48, dur: 60, dir: 1, color: "bg-[#9b2226]", offset: 20 },
+          { r: 42, dur: 42, dir: -1, color: "bg-[#a98467]", offset: 160 },
+          { r: 33, dur: 28, dir: 1, color: "bg-[#9b2226]", offset: 280 },
+        ].map((o) => (
           <motion.div
-            {...reveal(0.1)}
-            className="mb-10 flex items-center gap-4"
+            key={o.r}
+            aria-hidden
+            className="pointer-events-none absolute rounded-full border border-dashed border-[#a98467]/15"
+            style={{ inset: `${50 - o.r}%` }}
+            initial={{ rotate: o.offset }}
+            animate={reduce ? undefined : { rotate: o.offset + 360 * o.dir }}
+            transition={{ duration: o.dur, repeat: Infinity, ease: "linear" }}
           >
-            <span className="h-px w-12 bg-[#9F2529]" />
-            <span className="text-[11px] font-semibold tracking-[0.25em] text-[#88776A]">
-              THE LANGUAGE LANDSCAPES
-            </span>
+            <span className={`absolute left-1/2 top-0 size-[1.5cqw] -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_0_0.7cqw_rgba(155,34,38,0.08)] ${o.color}`} />
           </motion.div>
+        ))}
 
-          <motion.h1
-            {...reveal(0.2)}
-            className="font-serif text-[clamp(3.4rem,6.1vw,6.5rem)] leading-[0.99] tracking-[-0.065em]"
-          >
-            Step in curious,
-            <br />
-            step out{" "}
-            <span className="italic text-[#9F2529]">
-              multilingual.
-            </span>
-          </motion.h1>
+        {/* Landmarks */}
+        {LANDMARKS.map((l, i) => {
+          const p = polar(l.angle, 29);
+          return (
+            <div key={l.angle} aria-hidden className="absolute w-[10.5cqw] -translate-x-1/2 -translate-y-1/2" style={{ left: `${p.x}%`, top: `${p.y}%` }}>
+              <svg viewBox="0 0 64 64" className="w-full text-[#a98467]/75">
+                <motion.path
+                  d={l.d}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 2, delay: 0.8 + i * 0.2, ease: "easeInOut" }}
+                />
+              </svg>
+            </div>
+          );
+        })}
 
-          <motion.h2
-            {...reveal(0.35)}
-            className="mt-7 font-serif text-[clamp(2rem,3.2vw,3.1rem)] leading-tight tracking-[-0.045em] text-[#9F2529]"
-          >
-            Unity through language.
-          </motion.h2>
-
-          <motion.p
-            {...reveal(0.5)}
-            className="mt-8 max-w-[620px] text-[16px] leading-[2] tracking-[-0.02em] text-[#514C47] md:text-[17px]"
-          >
-            Language, in all its forms - spoken and unspoken - serves as a
-            bridge to understanding oneself and the world. From music to
-            gestures, dance, film, theatre and even silence, every form of
-            human expression carries the depth of language. It&apos;s what
-            transforms experience into meaning, and meaning into
-            understanding. Join us and start your journey to find yourself.
-          </motion.p>
-
+        {/* Center greeting */}
+        <div className="absolute inset-[32%] [transform:translateZ(40px)]">
+          {!reduce &&
+            [0, 1.5].map((delay) => (
+              <motion.span
+                key={delay}
+                aria-hidden
+                className="absolute inset-0 rounded-full border border-[#9b2226]/40"
+                animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
+                transition={{ duration: 3, delay, repeat: Infinity, ease: "easeOut" }}
+              />
+            ))}
           <motion.div
-            {...reveal(0.65)}
-            className="mt-11 flex flex-wrap items-center gap-8"
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1, delay: 0.2, ease: EASE }}
+            className="relative flex size-full flex-col items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_30%_22%,#b23a3f,#9b2226_45%,#651317)] text-[#fdf8f1] shadow-[0_3cqw_7cqw_-1.5cqw_rgba(101,19,23,0.55),inset_0_0_0_1px_rgba(255,255,255,0.12)]"
           >
-            <a
-              href="/programs"
-              className="group inline-flex items-center gap-5 bg-[#9F2529] px-8 py-[19px] text-[14px] font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#801D22] hover:shadow-[0_12px_35px_rgba(159,37,41,0.2)]"
-            >
-              Explore Our Programs
-              <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                ↗
-              </span>
-            </a>
-
-            <a
-              href="/about"
-              className="group inline-flex items-center gap-3 text-[15px] font-medium"
-            >
-              <span className="border-b border-[#9F2529] pb-1">
-                Discover Our Story
-              </span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                ↗
-              </span>
-            </a>
+            <span aria-hidden className="absolute inset-[7%] rounded-full border border-white/15" />
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={current.lang}
+                lang={current.lang}
+                dir="auto"
+                initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
+                transition={{ duration: 0.35 }}
+                className={`${SERIF} whitespace-nowrap text-[6.4cqw] italic leading-[1.3]`}
+              >
+                {current.hello}.
+              </motion.span>
+            </AnimatePresence>
+            <span className="mt-[1cqw] text-[1.5cqw] uppercase tracking-[0.35em] text-white/75">{current.name}</span>
           </motion.div>
         </div>
 
-        {/* RIGHT LANGUAGE ILLUSTRATION */}
-        <div className="relative mx-auto aspect-square w-full max-w-[700px] lg:ml-auto lg:mr-[-3%]">
+        {/* Language chips */}
+        {LANGUAGES.map((l, i) => {
+          const p = polar(i * 36, 42);
+          const isActive = i === active;
+          const select = () => {
+            setActive(i);
+            setPaused(true);
+          };
+          return (
+            <div key={l.name} className="absolute -translate-x-1/2 -translate-y-1/2 [transform-style:preserve-3d]" style={{ left: `${p.x}%`, top: `${p.y}%` }}>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 + i * 0.08, ease: EASE }}
+              >
+                <motion.div
+                  animate={reduce ? undefined : { y: [0, i % 2 ? -7 : 7, 0] }}
+                  transition={{ duration: 4.5 + (i % 3), repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <motion.button
+                    type="button"
+                    aria-pressed={isActive}
+                    onPointerEnter={select}
+                    onPointerLeave={() => setPaused(false)}
+                    onFocus={select}
+                    onBlur={() => setPaused(false)}
+                    onClick={select}
+                    animate={{ scale: isActive ? 1.12 : 1 }}
+                    whileTap={{ scale: 0.96 }}
+                    className={`flex w-[18.5cqw] cursor-pointer flex-col items-center rounded-full border py-[1.5cqw] backdrop-blur-md transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9b2226] ${
+                      isActive
+                        ? "border-[#9b2226] bg-[#9b2226] text-white shadow-[0_1.8cqw_3.5cqw_-1cqw_rgba(155,34,38,0.6)]"
+                        : "border-white bg-white/75 text-[#4a2323] shadow-[0_1.5cqw_3.5cqw_-1.5cqw_rgba(110,60,40,0.35)]"
+                    }`}
+                  >
+                    <span className={`${SERIF} text-[clamp(11px,3.1cqw,21px)] leading-tight`}>{l.name}</span>
+                    <span lang={l.lang} dir="auto" className="text-[clamp(9px,2cqw,13px)] italic leading-snug opacity-75">
+                      {l.native}
+                    </span>
+                  </motion.button>
+                </motion.div>
+              </motion.div>
+            </div>
+          );
+        })}
+      </motion.div>
+    </div>
+  );
+}
 
-          {/* Outer orbit */}
-          <motion.div
-            animate={reduceMotion ? undefined : { rotate: 360 }}
-            transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-[4%] rounded-full border border-[#C8B29C]/45"
-          >
-            <span className="absolute left-[9%] top-[40%] h-2.5 w-2.5 rounded-full bg-[#A98B69]" />
-            <span className="absolute right-[8%] top-[57%] h-2.5 w-2.5 rounded-full bg-[#A98B69]" />
-          </motion.div>
+export default function HeroSection() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <section className="relative isolate overflow-hidden bg-[#fbf6ef] text-[#262322]">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_45%,rgba(232,196,172,0.35),transparent_55%)]" />
 
-          {/* Second orbit */}
-          <motion.div
-            animate={reduceMotion ? undefined : { rotate: -360 }}
-            transition={{ duration: 95, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-[13%] rounded-full border border-[#D1BDA9]/65"
-          >
-            <span className="absolute left-[12%] top-[19%] h-2 w-2 rounded-full bg-[#9F2529]" />
-            <span className="absolute bottom-[14%] right-[17%] h-2 w-2 rounded-full bg-[#9F2529]" />
-          </motion.div>
-
-          {/* Inner orbit */}
-          <div className="absolute inset-[23%] rounded-full border border-[#D7C7B8]/60" />
-
-          {/* Globe */}
-          <div className="absolute inset-[23%] overflow-hidden rounded-full border border-[#E0D2C4] bg-[radial-gradient(circle_at_40%_35%,#FFF9F3_0%,#F2E7DC_62%,#E9DCCF_100%)] shadow-[0_25px_80px_rgba(105,76,53,0.10)]">
-
-            {/* Globe grid and continents */}
-            <svg
-              viewBox="0 0 400 400"
-              className="absolute inset-0 h-full w-full opacity-[0.32]"
-              fill="none"
-              aria-hidden="true"
-            >
-              <g stroke="#B8A18B" strokeWidth="1">
-                <circle cx="200" cy="200" r="185" />
-                <ellipse cx="200" cy="200" rx="85" ry="185" />
-                <ellipse cx="200" cy="200" rx="145" ry="185" />
-                <ellipse cx="200" cy="200" rx="185" ry="70" />
-                <ellipse cx="200" cy="200" rx="185" ry="125" />
-                <path d="M15 200H385 M200 15V385" />
-              </g>
-
-              <g fill="#B49B83">
-                <path d="M65 96 L93 67 L130 72 L148 99 L174 108 L184 135 L160 157 L146 181 L119 172 L101 145 L73 137Z" />
-                <path d="M130 183 L159 174 L177 193 L171 230 L153 270 L139 315 L121 280 L126 240 L111 213Z" />
-                <path d="M206 84 L238 70 L274 82 L291 107 L327 115 L343 145 L318 161 L289 146 L270 171 L241 159 L220 132Z" />
-                <path d="M231 181 L267 167 L302 182 L321 218 L305 260 L281 293 L251 275 L237 237 L211 215Z" />
-                <path d="M315 300 L340 290 L359 312 L344 337 L321 329Z" />
-              </g>
-            </svg>
-
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_40%,rgba(151,112,79,0.07)_100%)]" />
-          </div>
-
-          {/* Landmark illustrations */}
-          {landmarks.map((landmark) => (
-            <motion.div
-              key={landmark.name}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 0.48, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.8 }}
-              style={{
-                left: `${landmark.x}%`,
-                top: `${landmark.y}%`,
-                width: landmark.width,
-                rotate: `${landmark.rotate}deg`,
-              }}
-              className="pointer-events-none absolute z-[5] drop-shadow-[0_8px_9px_rgba(94,65,42,0.12)]"
-            >
-              <Landmark type={landmark.name} />
+        <div className="mx-auto grid min-h-[min(100svh,880px)] max-w-[1440px] items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[1.15fr_1fr] lg:gap-8 lg:px-16 xl:px-24">
+          <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
+            <motion.div variants={fadeUp} className="flex items-center gap-4">
+              <span className="h-px w-12 bg-[#9b2226]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8a7565]">The Language Landscapes</span>
             </motion.div>
-          ))}
 
-          {/* Additional atmospheric light */}
-          <div className="absolute left-[31%] top-[28%] h-[40%] w-[40%] rounded-full bg-[#FFF9F2]/40 blur-[35px]" />
+            <h1 className={`${SERIF} mt-8 text-[clamp(3rem,13vw,4.5rem)] lg:text-[clamp(3rem,5.2vw,5.6rem)] leading-[0.94] tracking-[-0.025em]`}>
+              <motion.span variants={fadeUp} className="block">Step in curious,</motion.span>
+              <motion.span variants={fadeUp} className="block">
+                step out{" "}
+                <span className="text-[#9b2226]">multilingual.</span>
+              </motion.span>
+            </h1>
 
-          {/* Central Hello */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.75 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
-            className="absolute left-1/2 top-1/2 z-10 flex aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-[#C75D5B]/30 bg-[#9F2529] text-white shadow-[0_20px_65px_rgba(126,29,34,0.24)]"
-          >
-            <span className="font-serif text-[clamp(2rem,4.5vw,4rem)] italic tracking-[-0.06em]">
-              Hello.
-            </span>
-            <span className="mt-1 text-[9px] tracking-[0.4em] text-white/80 md:text-[10px]">
-              LANGUAGES
-            </span>
+            <motion.p variants={fadeUp} className={`${SERIF} mt-6 text-[clamp(1.8rem,3.2vw,3.25rem)] leading-tight text-[#9b2226]`}>
+              Unity through language.
+            </motion.p>
+
+            <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base leading-[1.8] text-[#4b4542] sm:text-lg">
+              Language, in all its forms - spoken and unspoken - serves as a bridge to understanding oneself and the world. From music to gestures, dance, film, theatre and even silence, every form of human expression carries the depth of language. It&rsquo;s what transforms experience into meaning, and meaning into understanding. Join us and start your journey to find yourself.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
+              <motion.a
+                href="#programs"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative inline-flex items-center gap-4 overflow-hidden bg-[#9b2226] px-8 py-4 font-medium text-white shadow-[0_16px_30px_-14px_rgba(155,34,38,0.7)]"
+              >
+                <span aria-hidden className="absolute inset-0 -translate-x-full bg-[#74171b] transition-transform duration-500 group-hover:translate-x-0" />
+                <span className="relative">Explore Our Programs</span>
+                <span className="relative"><Arrow /></span>
+              </motion.a>
+
+              <a href="#story" className="group inline-flex items-center gap-4 font-medium">
+                <span>Discover Our Story</span>
+                <Arrow />
+              </a>
+            </motion.div>
           </motion.div>
 
-          {/* Language pills */}
-          {languages.map((language, index) => (
-            <motion.div
-              key={language.name}
-              initial={{ opacity: 0, scale: 0.85, y: 12 }}
-              animate={
-                reduceMotion
-                  ? { opacity: 1, scale: 1, y: 0 }
-                  : {
-                      opacity: 1,
-                      scale: 1,
-                      y: [0, -4, 0],
-                    }
-              }
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : {
-                      opacity: { duration: 0.7, delay: 0.8 + index * 0.1 },
-                      scale: { duration: 0.7, delay: 0.8 + index * 0.1 },
-                      y: {
-                        duration: 4 + (index % 3),
-                        delay: index * 0.25,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      },
-                    }
-              }
-              whileHover={reduceMotion ? undefined : {
-                scale: 1.07,
-                zIndex: 30,
-                boxShadow: "0 14px 35px rgba(85,57,39,0.16)",
-              }}
-              style={{
-                left: `${language.x}%`,
-                top: `${language.y}%`,
-              }}
-              className="absolute z-20 flex min-w-[100px] -translate-x-1/2 -translate-y-1/2 cursor-default flex-col items-center rounded-full border border-white/80 bg-[#FFFCF8]/90 px-4 py-3 shadow-[0_8px_25px_rgba(85,57,39,0.09)] backdrop-blur-md md:min-w-[116px] md:px-5 md:py-3.5"
-            >
-              <span className="text-[14px] font-medium tracking-[-0.035em] text-[#302A25] md:text-[16px]">
-                {language.name}
-              </span>
-              <span className="mt-0.5 font-serif text-[12px] italic text-[#76665B] md:text-[13px]">
-                {language.native}
-              </span>
-            </motion.div>
-          ))}
-
-          {/* Decorative stars */}
-          {[
-            { x: 15, y: 12 },
-            { x: 88, y: 12 },
-            { x: 5, y: 49 },
-            { x: 94, y: 53 },
-            { x: 16, y: 93 },
-            { x: 80, y: 94 },
-          ].map((point, i) => (
-            <motion.span
-              key={i}
-              animate={
-                reduceMotion
-                  ? undefined
-                  : {
-                      opacity: [0.3, 0.85, 0.3],
-                      scale: [0.8, 1.2, 0.8],
-                    }
-              }
-              transition={{
-                duration: 3 + i * 0.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: i * 0.4,
-              }}
-              style={{
-                left: `${point.x}%`,
-                top: `${point.y}%`,
-              }}
-              className="absolute z-[6] h-2.5 w-2.5 rounded-full bg-[#9F2529]"
-            />
-          ))}
-
-          {/* Small decorative star shapes */}
-          <span className="absolute left-[15%] top-[12%] text-xl text-[#C7B29C]">
-            ✦
-          </span>
-          <span className="absolute right-[8%] bottom-[17%] text-sm text-[#C7B29C]">
-            ✧
-          </span>
+          <LanguageOrbit />
         </div>
       </section>
-    </main>
+    </MotionConfig>
   );
 }
