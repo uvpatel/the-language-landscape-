@@ -91,7 +91,7 @@ export function Footer() {
               <span className="font-body text-[19px] font-bold leading-tight tracking-[-0.04em] text-[#292624]">
                 The Language<br />
                 <span className="text-[13px] font-semibold tracking-[0.22em] text-[#A32429]">
-                  LANDSCAPE
+                  LANDSCAPES INC.
                 </span>
               </span>
             </Link>
