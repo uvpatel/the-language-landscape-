@@ -3,18 +3,21 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { ease, Reveal, SectionLabel } from "./shared";
+import { ease, Reveal } from "./shared";
 
 const team = [
   {
     name: "Janki Thakkar",
     image: "/banasarithakkar.png",
     role: "Head of Operations | Writer | Curator",
-    imageShape: "rounded-tl-[140px] rounded-tr-[20px] rounded-br-[140px] rounded-bl-[20px]",
+    imageShape:
+      "rounded-tl-[140px] rounded-tr-[20px] rounded-br-[140px] rounded-bl-[20px]",
     imagePosition: "object-center",
     paragraphs: [
       "An avid reader, her love affair with the written word started very early on. It started with writing to make sense of things - the fleeting thoughts, the half-held memories, the feelings that have no name. Words have always been her way of listening, of reaching out gently to the world and hoping it reaches back. She doesn’t claim to know much, only that stories have a way of softening what life hardens.",
+
       "At The Language Landscapes, she seeks to help shape voices that celebrate diversity, learning, and connection. The drive is to be a part of something deeply meaningful: the celebration of human expression in all its forms.",
+
       "She continues to learn, observe, be moved by the smallest moments and has a firm belief that all you need is a little delusion and audacity, and you can do anything in life.",
     ],
     quote:
@@ -24,15 +27,18 @@ const team = [
     name: "Shailja Lekhadia",
     image: "/banasarithakkar.png",
     role: "Design Strategist | Researcher",
-    imageShape: "rounded-tl-[80px] rounded-tr-[80px] rounded-br-[80px] rounded-bl-xl",
+    imageShape:
+      "rounded-tl-[80px] rounded-tr-[80px] rounded-br-[80px] rounded-bl-xl",
     imagePosition: "object-center",
     paragraphs: [
       "An interior architect who moves fluidly between the poetic and the practical realms, she continues to be in a sweet space between research and imagination. A thinker as much as a maker, her canvas spans from interior and graphic design to exhibit storytelling and educational spaces - all through the lens of design thinking.",
+
       "At The Language Landscapes, she’s the creative force turning ideas into immersive experiences. With her signature style tuned to aesthetics and a mind sculpted by strategy, she’s the kind who doesn’t see design as just a subject, but as a living, breathing journey.",
-      "Her vision? A global platform where language education transforms, aligning deeply with contemporary learning systems — experiential, intuitive, and endlessly inspiring.",
+
+      "Her vision? A global platform where language education transforms, aligning de",
     ],
     quote:
-      "Design is not just a subject, but a living, breathing journey.",
+      "She doesn’t see design as just a subject, but as a living, breathing journey.",
   },
 ];
 
@@ -43,12 +49,8 @@ export default function People() {
     <section className="bg-[#F8F5EF] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <Reveal>
-          <SectionLabel>05 — The people </SectionLabel>
-        </Reveal>
-
-        <Reveal>
           <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl lg:text-6xl">
-            The People behind 
+            The People behind
             <span className="mt-1 block text-[#B32526]">
               the Purpose
             </span>
@@ -67,7 +69,7 @@ export default function People() {
               >
                 <div className="relative flex flex-col items-center rounded-2xl border border-[#E4DDD3] bg-[#EFE9DF] p-6 sm:p-8">
                   <div
-                    className={`relative h-[300px] w-full max-w-[280px] overflow-hidden border-[6px] border-[#F8F5EF] bg-[#D9C6A5] shadow-[0_15px_40px_rgba(41,38,36,0.10)] transition-transform duration-500 group-hover:scale-[1.02] sm:h-[340px] sm:max-w-[310px] ${person.imageShape}`}
+                    className={`group relative h-[300px] w-full max-w-[280px] overflow-hidden border-[6px] border-[#F8F5EF] bg-[#D9C6A5] shadow-[0_15px_40px_rgba(41,38,36,0.10)] transition-transform duration-500 group-hover:scale-[1.02] sm:h-[340px] sm:max-w-[310px] ${person.imageShape}`}
                   >
                     <Image
                       src={person.image}

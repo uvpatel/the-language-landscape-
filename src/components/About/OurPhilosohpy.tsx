@@ -2,7 +2,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ease, Reveal, SectionLabel } from "./shared";
+import { ease, Reveal } from "./shared";
 
 const beliefs = [
   {
@@ -28,10 +28,6 @@ export default function OurPhilosohpy() {
   return (
     <section className="relative overflow-hidden bg-[#EFE9DF] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <Reveal>
-          <SectionLabel>02 — Our philosophy</SectionLabel>
-        </Reveal>
-
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
           <Reveal>
             <h2 className="font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl lg:text-6xl">

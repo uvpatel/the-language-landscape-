@@ -66,29 +66,6 @@ export default function FinalCTASection() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        {/* Eyebrow */}
-        <motion.div
-          variants={contentContainer}
-          initial={shouldReduceMotion ? false : "hidden"}
-          whileInView={shouldReduceMotion ? undefined : "visible"}
-          viewport={{ once: true }}
-          className="mb-14 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D9C6A5]"
-        >
-          <motion.span
-            variants={revealUp}
-            className="h-px w-8 bg-[#D9C6A5]"
-          />
-
-          <motion.span variants={revealUp}>
-            12 — Your next chapter begins here
-          </motion.span>
-
-          <motion.span
-            variants={revealUp}
-            className="h-px w-8 bg-[#D9C6A5]"
-          />
-        </motion.div>
-
         {/* Main content */}
         <div className="relative mx-auto max-w-5xl text-center">
           {/* Floating language words — desktop */}

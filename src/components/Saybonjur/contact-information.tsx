@@ -6,7 +6,6 @@ import {
   IconMessageCircle,
 } from "@tabler/icons-react";
 
-import SectionLabel from "./section-label";
 import ContactCard from "./contact-card";
 
 export default function ContactInformation() {
@@ -18,8 +17,6 @@ export default function ContactInformation() {
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <SectionLabel>We&apos;re listening</SectionLabel>
-
             <h2 className="max-w-md font-[family-name:var(--font-heading)] text-5xl leading-[1.05] tracking-tight text-[#292624] sm:text-6xl">
               Let&apos;s start a{" "}
               <span className="text-[#B32526]">

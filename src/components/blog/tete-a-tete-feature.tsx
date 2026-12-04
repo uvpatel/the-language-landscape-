@@ -14,14 +14,6 @@ export function TeteATeteFeature() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           {/* Left: Text & Content */}
           <div>
-            {/* Eyebrow */}
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#D9C6A5]" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D9C6A5]">
-                Special Series · Tête-à-tête
-              </p>
-            </div>
-
             {/* Headline */}
             <h2 className="font-serif text-3xl font-normal leading-[1.08] tracking-tight text-[#F8F5EF] sm:text-4xl lg:text-5xl">
               Conversations that go beyond words.

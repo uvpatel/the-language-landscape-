@@ -18,13 +18,6 @@ export function LegalCta() {
           className="flex flex-col justify-between gap-10 md:flex-row md:items-end"
         >
           <div className="max-w-2xl">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-6 bg-[#E5CDBB]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E5CDBB]">
-                Need Clarification?
-              </span>
-            </div>
-
             <h2 className="font-[family-name:var(--font-heading)] text-3xl font-medium leading-tight text-[#FFFFFF] sm:text-4xl md:text-5xl">
               Questions about our policies?
             </h2>

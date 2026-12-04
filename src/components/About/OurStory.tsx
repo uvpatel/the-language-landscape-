@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, SectionLabel } from "./shared";
+import { Reveal } from "./shared";
 
 const paragraphs = [
   "The Language Landscapes, originating from India - a land of unparalleled linguistic diversity - was founded with the aim of understanding the profound connection between language and life.",
@@ -13,10 +13,6 @@ export default function OurStory() {
   return (
     <section id="our-story" className="bg-[#F8F5EF] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <Reveal>
-          <SectionLabel>01 — Our story</SectionLabel>
-        </Reveal>
-
         <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           {/* Left: pull question */}
           <div className="lg:sticky lg:top-28 lg:self-start">

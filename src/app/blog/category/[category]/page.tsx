@@ -89,7 +89,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </nav>
 
           <SectionHeader
-            eyebrow={`Editorial Stream · ${category.subtitle}`}
             heading={category.title}
             description={category.description}
           />

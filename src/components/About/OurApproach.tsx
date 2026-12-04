@@ -8,7 +8,7 @@ import {
   IconMessageCircle,
   IconPencil,
 } from "@tabler/icons-react";
-import { ease, Reveal, SectionLabel } from "./shared";
+import { ease, Reveal } from "./shared";
 
 const pillars = [
   { label: "Listen", icon: IconEar },
@@ -39,10 +39,6 @@ export default function OurApproach() {
   return (
     <section className="bg-[#F8F5EF] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <Reveal>
-          <SectionLabel>03 — Our approach</SectionLabel>
-        </Reveal>
-
         <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           {/* Left */}
           <div>

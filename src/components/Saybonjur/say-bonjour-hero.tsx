@@ -7,8 +7,6 @@ import {
 } from "@tabler/icons-react";
 import { motion, useReducedMotion } from "motion/react";
 
-import SectionLabel from "./section-label";
-
 export default function SayBonjourHero() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -27,8 +25,6 @@ export default function SayBonjourHero() {
           transition={{ duration: 0.7 }}
           className="max-w-4xl"
         >
-          <SectionLabel>Say Bonjour · Get in touch</SectionLabel>
-
           <h1 className="font-[family-name:var(--font-heading)] text-[clamp(3.4rem,7vw,7rem)] leading-[0.98] tracking-[-0.045em] text-[#292624]">
             Every meaningful connection begins with a{" "}
             <span className="text-[#B32526]">hello.</span>

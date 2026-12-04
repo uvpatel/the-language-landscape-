@@ -17,12 +17,6 @@ export default function ProgramHero() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="mx-auto max-w-4xl text-center"
         >
-          <span className="mb-6 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] text-[#B52A27] md:text-xs">
-            <span className="h-px w-8 bg-[#B52A27]" />
-            The Language Landscapes
-            <span className="h-px w-8 bg-[#B52A27]" />
-          </span>
-
           <h1 className="font-[var(--font-satoshi)] text-5xl leading-[1.08] tracking-[-0.045em] text-[#292620] sm:text-6xl md:text-7xl lg:text-[88px]">
             Find your path.
             <span className="block text-[#B52A27]">

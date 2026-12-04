@@ -18,7 +18,6 @@ export function FeaturedArticleSection({ article }: FeaturedArticleSectionProps)
         {/* Section Header */}
         <div className="mb-14 sm:mb-16">
           <SectionHeader
-            eyebrow="Editorial Spotlight"
             heading="Featured Perspective"
             description="A curated space for thought-provoking ideas, interesting discoveries and stories that explore the richness of language and human expression."
           />

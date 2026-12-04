@@ -39,13 +39,6 @@ export default function Testimonial() {
         <div className="mb-14 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
 
           <div className="max-w-2xl">
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#781E24]" />
-              <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#781E24]">
-                Voices of TLL
-              </span>
-            </div>
-
             <h2 className="font-serif text-4xl leading-[1.08] tracking-tight text-[#24211F] md:text-5xl lg:text-6xl">
               Stories of learning.
               <br />

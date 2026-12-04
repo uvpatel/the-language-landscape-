@@ -64,14 +64,7 @@ export function TermsAndConditions() {
       <div className="mx-auto max-w-[1440px]">
         {/* Document Running Header & Identification */}
         <div className="mb-12 border-b border-[#292724]/10 pb-8 sm:mb-16">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-6 bg-[#8A2424]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8A2424]">
-                DOCUMENT 01 / TERMS OF SERVICE
-              </span>
-            </div>
-
+          <div className="flex flex-wrap items-center justify-end gap-4">
             <span className="text-xs uppercase tracking-[0.16em] text-[#81766C]">
               12 Binding Clauses
             </span>

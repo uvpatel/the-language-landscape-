@@ -17,7 +17,6 @@ export function BlogCategoriesSection({ counts = {} }: BlogCategoriesSectionProp
         {/* Section Header */}
         <div className="mb-14 sm:mb-16">
           <SectionHeader
-            eyebrow="Curated Streams"
             heading="Explore by interest."
             description="Delve into focused explorations across our core linguistic domains, practical French learning, cultural traditions, and reflective conversations."
           />

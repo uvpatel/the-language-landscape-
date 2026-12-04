@@ -50,12 +50,6 @@ export default function OurLearning() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mx-auto mb-12 max-w-2xl text-center md:mb-16"
         >
-          <span className="mb-5 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] text-[#B52A27] md:text-xs">
-            <span className="h-px w-8 bg-[#B52A27]" />
-            Our learning methodology
-            <span className="h-px w-8 bg-[#B52A27]" />
-          </span>
-
           <h2 className="font-[var(--font-satoshi)] text-4xl leading-[1.12] tracking-[-0.04em] text-[#292620] sm:text-5xl md:text-6xl">
             Every language journey begins with a foundation.
           </h2>

@@ -45,21 +45,6 @@ export function BlogHero() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
         <div className="mx-auto max-w-4xl text-center">
-          {/* Eyebrow */}
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            animate="visible"
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="mb-8 inline-flex items-center gap-3"
-          >
-            <span className="h-px w-8 bg-[#B32526]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#81766C]">
-              The Language Landscapes Journal
-            </span>
-            <span className="h-px w-8 bg-[#B32526]" />
-          </motion.div>
-
           {/* Headline */}
           <motion.h1
             variants={reveal}

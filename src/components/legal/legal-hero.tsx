@@ -16,18 +16,6 @@ export function LegalHero() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-4xl"
         >
-          {/* Eyebrow & Edition Label */}
-          <div className="mb-6 flex flex-wrap items-center gap-3">
-            <span className="h-px w-8 bg-[#8A2424]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8A2424]">
-              THE LANGUAGE LANDSCAPES
-            </span>
-            <span className="h-1 w-1 rounded-full bg-[#292724]/20" />
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#81766C]">
-              LEGAL DOCUMENTATION / 2026
-            </span>
-          </div>
-
           {/* Heading */}
           <h1 className="font-[family-name:var(--font-heading)] text-5xl font-medium leading-[1.08] tracking-tight text-[#292724] sm:text-6xl md:text-7xl">
             Legal &amp; Policies

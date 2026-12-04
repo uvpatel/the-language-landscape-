@@ -11,15 +11,6 @@ export function BlogCTA() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
         <div className="mx-auto max-w-3xl text-center">
-          {/* Eyebrow */}
-          <div className="mb-6 flex items-center justify-center gap-3">
-            <span className="h-px w-9 bg-[#B32526]" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#81766C]">
-              Join The Conversation
-            </p>
-            <span className="h-px w-9 bg-[#B32526]" />
-          </div>
-
           {/* Headline */}
           <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-[#292624] sm:text-4xl lg:text-5xl">
             Stay curious.{" "}

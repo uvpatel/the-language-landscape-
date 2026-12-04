@@ -1,8 +1,9 @@
+
 "use client";
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { ease, Reveal, SectionLabel } from "./shared";
+import { ease, Reveal } from "./shared";
 
 export default function MeetFounder() {
   const shouldReduceMotion = useReducedMotion();
@@ -10,10 +11,6 @@ export default function MeetFounder() {
   return (
     <section className="bg-[#EFE9DF] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <Reveal>
-          <SectionLabel>04 — Meet the founder</SectionLabel>
-        </Reveal>
-
         <div className="grid items-center gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           {/* Portrait */}
           <Reveal>
@@ -60,9 +57,11 @@ export default function MeetFounder() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B32526]">
                 The mind behind the vision
               </p>
+
               <h2 className="mt-4 font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl">
                 Bansari Thakkar
               </h2>
+
               <p className="mt-3 font-[family-name:var(--font-heading)] text-xl text-[#B32526]">
                 Linguist | Cultural Explorer | Eternal Go-Getter
               </p>
@@ -71,39 +70,40 @@ export default function MeetFounder() {
             <div className="mt-8 space-y-5 text-base leading-8 text-[#514A45]">
               <Reveal delay={0.08}>
                 <p>
-                  Known for her intellectual depth and gentle presence, Bansari
-                  is an individual who has spent her life collecting languages
-                  and cultural experiences.
+                  Known for her intellectual depth and gentle presence, she is
+                  an individual who has spent her life collecting languages
+                  and cultural experiences. Born with an insatiable curiosity
+                  and a deep love for the world’s linguistic diversity, she
+                  has dedicated her life to unraveling the magic of
+                  communication.
                 </p>
               </Reveal>
+
               <Reveal delay={0.14}>
-                <p>
-                  Born with an insatiable curiosity and a deep love for the
-                  world&apos;s linguistic diversity, she has dedicated her life
-                  to exploring the magic of communication.
-                </p>
-              </Reveal>
-              <Reveal delay={0.2}>
                 <p>
                   Naturally, this passion led her to pursue a Ph.D. in French,
                   focusing on aiding visually impaired students in foreign
                   language education in India.
                 </p>
               </Reveal>
-              <Reveal delay={0.26}>
+
+              <Reveal delay={0.2}>
                 <p>
-                  Minimalist at heart, spiritual by nature and enterprising in
-                  spirit, she finds joy in building, creating and inspiring.
+                  Minimalist at heart, spiritual by nature, and enterprising
+                  in spirit, she finds joy in building, creating, and
+                  inspiring.
                 </p>
               </Reveal>
-              <Reveal delay={0.3}>
+
+              <Reveal delay={0.26}>
                 <p>
-                  Outside of work, she thrives on sunlight, beaches, nature, clean
-                  food, and conversations that are both witty and intelligent —
-                  because life&apos;s too short for small talk. Solitude is her
-                  best brainstorming partner, and perseverance is her secret weapon.
-                  A true Aquarius, she believes in helping others, standing her
-                  ground, and carving her own path — even when it means going against
+                  Outside of work, she thrives on sunlight, beaches, nature,
+                  clean food, and conversations that are both witty and
+                  intelligent - because life’s too short for small talk.
+                  Solitude is her best brainstorming partner, and
+                  perseverance is her secret weapon. A true Aquarius, she
+                  believes in helping others, standing her ground, and
+                  carving her own path - even when it means going against
                   the tide.
                 </p>
               </Reveal>
@@ -111,8 +111,8 @@ export default function MeetFounder() {
 
             <Reveal delay={0.34}>
               <p className="mt-9 border-l-2 border-[#B32526] pl-6 font-[family-name:var(--font-heading)] text-xl leading-snug text-[#292624] sm:text-2xl">
-                At the core of it all, she is here to make a difference, one
-                language, one idea and one meaningful connection at a time.
+                At the core of it all, she is here to make a difference - one
+                language, one idea, and one meaningful connection at a time.
               </p>
             </Reveal>
           </div>

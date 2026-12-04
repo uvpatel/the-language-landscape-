@@ -16,13 +16,6 @@ export function ProgramTestimonials({ testimonials }: ProgramTestimonialsProps) 
 
   return (
     <div className="mt-16 border-t border-[#D9CFC2] pt-12">
-      <div className="mb-8 flex items-center gap-3">
-        <span className="h-px w-6 bg-[#B32526]" />
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#81766C]">
-          Learner Perspectives
-        </p>
-      </div>
-
       <div className="grid gap-8 md:grid-cols-2">
         {approvedTestimonials.map((item, idx) => (
           <div

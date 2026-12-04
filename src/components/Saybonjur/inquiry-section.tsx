@@ -1,5 +1,4 @@
 
-import SectionLabel from "./section-label";
 import InquiryForm from "./inquiry-form";
 
 export default function InquirySection() {
@@ -10,8 +9,6 @@ export default function InquirySection() {
     >
       <div className="mx-auto grid max-w-[1440px] items-start gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
         <div className="lg:sticky lg:top-32">
-          <SectionLabel>Your journey starts here</SectionLabel>
-
           <h2 className="font-[family-name:var(--font-heading)] text-5xl leading-[1.05] tracking-tight text-[#292624] sm:text-6xl">
             Tell us what you&apos;re{" "}
             <span className="text-[#B32526]">looking for.</span>

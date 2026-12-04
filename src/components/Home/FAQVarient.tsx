@@ -45,12 +45,6 @@ export default function FAQSection() {
 
         {/* Header */}
         <div className="mb-16 text-center">
-          <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#B32526]">
-            <span className="h-px w-8 bg-[#B32526]" />
-            11 — Frequently asked questions
-            <span className="h-px w-8 bg-[#B32526]" />
-          </span>
-
           <h2 className="font-[family-name:var(--font-heading)] text-5xl leading-[1.08] text-[#292624] sm:text-6xl lg:text-7xl">
             A little clarity
             <br />

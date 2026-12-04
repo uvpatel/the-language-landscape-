@@ -20,7 +20,6 @@ export function LatestArticlesSection({ articles }: LatestArticlesSectionProps) 
         {/* Section Header */}
         <div className="mb-14 sm:mb-16">
           <SectionHeader
-            eyebrow="Recent Publications"
             heading="Explore our latest stories."
             description="Ideas worth exploring. Perspectives worth sharing. Discover articles that take you deeper into the world of languages and cultures."
           />

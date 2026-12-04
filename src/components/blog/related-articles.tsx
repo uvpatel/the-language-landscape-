@@ -15,7 +15,6 @@ export function RelatedArticles({ articles }: RelatedArticlesProps) {
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
         <div className="mb-12">
           <SectionHeader
-            eyebrow="Continue Reading"
             heading="Related Perspectives"
             description="Explore more essays and discussions from the same thematic stream."
           />

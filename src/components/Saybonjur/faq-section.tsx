@@ -5,7 +5,6 @@ import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
 
 import { faqGroups } from "@/data/say-bonjur/data";
-import SectionLabel from "./section-label";
 import FAQCategoryNavigation from "./faq-category-navigation";
 import FAQAccordion from "./faq-accordion";
 
@@ -41,8 +40,6 @@ export default function FAQSection() {
         {/* Editorial Header */}
         <div className="mb-14 grid gap-6 border-b border-[#D9CFC2] pb-12 lg:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
           <div>
-            <SectionLabel>FREQUENTLY ASKED QUESTIONS</SectionLabel>
-
             <h2 className="font-[family-name:var(--font-heading)] text-4xl leading-[1.1] font-medium tracking-tight text-[#292624] sm:text-5xl lg:text-6xl">
               Curious? We&apos;ve got{" "}
               <span className="text-[#B32526]">answers.</span>

@@ -94,25 +94,6 @@ export function IntroductionSection() {
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
 
-        {/* Section heading */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.8 }}
-          className="mb-16 flex items-center gap-3"
-        >
-          <motion.span
-            variants={revealVariants}
-            className="h-px w-10 origin-left bg-[#B32526]"
-          />
-          <motion.p
-            variants={revealVariants}
-            className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#81766C]"
-          >
-         
-          </motion.p>
-        </motion.div>
-
         {/* Main editorial layout */}
         <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
 

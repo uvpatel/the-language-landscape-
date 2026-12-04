@@ -77,11 +77,6 @@ export default function WhyChooseTLLSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.65 }}
           >
-            <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#D9A09A]">
-              <span className="h-px w-8 bg-[#D9A09A]" />
-              10 — The TLL difference
-            </span>
-
             <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-5xl leading-[1.05] text-[#F8F5EF] sm:text-6xl lg:text-7xl">
               More than learning.
               <br />

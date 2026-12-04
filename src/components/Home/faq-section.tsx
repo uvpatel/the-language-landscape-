@@ -146,11 +146,6 @@ export default function FAQSection() {
         {/* Header */}
         <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
           <div>
-            <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#B32526]">
-              <span className="h-px w-8 bg-[#B32526]" />
-              11 — A little clarity
-            </span>
-
             <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-5xl leading-[1.05] text-[#292624] sm:text-6xl lg:text-7xl">
               Questions are the
               <span className="text-[#B32526]"> beginning.</span>

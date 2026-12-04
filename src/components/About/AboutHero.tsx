@@ -26,19 +26,6 @@ export default function AboutHero() {
       />
 
       <div className="relative mx-auto max-w-5xl px-6 pb-20 pt-24 text-center sm:px-10 sm:pt-32 lg:pb-28">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease }}
-          className="mb-8 flex items-center justify-center gap-3"
-        >
-          <span className="h-px w-9 bg-[#B32526]" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#81766C]">
-            About TLL
-          </p>
-          <span className="h-px w-9 bg-[#B32526]" />
-        </motion.div>
-
         <motion.h1
           initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
           animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}

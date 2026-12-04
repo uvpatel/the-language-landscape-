@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 interface LegalSectionProps {
   id: string;
-  eyebrow: string;
   title: string;
   openingStatement?: string;
   effectiveDate?: string;
@@ -11,7 +10,6 @@ interface LegalSectionProps {
 
 export function LegalSection({
   id,
-  eyebrow,
   title,
   openingStatement,
   effectiveDate,
@@ -25,13 +23,6 @@ export function LegalSection({
       <div className="mx-auto max-w-[1440px]">
         {/* Section Header */}
         <div className="mb-14 max-w-4xl sm:mb-16">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-6 bg-[#8A2424]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8A2424]">
-              {eyebrow}
-            </span>
-          </div>
-
           <h2 className="font-[family-name:var(--font-heading)] text-4xl font-medium tracking-tight text-[#292724] sm:text-5xl md:text-6xl">
             {title}
           </h2>

@@ -266,12 +266,7 @@ export default function HeroSection() {
 
         <div className="mx-auto grid min-h-[min(100svh,880px)] max-w-[1440px] items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[1.15fr_1fr] lg:gap-8 lg:px-16 xl:px-24">
           <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
-            <motion.div variants={fadeUp} className="flex items-center gap-4">
-              <span className="h-px w-12 bg-[#9b2226]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8a7565]">The Language Landscapes</span>
-            </motion.div>
-
-            <h1 className={`${SERIF} mt-8 text-[clamp(3rem,13vw,4.5rem)] lg:text-[clamp(3rem,5.2vw,5.6rem)] leading-[0.94] tracking-[-0.025em]`}>
+            <h1 className={`${SERIF} text-[clamp(3rem,13vw,4.5rem)] lg:text-[clamp(3rem,5.2vw,5.6rem)] leading-[0.94] tracking-[-0.025em]`}>
               <motion.span variants={fadeUp} className="block">Step in curious,</motion.span>
               <motion.span variants={fadeUp} className="block">
                 step out{" "}

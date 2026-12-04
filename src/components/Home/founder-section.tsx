@@ -56,30 +56,6 @@ export function FounderSection() {
       className="relative overflow-hidden bg-[#EFE9DF] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        {/* Section label */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={container}
-          className="mb-16 flex items-center gap-3"
-        >
-          <motion.span
-            variants={{
-              hidden: { scaleX: 0 },
-              show: { scaleX: 1, transition: { duration: 0.8, ease: EASE } },
-            }}
-            style={{ originX: 0 }}
-            className="h-px w-10 bg-[#B32526]"
-          />
-          <motion.p
-            variants={fadeUp}
-            className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#81766C]"
-          >
-            04 — The person behind the vision
-          </motion.p>
-        </motion.div>
-
         <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           {/* Founder portrait */}
           <motion.div

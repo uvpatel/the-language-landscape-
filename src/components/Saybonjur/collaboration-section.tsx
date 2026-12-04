@@ -12,8 +12,6 @@ import {
   useTransform,
 } from "framer-motion";
 
-import SectionLabel from "./section-label";
-
 // French word shown large, English counterpart shown beneath
 const GREETINGS = [
   { fr: "Bonjour.", en: "Hello" },
@@ -95,8 +93,6 @@ export default function CollaborationSection() {
     <section className="bg-[#EFE9DF] px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
       <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
-          <SectionLabel>Beyond the classroom</SectionLabel>
-
           <h2 className="font-[family-name:var(--font-heading)] text-5xl leading-[1.05] tracking-tight text-[#292624] sm:text-6xl">
             Ideas, conversations and{" "}
             <span className="text-[#B32526]">collaborations.</span>

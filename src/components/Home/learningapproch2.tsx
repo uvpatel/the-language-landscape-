@@ -189,15 +189,6 @@ export function LearningApproachSection2() {
       className="bg-[#EFE9DF] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        {/* Section heading */}
-        <div className="mb-14 flex items-center gap-3">
-          <span className="h-px w-10 bg-[#B32526]" />
-
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#81766C]">
-            05 — The way we learn
-          </p>
-        </div>
-
         {/* Introduction */}
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
           <h2 className="max-w-2xl font-[family-name:var(--font-heading)] text-5xl font-normal leading-[1.1] tracking-tight text-[#292624] sm:text-6xl lg:text-[68px]">
