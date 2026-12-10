@@ -17,13 +17,13 @@ export function LegalContent({ clauses }: LegalContentProps) {
           >
             <div className="grid gap-6 md:grid-cols-[72px_1fr] md:gap-10">
               {/* Sequential numeral */}
-              <span className="font-mono text-sm font-semibold tracking-wider text-[#8A2424]">
+              <span className="font-body text-sm font-semibold tracking-wider text-[#000000]">
                 {formattedIndex}
               </span>
 
               {/* Clause Body */}
               <div className="max-w-3xl">
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight text-[#292724] sm:text-3xl">
+                <h3 className="font-[family-name:var(--font-heading)] text-2xl font-normal tracking-tight text-[#292724] sm:text-3xl">
                   {clause.title}
                 </h3>
 

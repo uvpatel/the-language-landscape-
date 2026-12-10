@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { IconArrowRight } from "@tabler/icons-react";
 import { Article } from "@/types/blog";
 import { SectionHeader } from "./shared/section-header";
 import { ArticleCard } from "./article-card";
@@ -38,13 +37,9 @@ export function LatestArticlesSection({ articles }: LatestArticlesSectionProps) 
             <div className="mt-14 flex justify-center">
               <Link
                 href="#categories"
-                className="group inline-flex items-center gap-2 rounded-xs border border-[#292624]/20 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#292624] transition-all duration-300 hover:border-[#B32526] hover:bg-[#B32526] hover:text-white"
+                className="group inline-flex items-center gap-2 rounded-sm border border-[#292624]/20 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#292624] transition-all duration-300 hover:border-[#B32625] hover:bg-[#B32625] hover:text-white"
               >
                 <span>Browse All Categories</span>
-                <IconArrowRight
-                  size={16}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
               </Link>
             </div>
           </>

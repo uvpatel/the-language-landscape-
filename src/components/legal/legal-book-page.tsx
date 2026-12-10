@@ -38,9 +38,9 @@ export function LegalBookPage({
     >
       {/* Top Running Header */}
       {!isCover && (
-        <div className="mb-6 flex items-center justify-between border-b border-[#292724]/10 pb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#81766C] lg:mb-8 lg:text-[11px]">
+        <div className="mb-6 flex items-center justify-between border-b border-[#292724]/10 pb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#635B53] lg:mb-8 lg:text-[11px]">
           <span>{isLeft ? runningHeader ?? "THE LANGUAGE LANDSCAPES" : "OFFICIAL PUBLICATION"}</span>
-          <span className="font-mono text-[#8A2424]">{isRight ? runningHeader : ""}</span>
+          <span className="font-body text-[#000000]">{isRight ? runningHeader : ""}</span>
         </div>
       )}
 
@@ -52,7 +52,7 @@ export function LegalBookPage({
       {/* Bottom Folio / Page Number */}
       {!isCover && pageNumber !== undefined && (
         <div
-          className={`mt-6 flex items-center border-t border-[#292724]/10 pt-3 text-xs font-mono text-[#81766C] lg:mt-8 ${
+          className={`mt-6 flex items-center border-t border-[#292724]/10 pt-3 text-xs font-body text-[#635B53] lg:mt-8 ${
             isLeft ? "justify-start" : "justify-end"
           }`}
         >

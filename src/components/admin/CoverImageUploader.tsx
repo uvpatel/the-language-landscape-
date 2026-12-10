@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { IconUpload, IconTrash, IconReplace, IconAlertCircle } from "@tabler/icons-react";
 
 export interface CoverImageData {
   url: string;
@@ -81,8 +80,7 @@ export function CoverImageUploader({
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 text-xs text-[#B32526]">
-          <IconAlertCircle size={16} />
+        <div className="text-xs text-[#000000]">
           <span>{error}</span>
         </div>
       )}
@@ -99,7 +97,6 @@ export function CoverImageUploader({
 
             <div className="absolute inset-0 flex items-center justify-center gap-3 bg-[#292624]/40 opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
               <label className="flex cursor-pointer items-center gap-1.5 rounded-sm bg-white px-3 py-1.5 text-xs font-medium uppercase tracking-[0.1em] text-[#292624] shadow-sm hover:bg-[#F8F5EF]">
-                <IconReplace size={15} />
                 <span>Replace</span>
                 <input
                   type="file"
@@ -113,9 +110,8 @@ export function CoverImageUploader({
               <button
                 type="button"
                 onClick={() => onChange(undefined)}
-                className="flex items-center gap-1.5 rounded-sm bg-[#B32526] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.1em] text-white shadow-sm hover:bg-[#92211F]"
+                className="flex items-center gap-1.5 rounded-sm bg-[#000000] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.1em] text-white shadow-sm hover:bg-[#B32625]"
               >
-                <IconTrash size={15} />
                 <span>Remove</span>
               </button>
             </div>
@@ -130,14 +126,13 @@ export function CoverImageUploader({
               value={value.alt || ""}
               onChange={(e) => handleAltChange(e.target.value)}
               placeholder="Descriptive alt text for the cover image..."
-              className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-1.5 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+              className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-1.5 text-xs text-[#292624] outline-none focus:border-[#000000]"
             />
           </div>
         </div>
       ) : (
-        <label className="flex aspect-video w-full cursor-pointer flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#D9CFC2] bg-white p-6 text-center transition-colors hover:border-[#B32526] hover:bg-[#F8F5EF]/60">
-          <IconUpload size={28} stroke={1.5} className="text-[#B32526]" />
-          <span className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#292624]">
+        <label className="flex aspect-video w-full cursor-pointer flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#D9CFC2] bg-white p-6 text-center transition-colors hover:border-[#B32625] hover:bg-[#F8F5EF]/60">
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#292624]">
             {isUploading ? "Uploading to Cloudinary..." : "Upload Cover Image"}
           </span>
           <span className="mt-1 text-[11px] text-[#81766C]">

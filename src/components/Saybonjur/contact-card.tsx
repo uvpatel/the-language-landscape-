@@ -1,11 +1,6 @@
 
-import {
-  IconArrowUpRight,
-  type TablerIcon,
-} from "@tabler/icons-react";
-
 interface ContactCardProps {
-  icon: TablerIcon;
+  indexLabel?: string;
   label: string;
   value: string;
   href: string;
@@ -13,7 +8,7 @@ interface ContactCardProps {
 }
 
 export default function ContactCard({
-  icon: Icon,
+  indexLabel,
   label,
   value,
   href,
@@ -24,30 +19,27 @@ export default function ContactCard({
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className="group flex items-start gap-5 border border-[#D9CFC2] bg-[#F8F5EF] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#B32526]/50 hover:shadow-[0_15px_40px_rgba(41,38,36,0.06)] sm:p-7"
+      className="group flex items-start gap-4 rounded-sm border border-[#D9CFC2] bg-[#F8F5EF] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#B32625]/50 hover:shadow-[0_15px_40px_rgba(41,38,36,0.06)] sm:gap-5 sm:p-7"
     >
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#EFE9DF] text-[#B32526] transition-colors group-hover:bg-[#B32526] group-hover:text-white">
-        <Icon size={22} stroke={1.5} />
-      </div>
+      {indexLabel && (
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-[#EFE9DF] font-body text-sm font-semibold text-[#000000] transition-colors group-hover:bg-[#B32625] group-hover:text-white sm:h-12 sm:w-12 sm:text-base">
+          {indexLabel}
+        </span>
+      )}
 
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#81766C]">
+        <span className="block font-body text-xs font-semibold uppercase tracking-[0.18em] text-[#635B53]">
           {label}
-        </p>
+        </span>
 
-        <p className="mt-2 break-words font-[family-name:var(--font-heading)] text-xl text-[#292624] sm:text-2xl">
+        <p className="mt-2 [overflow-wrap:anywhere] font-body text-base font-normal text-[#292624]">
           {value}
         </p>
 
-        <p className="mt-2 text-sm leading-6 text-[#81766C]">
+        <p className="mt-1.5 font-body text-sm font-normal leading-6 text-[#635B53]">
           {description}
         </p>
       </div>
-
-      <IconArrowUpRight
-        size={19}
-        className="shrink-0 text-[#A58B64] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-      />
     </a>
   );
 }

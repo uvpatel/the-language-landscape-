@@ -102,12 +102,12 @@ export function AdminDropdownMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute top-full mt-1.5 min-w-[200px] overflow-hidden rounded-md border border-[#D9CFC2] bg-[#FCFAF7] shadow-[0_14px_34px_-6px_rgba(41,38,36,0.14),0_4px_12px_rgba(41,38,36,0.06)] z-50 ${
+            className={`absolute top-full mt-1.5 min-w-[200px] overflow-hidden rounded-sm border border-[#D9CFC2] bg-[#FCFAF7] shadow-[0_14px_34px_-6px_rgba(41,38,36,0.14),0_4px_12px_rgba(41,38,36,0.06)] z-50 ${
               align === "right" ? "right-0" : "left-0"
             } ${menuClassName}`}
           >
             {/* Top gold/burgundy accent line */}
-            <div className="h-[2px] w-full bg-gradient-to-r from-[#B32526] via-[#A58B64] to-[#B32526]" />
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#000000] via-[#A58B64] to-[#000000]" />
 
             <div className="p-1.5 space-y-0.5">
               {items.map((item, idx) => {
@@ -119,8 +119,8 @@ export function AdminDropdownMenu({
                       item.disabled
                         ? "cursor-not-allowed opacity-40 text-[#81766C]"
                         : isDanger
-                        ? "cursor-pointer text-[#B32526] hover:bg-[#B32526]/10"
-                        : "cursor-pointer text-[#292624] hover:bg-[#F3EEE5] hover:text-[#781E24]"
+                        ? "cursor-pointer text-[#000000] hover:bg-[#B32625]/10 hover:text-[#B32625]"
+                        : "cursor-pointer text-[#292624] hover:bg-[#F3EEE5] hover:text-[#B32625]"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
@@ -128,8 +128,8 @@ export function AdminDropdownMenu({
                         <span
                           className={`shrink-0 ${
                             isDanger
-                              ? "text-[#B32526]"
-                              : "text-[#81766C] group-hover:text-[#781E24]"
+                              ? "text-[#000000]"
+                              : "text-[#81766C] group-hover:text-[#B32625]"
                           }`}
                         >
                           {item.icon}
@@ -146,7 +146,7 @@ export function AdminDropdownMenu({
                     </div>
 
                     {item.badge && (
-                      <span className="rounded-xs bg-[#EFE9DF] px-1.5 py-0.5 text-[9px] font-semibold text-[#514A45]">
+                      <span className="rounded-sm bg-[#EFE9DF] px-1.5 py-0.5 text-[9px] font-semibold text-[#514A45]">
                         {item.badge}
                       </span>
                     )}

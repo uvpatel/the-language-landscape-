@@ -1,21 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import {
-  IconBook,
-  IconEar,
-  IconLanguage,
-  IconMessageCircle,
-  IconPencil,
-} from "@tabler/icons-react";
 import { ease, Reveal } from "./shared";
 
 const pillars = [
-  { label: "Listen", icon: IconEar },
-  { label: "Speak", icon: IconMessageCircle },
-  { label: "Read", icon: IconBook },
-  { label: "Write", icon: IconPencil },
-  { label: "Explore", icon: IconLanguage },
+  "Listen",
+  "Speak",
+  "Read",
+  "Write",
+  "Explore",
 ];
 
 const layers = [
@@ -37,22 +30,22 @@ export default function OurApproach() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#F8F5EF] py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+    <section className="bg-[#F8F5EF] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           {/* Left */}
           <div>
             <Reveal>
-              <h2 className="font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl lg:text-6xl">
+              <h2 className="font-heading text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#292624]">
                 Learning
-                <span className="mt-1 block text-[#B32526]">
+                <span className="mt-1 block text-[#000000]">
                   beyond words.
                 </span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p className="mt-8 max-w-xl text-base leading-8 text-[#514A45] sm:text-lg">
+              <p className="mt-6 max-w-xl font-body text-sm font-normal leading-7 text-[#514A45] sm:mt-8 sm:text-base sm:leading-8">
                 We believe that language is more than a collection of words,
                 rules and expressions. It is an experience shaped by
                 communication, culture and human connection.
@@ -60,26 +53,25 @@ export default function OurApproach() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <p className="mt-5 max-w-xl text-base leading-8 text-[#514A45]">
+              <p className="mt-4 max-w-xl font-body text-sm font-normal leading-7 text-[#514A45] sm:mt-5 sm:text-base sm:leading-8">
                 We encourage learners to listen, read, write, speak and explore
                 language in its many forms.
               </p>
             </Reveal>
 
             {/* Pillar chips */}
-            <div className="mt-10 flex flex-wrap gap-3">
-              {pillars.map(({ label, icon: Icon }, i) => (
+            <div className="mt-8 flex flex-wrap gap-3 sm:mt-10">
+              {pillars.map((label, i) => (
                 <Reveal key={label} delay={0.25 + i * 0.06} y={14}>
                   <motion.span
                     whileHover={
                       shouldReduceMotion
                         ? undefined
-                        : { y: -3, borderColor: "#B32526" }
+                        : { y: -3, borderColor: "#000000" }
                     }
                     transition={{ duration: 0.3, ease }}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#D9CFC2] px-5 py-2.5 text-sm text-[#292624]"
+                    className="inline-flex items-center rounded-sm border border-[#D9CFC2] px-5 py-2.5 font-body text-sm font-normal text-[#292624]"
                   >
-                    <Icon size={16} className="text-[#B32526]" stroke={1.6} />
                     {label}
                   </motion.span>
                 </Reveal>
@@ -93,15 +85,15 @@ export default function OurApproach() {
             <ul className="space-y-8">
               {layers.map((layer, i) => (
                 <Reveal key={layer.title} delay={i * 0.12}>
-                  <li className="relative flex gap-6">
-                    <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B32526]/30 bg-[#F8F5EF] text-xs font-semibold text-[#B32526]">
+                  <li className="relative flex gap-5 sm:gap-6">
+                    <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#000000]/30 bg-[#F8F5EF] font-body text-xs font-semibold text-[#000000]">
                       0{i + 1}
                     </span>
-                    <div className="pt-1.5">
-                      <h3 className="font-[family-name:var(--font-heading)] text-2xl text-[#292624]">
+                    <div className="pt-1">
+                      <h3 className="font-heading text-2xl font-semibold text-[#292624]">
                         {layer.title}
                       </h3>
-                      <p className="mt-2 max-w-sm text-sm leading-7 text-[#514A45]">
+                      <p className="mt-2 max-w-sm font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base">
                         {layer.text}
                       </p>
                     </div>

@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import { IconFeather } from "@tabler/icons-react";
 
 interface ArticleAuthorProps {
   name: string;
@@ -29,8 +28,8 @@ export function ArticleAuthor({
               sizes="64px"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#B32526]/10 text-[#B32526]">
-              <IconFeather size={26} stroke={1.6} />
+            <div className="flex h-full w-full items-center justify-center bg-[#000000]/10 font-body text-xl font-semibold text-[#000000]">
+              {name.charAt(0).toUpperCase()}
             </div>
           )}
         </div>
@@ -38,15 +37,15 @@ export function ArticleAuthor({
         {/* Info */}
         <div className="flex-1">
           <div className="flex flex-wrap items-baseline gap-2">
-            <h4 className="font-serif text-xl font-normal text-[#292624]">
+            <h4 className="font-heading text-xl font-semibold text-[#292624]">
               {name}
             </h4>
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#81766C]">
+            <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#635B53]">
               · {role}
             </span>
           </div>
 
-          <p className="mt-2 text-sm leading-relaxed text-[#514A45]">
+          <p className="mt-2 font-body text-sm font-normal leading-7 text-[#514A45]">
             {bio}
           </p>
         </div>

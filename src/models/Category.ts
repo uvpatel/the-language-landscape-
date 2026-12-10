@@ -16,7 +16,7 @@ const CategorySchema = new Schema<ICategory>(
     slug: { type: String, required: true, unique: true, trim: true, lowercase: true, index: true },
     subtitle: { type: String, default: "" },
     description: { type: String, default: "" },
-    accentColor: { type: String, default: "#B32526" },
+    accentColor: { type: String, default: "#000000" },
   },
   {
     timestamps: true,
@@ -32,7 +32,7 @@ export const DEFAULT_CATEGORIES = [
     slug: "learn-french",
     subtitle: "Grammar, Vocabulary & Fluency",
     description: "Discover French grammar, vocabulary, pronunciation and practical language-learning tips.",
-    accentColor: "#B32526",
+    accentColor: "#000000",
   },
   {
     title: "Language & Linguistics",

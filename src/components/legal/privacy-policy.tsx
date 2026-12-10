@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { IconArrowDown, IconShieldLock, IconDatabase, IconUserCheck } from "@tabler/icons-react";
 import { motion, useReducedMotion } from "motion/react";
 import { privacyPolicy, privacyEffectiveDate } from "@/lib/legal/data";
 import { DocumentToc } from "./document-toc";
@@ -13,21 +12,18 @@ const privacyHighlights = [
     label: "Information Collection",
     desc: "Personal identification, placement scores, and session logs collected solely for academic delivery.",
     targetId: "pp-clause-1",
-    icon: IconDatabase,
   },
   {
     num: "02",
     label: "Data Protection",
     desc: "Standard TLS encryption, restricted access, and cross-border compliance (PIPEDA & DPDPA).",
     targetId: "pp-clause-4",
-    icon: IconShieldLock,
   },
   {
     num: "03",
     label: "Your Rights",
     desc: "Direct statutory access, record rectification, consent withdrawal, and deletion requests.",
     targetId: "pp-clause-8",
-    icon: IconUserCheck,
   },
 ];
 
@@ -68,7 +64,7 @@ export function PrivacyPolicy() {
         {/* Document Running Header & Identification */}
         <div className="mb-12 border-b border-[#292724]/10 pb-8 sm:mb-16">
           <div className="flex flex-wrap items-center justify-end gap-4">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#81766C]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#635B53]">
               <span>Effective Date:</span>
               <span className="text-[#292724]">{privacyEffectiveDate}</span>
             </div>
@@ -76,18 +72,18 @@ export function PrivacyPolicy() {
 
           <h2
             id="privacy-heading"
-            className="mt-5 font-[family-name:var(--font-heading)] text-4xl font-medium tracking-tight text-[#292724] sm:text-5xl lg:text-6xl"
+            className="mt-5 font-heading text-3xl font-semibold tracking-tight text-[#292724] sm:text-5xl lg:text-6xl"
           >
             Privacy Policy
           </h2>
 
-          <p className="mt-3 text-base text-[#514A45] sm:text-lg">
+          <p className="mt-3 font-body text-sm font-normal text-[#514A45] sm:text-base">
             How The Language Landscapes Inc. handles, protects, and respects your personal data.
           </p>
 
           {/* Opening Statement */}
-          <div className="mt-8 border-l-2 border-[#8A2424] bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(41,39,36,0.02)] sm:p-7">
-            <p className="text-[15px] leading-relaxed text-[#292724] sm:text-base">
+          <div className="mt-8 border-l-2 border-[#000000] bg-[#FFFFFF] p-5 shadow-[0_2px_12px_rgba(41,39,36,0.02)] sm:p-7">
+            <p className="font-body text-sm font-normal leading-7 text-[#292724] sm:text-base">
               At The Language Landscapes Inc. (TLL), we believe trust is earned,
               not assumed. Your personal information is treated with care,
               respect and responsibility. This Privacy Policy explains how we
@@ -113,46 +109,40 @@ export function PrivacyPolicy() {
             {/* Privacy Highlights Navigation Aids */}
             <div className="mb-12">
               <div className="mb-4 flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#81766C]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#635B53]">
                   Privacy Framework Highlights
                 </span>
-                <span className="text-xs text-[#81766C]">Quick Access</span>
+                <span className="text-xs text-[#635B53]">Quick Access</span>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                {privacyHighlights.map((highlight) => {
-                  const Icon = highlight.icon;
-
-                  return (
-                    <Link
-                      key={highlight.targetId}
-                      href={`#${highlight.targetId}`}
-                      className="group flex flex-col justify-between border border-[#292724]/10 bg-[#FFFFFF] p-5 transition-all duration-200 hover:border-[#8A2424] hover:shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#8A2424]"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between text-[#81766C]">
-                          <span className="font-mono text-xs font-semibold text-[#8A2424]">
-                            {highlight.num}
-                          </span>
-                          <Icon size={18} stroke={1.5} className="text-[#81766C] group-hover:text-[#8A2424] transition-colors" />
-                        </div>
-
-                        <h4 className="mt-3 font-[family-name:var(--font-heading)] text-base font-medium text-[#292724] group-hover:text-[#8A2424] transition-colors">
-                          {highlight.label}
-                        </h4>
-
-                        <p className="mt-2 text-xs leading-relaxed text-[#514A45]">
-                          {highlight.desc}
-                        </p>
+                {privacyHighlights.map((highlight) => (
+                  <Link
+                    key={highlight.targetId}
+                    href={`#${highlight.targetId}`}
+                    className="group flex flex-col justify-between rounded-sm border border-[#292724]/10 bg-[#FFFFFF] p-5 transition-all duration-200 hover:border-[#B32625] hover:shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B32625]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[#635B53]">
+                        <span className="font-body text-xs font-semibold text-[#000000]">
+                          {highlight.num}
+                        </span>
                       </div>
 
-                      <div className="mt-4 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#8A2424]">
-                        <span>Read clause</span>
-                        <IconArrowDown size={13} className="transition-transform group-hover:translate-y-0.5" />
-                      </div>
-                    </Link>
-                  );
-                })}
+                      <h4 className="mt-3 font-heading text-base font-semibold text-[#292724] group-hover:text-[#B32625] transition-colors">
+                        {highlight.label}
+                      </h4>
+
+                      <p className="mt-2 font-body text-sm font-normal leading-6 text-[#514A45]">
+                        {highlight.desc}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#000000] group-hover:text-[#B32625]">
+                      <span>Read clause</span>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -186,10 +176,10 @@ export function PrivacyPolicy() {
                       >
                         {/* Animated Timeline Marker */}
                         <span
-                          className={`absolute -left-8 sm:-left-11 top-1 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border text-[10px] sm:text-[11px] font-mono font-semibold transition-all duration-300 ${
+                          className={`absolute -left-8 sm:-left-11 top-1 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border text-[10px] sm:text-[11px] font-body font-semibold transition-all duration-300 ${
                             isActive
-                              ? "border-[#8A2424] bg-[#8A2424] text-white shadow-xs scale-105"
-                              : "border-[#292724]/20 bg-[#FFFFFF] text-[#81766C]"
+                              ? "border-[#000000] bg-[#000000] text-white shadow-xs scale-105"
+                              : "border-[#292724]/20 bg-[#FFFFFF] text-[#635B53]"
                           }`}
                           aria-hidden="true"
                         >
@@ -197,7 +187,7 @@ export function PrivacyPolicy() {
                         </span>
 
                         {/* Clause Heading */}
-                        <h3 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight text-[#292724] sm:text-3xl">
+                        <h3 className="font-heading text-xl font-semibold tracking-tight text-[#292724] sm:text-2xl">
                           {clause.title}
                         </h3>
 
@@ -206,7 +196,7 @@ export function PrivacyPolicy() {
                           {clause.paragraphs.map((p, pIdx) => (
                             <p
                               key={pIdx}
-                              className="text-[15px] leading-8 text-[#514A45] sm:text-base"
+                              className="font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8"
                             >
                               {p}
                             </p>
@@ -215,7 +205,7 @@ export function PrivacyPolicy() {
 
                         {/* Structured Semantic Lists */}
                         {clause.list && clause.list.length > 0 && (
-                          <ul className="mt-4 space-y-2.5 pl-5 text-[15px] leading-7 text-[#514A45]">
+                          <ul className="mt-4 space-y-2.5 pl-5 font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base">
                             {clause.list.map((item, itemIdx) => (
                               <li key={itemIdx} className="list-disc pl-1">
                                 {item}

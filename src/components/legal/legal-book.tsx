@@ -9,28 +9,33 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
-import {
-  IconArrowUpRight,
-  IconBookmark,
-  IconDatabase,
-  IconShieldLock,
-  IconUserCheck,
-} from "@tabler/icons-react";
 import { LegalBookPage } from "./legal-book-page";
+import { AnimatedArrowDownIcon } from "@/components/ui/animated-icons";
 import {
   termsAndConditions,
   privacyPolicy,
   privacyEffectiveDate,
 } from "@/lib/legal/data";
+import { TermsAndConditions } from "./terms-and-conditions";
+import { PrivacyPolicy } from "./privacy-policy";
 
 export function LegalBook() {
   const runwayRef = useRef<HTMLDivElement>(null);
   const [currentSpread, setCurrentSpread] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [mobilePageMode, setMobilePageMode] = useState<"left" | "right">("left");
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
   const totalSpreads = 8;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Native Scroll-Driven Progress Tracking
   const { scrollYProgress } = useScroll({
@@ -71,6 +76,15 @@ export function LegalBook() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [totalSpreads]);
+
+  if (!isDesktop) {
+    return (
+      <div id="legal-book-runway" className="w-full bg-[#F7F5F0]">
+        <TermsAndConditions />
+        <PrivacyPolicy />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -172,13 +186,13 @@ export function LegalBook() {
                       <LegalBookPage side="left" isCover>
                         <div className="flex h-full flex-col justify-between border border-[#292724]/10 bg-[#FDFCFA] p-8 sm:p-10 lg:p-12 xl:p-14">
                           <div>
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#81766C]">
+                            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#635B53]">
                               ACADEMIC REPOSITORY
                             </span>
-                            <h3 className="mt-4 font-[family-name:var(--font-heading)] text-2xl font-medium text-[#292724]">
+                            <h3 className="mt-4 font-heading text-2xl font-semibold text-[#292724]">
                               The Language Landscapes
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               Official governance, student agreements, and digital
                               privacy provisions for language learners
                               internationally.
@@ -186,10 +200,10 @@ export function LegalBook() {
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-6">
-                            <p className="text-[11px] font-mono uppercase tracking-wider text-[#8A2424]">
+                            <p className="font-body text-sm font-normal uppercase tracking-wider text-[#000000]">
                               FIRST DIGITAL EDITION / 2026
                             </p>
-                            <p className="mt-1 text-[11px] text-[#81766C]">
+                            <p className="mt-1 font-body text-sm font-normal text-[#635B53]">
                               Enforceable across India, Canada, and global
                               operations.
                             </p>
@@ -204,34 +218,30 @@ export function LegalBook() {
                       }`}
                     >
                       <LegalBookPage side="right" isCover>
-                        <div className="flex h-full flex-col justify-between border-2 border-[#8A2424]/30 bg-[#FFFFFF] p-8 sm:p-12 lg:p-14 xl:p-16 shadow-xs">
+                        <div className="flex h-full flex-col justify-between border-2 border-[#000000]/30 bg-[#FFFFFF] p-8 sm:p-12 lg:p-14 xl:p-16 shadow-xs">
                           <div>
-                            <div className="flex items-center gap-2">
-                              <IconBookmark
-                                size={18}
-                                className="text-[#8A2424]"
-                              />
-                              <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A2424]">
+                            <div>
+                              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#000000]">
                                 LEGAL DOCUMENTATION / 2026
                               </span>
                             </div>
 
-                            <h2 className="mt-8 font-[family-name:var(--font-heading)] text-4xl font-medium leading-[1.1] text-[#292724] sm:text-5xl lg:text-6xl">
+                            <h2 className="mt-8 font-heading text-4xl font-semibold leading-[1.1] text-[#292724] sm:text-5xl lg:text-6xl">
                               Legal &amp; Policies
                             </h2>
 
-                            <div className="my-6 h-0.5 w-12 bg-[#8A2424]" />
+                            <div className="my-6 h-0.5 w-12 bg-[#000000]" />
 
-                            <p className="text-sm leading-relaxed text-[#514A45] sm:text-base">
+                            <p className="font-body text-sm font-normal leading-relaxed text-[#514A45] sm:text-base">
                               Terms, privacy, and the principles that guide our
                               relationship with every language learner.
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-6">
-                            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8A2424]">
+                            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#000000]">
                               <span>Scroll down to open Chapter One</span>
-                              <span className="animate-bounce">↓</span>
+                              <AnimatedArrowDownIcon />
                             </span>
                           </div>
                         </div>
@@ -255,20 +265,20 @@ export function LegalBook() {
                       >
                         <div className="space-y-6">
                           <div>
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A2424]">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#000000]">
                               CHAPTER 01
                             </span>
-                            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-medium text-[#292724] sm:text-4xl">
+                            <h2 className="mt-2 font-heading text-3xl font-semibold text-[#292724] sm:text-4xl">
                               Terms &amp; Conditions
                             </h2>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               The agreement governing your use of The Language
                               Landscapes services.
                             </p>
                           </div>
 
-                          <div className="border-l-2 border-[#8A2424] bg-[#F7F5F0] p-5">
-                            <p className="text-[13px] leading-relaxed text-[#292724]">
+                          <div className="border-l-2 border-[#000000] bg-[#F7F5F0] p-5">
+                            <p className="font-body text-sm font-normal leading-relaxed text-[#292724]">
                               Welcome to The Language Landscapes Inc. (TLL). By
                               accessing our website, enrolling in our courses or
                               using our services, you agree to comply with and be
@@ -279,10 +289,10 @@ export function LegalBook() {
                           </div>
 
                           <div className="pt-2">
-                            <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#81766C]">
+                            <span className="block font-body text-xs font-semibold uppercase tracking-[0.18em] text-[#635B53]">
                               Part One: Scope &amp; Access
                             </span>
-                            <p className="mt-1 text-xs text-[#81766C]">
+                            <p className="mt-1 font-body text-sm font-normal text-[#635B53]">
                               Clauses 01 &amp; 02 on opposing page establish
                               operational scope and digital use standards.
                             </p>
@@ -303,29 +313,29 @@ export function LegalBook() {
                       >
                         <div className="space-y-7">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               01
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[0].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[0].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-5">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               02
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[1].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[1].paragraphs[0]}
                             </p>
                             {termsAndConditions[1].list && (
-                              <ul className="mt-3 space-y-1.5 pl-4 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                              <ul className="mt-3 space-y-1.5 pl-4 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                                 {termsAndConditions[1].list.map((item, idx) => (
                                   <li key={idx} className="list-disc pl-1">
                                     {item}
@@ -355,25 +365,25 @@ export function LegalBook() {
                       >
                         <div className="space-y-7">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               03
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[2].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[2].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-5">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               04
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[3].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[3].paragraphs[0]}
                             </p>
                           </div>
@@ -393,29 +403,29 @@ export function LegalBook() {
                       >
                         <div className="space-y-7">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               05
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[4].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[4].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-5">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               06
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[5].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[5].paragraphs[0]}
                             </p>
                             {termsAndConditions[5].list && (
-                              <ul className="mt-3 space-y-1.5 pl-4 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                              <ul className="mt-3 space-y-1.5 pl-4 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                                 {termsAndConditions[5].list.map((item, idx) => (
                                   <li key={idx} className="list-disc pl-1">
                                     {item}
@@ -445,29 +455,29 @@ export function LegalBook() {
                       >
                         <div className="space-y-6">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               07
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[6].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[6].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-5">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               08
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                               {termsAndConditions[7].title}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                            <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[7].paragraphs[0]}
                             </p>
                             {termsAndConditions[7].list && (
-                              <ul className="mt-3 space-y-1.5 pl-4 text-xs leading-relaxed text-[#514A45] sm:text-[13px]">
+                              <ul className="mt-3 space-y-1.5 pl-4 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                                 {termsAndConditions[7].list.map((item, idx) => (
                                   <li key={idx} className="list-disc pl-1">
                                     {item}
@@ -492,49 +502,49 @@ export function LegalBook() {
                       >
                         <div className="space-y-4">
                           <div>
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-[11px] font-semibold text-[#000000]">
                               09
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {termsAndConditions[8].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[8].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-3">
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               10
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {termsAndConditions[9].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[9].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-3">
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               11
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {termsAndConditions[10].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[10].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-3">
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               12
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {termsAndConditions[11].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {termsAndConditions[11].paragraphs[0]}
                             </p>
                           </div>
@@ -559,22 +569,22 @@ export function LegalBook() {
                       >
                         <div className="space-y-6">
                           <div>
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A2424]">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#000000]">
                               CHAPTER 02
                             </span>
-                            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-medium text-[#292724] sm:text-4xl">
+                            <h2 className="mt-2 font-heading text-3xl font-semibold text-[#292724] sm:text-4xl">
                               Privacy Policy
                             </h2>
-                            <p className="mt-1 text-xs text-[#81766C]">
+                            <p className="mt-1 font-body text-sm font-normal text-[#635B53]">
                               Your information. Your privacy. Our responsibility.
                             </p>
-                            <p className="mt-1 font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <p className="mt-1 font-body text-sm font-normal text-[#000000]">
                               Effective Date: {privacyEffectiveDate}
                             </p>
                           </div>
 
-                          <div className="border-l-2 border-[#8A2424] bg-[#F7F5F0] p-4">
-                            <p className="text-[12px] leading-relaxed text-[#292724]">
+                          <div className="border-l-2 border-[#000000] bg-[#F7F5F0] p-4">
+                            <p className="font-body text-sm font-normal leading-relaxed text-[#292724]">
                               At The Language Landscapes Inc. (TLL), we believe
                               trust is earned, not assumed. Your personal
                               information is treated with care, respect and
@@ -587,38 +597,26 @@ export function LegalBook() {
                           {/* Privacy Highlights */}
                           <div className="grid grid-cols-3 gap-2 border-t border-[#292724]/10 pt-4">
                             <div className="border border-[#292724]/10 bg-[#FFFFFF] p-2.5">
-                              <IconDatabase
-                                size={15}
-                                className="text-[#8A2424]"
-                              />
-                              <p className="mt-1 text-[10px] font-bold text-[#292724]">
+                              <p className="text-sm font-normal text-[#292724]">
                                 01. Collection
                               </p>
-                              <p className="text-[9px] text-[#81766C]">
+                              <p className="text-xs text-[#635B53]">
                                 Academic &amp; learner data
                               </p>
                             </div>
                             <div className="border border-[#292724]/10 bg-[#FFFFFF] p-2.5">
-                              <IconShieldLock
-                                size={15}
-                                className="text-[#8A2424]"
-                              />
-                              <p className="mt-1 text-[10px] font-bold text-[#292724]">
+                              <p className="text-sm font-normal text-[#292724]">
                                 02. Security
                               </p>
-                              <p className="text-[9px] text-[#81766C]">
+                              <p className="text-xs text-[#635B53]">
                                 TLS &amp; cross-border
                               </p>
                             </div>
                             <div className="border border-[#292724]/10 bg-[#FFFFFF] p-2.5">
-                              <IconUserCheck
-                                size={15}
-                                className="text-[#8A2424]"
-                              />
-                              <p className="mt-1 text-[10px] font-bold text-[#292724]">
+                              <p className="text-sm font-normal text-[#292724]">
                                 03. Rights
                               </p>
-                              <p className="text-[9px] text-[#81766C]">
+                              <p className="text-xs text-[#635B53]">
                                 Access &amp; deletion
                               </p>
                             </div>
@@ -638,18 +636,18 @@ export function LegalBook() {
                         side="right"
                       >
                         <div>
-                          <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                          <span className="font-body text-xs font-semibold text-[#000000]">
                             01
                           </span>
-                          <h3 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-medium text-[#292724]">
+                          <h3 className="mt-1 font-heading text-xl font-semibold text-[#292724]">
                             {privacyPolicy[0].title}
                           </h3>
-                          <p className="mt-2 text-xs leading-relaxed text-[#514A45]">
+                          <p className="mt-2 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                             {privacyPolicy[0].paragraphs[0]}
                           </p>
 
                           {privacyPolicy[0].list && (
-                            <ul className="mt-3 space-y-2 pl-4 text-xs leading-relaxed text-[#514A45]">
+                            <ul className="mt-3 space-y-2 pl-4 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[0].list.map((item, idx) => (
                                 <li key={idx} className="list-disc pl-1">
                                   {item}
@@ -678,17 +676,17 @@ export function LegalBook() {
                       >
                         <div className="space-y-6">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               02
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-lg font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-lg font-semibold text-[#292724]">
                               {privacyPolicy[1].title}
                             </h3>
-                            <p className="mt-1 text-[11px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[1].paragraphs[0]}
                             </p>
                             {privacyPolicy[1].list && (
-                              <ul className="mt-2 space-y-1 pl-4 text-[11px] leading-relaxed text-[#514A45]">
+                              <ul className="mt-2 space-y-1 pl-4 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                                 {privacyPolicy[1].list.map((item, idx) => (
                                   <li key={idx} className="list-disc pl-1">
                                     {item}
@@ -699,17 +697,17 @@ export function LegalBook() {
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-4">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               03
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-lg font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-lg font-semibold text-[#292724]">
                               {privacyPolicy[2].title}
                             </h3>
-                            <p className="mt-1 text-[11px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[2].paragraphs[0]}
                             </p>
                             {privacyPolicy[2].list && (
-                              <ul className="mt-2 space-y-1 pl-4 text-[11px] leading-relaxed text-[#514A45]">
+                              <ul className="mt-2 space-y-1 pl-4 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                                 {privacyPolicy[2].list.map((item, idx) => (
                                   <li key={idx} className="list-disc pl-1">
                                     {item}
@@ -734,37 +732,37 @@ export function LegalBook() {
                       >
                         <div className="space-y-5">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               04
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[3].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[3].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-4">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               05
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[4].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[4].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-4">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               06
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[5].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[5].paragraphs[0]}
                             </p>
                           </div>
@@ -789,29 +787,29 @@ export function LegalBook() {
                       >
                         <div className="space-y-5">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               07
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[6].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[6].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-4">
-                            <span className="font-mono text-xs font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               08
                             </span>
-                            <h3 className="mt-1 font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="mt-1 font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[7].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[7].paragraphs[0]}
                             </p>
                             {privacyPolicy[7].list && (
-                              <ul className="mt-2 space-y-1 pl-4 text-[11px] leading-relaxed text-[#514A45]">
+                              <ul className="mt-2 space-y-1 pl-4 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                                 {privacyPolicy[7].list.map((item, idx) => (
                                   <li key={idx} className="list-disc pl-1">
                                     {item}
@@ -836,49 +834,49 @@ export function LegalBook() {
                       >
                         <div className="space-y-4">
                           <div>
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-[11px] font-semibold text-[#000000]">
                               09
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[8].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[8].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-3">
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               10
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[9].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[9].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-3">
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               11
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[10].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[10].paragraphs[0]}
                             </p>
                           </div>
 
                           <div className="border-t border-[#292724]/10 pt-3">
-                            <span className="font-mono text-[11px] font-semibold text-[#8A2424]">
+                            <span className="font-body text-xs font-semibold text-[#000000]">
                               12
                             </span>
-                            <h3 className="font-[family-name:var(--font-heading)] text-base font-medium text-[#292724]">
+                            <h3 className="font-heading text-base font-semibold text-[#292724]">
                               {privacyPolicy[11].title}
                             </h3>
-                            <p className="mt-1 text-[12px] leading-relaxed text-[#514A45]">
+                            <p className="mt-1 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               {privacyPolicy[11].paragraphs[0]}
                             </p>
                           </div>
@@ -903,13 +901,13 @@ export function LegalBook() {
                       >
                         <div className="flex h-full flex-col justify-between space-y-6">
                           <div>
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A2424]">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#000000]">
                               PUBLICATION METADATA
                             </span>
-                            <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium text-[#292724]">
+                            <h3 className="mt-2 font-heading text-2xl font-semibold text-[#292724]">
                               Academic Colophon
                             </h3>
-                            <p className="mt-3 text-xs leading-relaxed text-[#514A45]">
+                            <p className="mt-3 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               This digital publication constitutes the
                               authoritative legal documentation of The Language
                               Landscapes Inc., governing all language training
@@ -918,7 +916,7 @@ export function LegalBook() {
                             </p>
                           </div>
 
-                          <div className="space-y-3 border-t border-[#292724]/10 pt-4 text-[11px] text-[#514A45]">
+                          <div className="space-y-3 border-t border-[#292724]/10 pt-4 font-body text-sm font-normal text-[#514A45]">
                             <p>
                               <strong className="text-[#292724]">
                                 Published By:
@@ -958,17 +956,17 @@ export function LegalBook() {
                         runningHeader="THE LANGUAGE LANDSCAPES"
                         side="right"
                       >
-                        <div className="flex h-full flex-col justify-between border-2 border-[#8A2424]/30 bg-[#FFFFFF] p-6 sm:p-10 lg:p-12 xl:p-14">
+                        <div className="flex h-full flex-col justify-between rounded-sm border-2 border-[#000000]/30 bg-[#FFFFFF] p-6 sm:p-10 lg:p-12 xl:p-14">
                           <div>
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A2424]">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#000000]">
                               DIRECT SUPPORT
                             </span>
 
-                            <h3 className="mt-4 font-[family-name:var(--font-heading)] text-2xl font-medium leading-snug text-[#292724] sm:text-3xl">
+                            <h3 className="mt-4 font-heading text-2xl font-semibold leading-snug text-[#292724] sm:text-3xl">
                               Questions about our policies?
                             </h3>
 
-                            <p className="mt-3 text-xs leading-relaxed text-[#514A45] sm:text-sm">
+                            <p className="mt-3 font-body text-sm font-normal leading-relaxed text-[#514A45]">
                               We&apos;re here to help. If you have questions about
                               our terms or how we handle your personal
                               information, get in touch with our team.
@@ -978,20 +976,16 @@ export function LegalBook() {
                           <div className="border-t border-[#292724]/10 pt-6">
                             <Link
                               href="/contact"
-                              className="group inline-flex items-center gap-2 border border-[#8A2424] bg-[#8A2424] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#6E1C1C]"
+                              className="group inline-flex items-center gap-2 rounded-sm border border-[#000000] bg-[#000000] px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#B32625]"
                             >
                               <span>Contact Us</span>
-                              <IconArrowUpRight
-                                size={15}
-                                className="transition-transform group-hover:translate-x-0.5"
-                              />
                             </Link>
 
-                            <p className="mt-4 text-[11px] text-[#81766C]">
+                            <p className="mt-4 font-body text-sm font-normal text-[#635B53]">
                               Email:{" "}
                               <a
                                 href="mailto:connect@thelanguagefoundation.com"
-                                className="underline hover:text-[#8A2424]"
+                                className="underline hover:text-[#B32625]"
                               >
                                 connect@thelanguagefoundation.com
                               </a>

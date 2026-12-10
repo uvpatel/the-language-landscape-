@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { IconChevronDown } from "@tabler/icons-react";
+import { AnimatedPlusMinusIcon } from "@/components/ui/animated-icons";
 
 interface FAQQuestionProps {
   id: string;
@@ -31,28 +31,22 @@ export default function FAQQuestion({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className="group flex w-full items-center justify-between gap-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B32526] focus-visible:ring-offset-2"
+        className="group flex w-full items-center justify-between gap-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#000000] focus-visible:ring-offset-2"
       >
-        <span className="text-[15px] font-medium leading-relaxed text-[#292624] transition-colors group-hover:text-[#B32526] sm:text-base">
+        <span className="font-body text-sm font-semibold leading-relaxed text-[#292624] transition-colors group-hover:text-[#B32625] sm:text-base">
           {question}
         </span>
 
-        {/* Minimal square chevron control */}
+        {/* Minimal square toggle control */}
         <span
-          className={`flex h-7 w-7 shrink-0 items-center justify-center border transition-all duration-300 ${
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-out)] group-active:scale-95 ${
             isOpen
-              ? "border-[#B32526] bg-[#B32526] text-[#F8F5EF]"
-              : "border-[#D9CFC2] bg-transparent text-[#81766C] group-hover:border-[#B32526] group-hover:text-[#B32526]"
+              ? "border-[#000000] bg-[#000000] text-[#F8F5EF]"
+              : "border-[#D9CFC2] bg-transparent text-[#635B53] group-hover:border-[#B32625] group-hover:text-[#B32625]"
           }`}
           aria-hidden="true"
         >
-          <IconChevronDown
-            size={15}
-            stroke={2}
-            className={`transition-transform duration-300 ${
-              isOpen ? "rotate-180" : ""
-            }`}
-          />
+          <AnimatedPlusMinusIcon isOpen={isOpen} size={13} />
         </span>
       </button>
 
@@ -85,7 +79,7 @@ export default function FAQQuestion({
             className="overflow-hidden"
           >
             <div className="pb-6 pr-6 sm:pr-10">
-              <p className="text-[14px] leading-7 text-[#514A45] sm:text-[15px]">
+              <p className="font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base">
                 {answer}
               </p>
             </div>

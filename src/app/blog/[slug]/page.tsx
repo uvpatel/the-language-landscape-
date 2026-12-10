@@ -116,7 +116,7 @@ export default async function ArticlePage({ params }: PageProps) {
       {/* Draft Preview Banner for Authenticated Administrator */}
       {article.status === "draft" && (
         <div className="mx-auto mb-8 max-w-[1440px] px-6 sm:px-10 lg:px-16">
-          <div className="flex items-center justify-between rounded-sm border border-amber-500/40 bg-amber-500/10 p-4 text-xs font-medium text-amber-900">
+          <div className="flex items-center justify-between rounded-sm border border-amber-500/40 bg-amber-500/10 p-4 font-body text-xs font-semibold text-amber-900">
             <span>
               ✦ <strong>Editorial Preview:</strong> This article is currently saved as an unpublished draft. It is only visible to you.
             </span>

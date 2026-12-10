@@ -3,7 +3,6 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
-import { IconCheck, IconSend } from "@tabler/icons-react";
 
 import { programOptions, proficiencyOptions } from "@/data/say-bonjur/data";
 import PremiumSelect from "./premium-select";
@@ -40,25 +39,25 @@ export default function InquiryForm() {
   }
 
   const inputClass =
-    "w-full border-b border-[#D9CFC2] bg-transparent px-0 py-4 text-sm text-[#292624] outline-none transition-colors placeholder:text-[#A69B90] focus:border-[#B32526]";
+    "w-full border-b border-[#D9CFC2] bg-transparent px-0 py-3.5 font-body text-base font-normal text-[#292624] outline-none transition-colors placeholder:text-[#635B53] focus:border-[#000000]";
 
   return (
-    <div className="border border-[#D9CFC2] bg-[#F8F5EF] p-6 sm:p-9 lg:p-11">
+    <div className="rounded-sm border border-[#D9CFC2] bg-[#F8F5EF] p-5 sm:p-9 lg:p-11">
       {submitted ? (
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex min-h-[440px] flex-col items-center justify-center text-center"
+          className="flex min-h-[380px] flex-col items-center justify-center text-center sm:min-h-[440px]"
         >
-          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#788477]/10 text-[#788477]">
-            <IconCheck size={32} stroke={1.5} />
+          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#788477]/10 font-body text-base font-semibold text-[#788477]">
+            Sent
           </div>
 
-          <h3 className="font-[family-name:var(--font-heading)] text-4xl text-[#292624]">
+          <h3 className="font-heading text-3xl font-semibold text-[#292624] sm:text-4xl">
             Thank you for reaching out.
           </h3>
 
-          <p className="mt-5 max-w-md text-sm leading-7 text-[#514A45]">
+          <p className="mt-5 max-w-md font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base">
             We&apos;ve received your enquiry and look forward to connecting
             with you.
           </p>
@@ -69,20 +68,20 @@ export default function InquiryForm() {
               setSubmitted(false);
               setFormData(initialFormData);
             }}
-            className="mt-8 text-sm font-semibold text-[#B32526] underline underline-offset-4"
+            className="mt-8 min-h-11 font-body text-sm font-semibold text-[#000000] underline underline-offset-4"
           >
             Send another enquiry
           </button>
         </motion.div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-9">
-          <div className="grid gap-8 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} className="space-y-8 sm:space-y-9">
+          <div className="grid gap-7 sm:grid-cols-2 sm:gap-8">
             <div>
               <label
                 htmlFor="name"
-                className="text-xs font-semibold text-[#514A45]"
+                className="font-body text-sm font-semibold text-[#514A45]"
               >
-                Full Name <span className="text-[#B32526]">*</span>
+                Full Name <span className="text-[#000000]">*</span>
               </label>
 
               <input
@@ -101,9 +100,9 @@ export default function InquiryForm() {
             <div>
               <label
                 htmlFor="email"
-                className="text-xs font-semibold text-[#514A45]"
+                className="font-body text-sm font-semibold text-[#514A45]"
               >
-                Email Address <span className="text-[#B32526]">*</span>
+                Email Address <span className="text-[#000000]">*</span>
               </label>
 
               <input
@@ -122,9 +121,9 @@ export default function InquiryForm() {
             <div>
               <label
                 htmlFor="phone"
-                className="text-xs font-semibold text-[#514A45]"
+                className="font-body text-sm font-semibold text-[#514A45]"
               >
-                Phone Number <span className="text-[#B32526]">*</span>
+                Phone Number <span className="text-[#000000]">*</span>
               </label>
 
               <input
@@ -143,10 +142,10 @@ export default function InquiryForm() {
             <div>
               <label
                 htmlFor="program"
-                className="text-xs font-semibold text-[#514A45]"
+                className="font-body text-sm font-semibold text-[#514A45]"
               >
                 Program of Interest{" "}
-                <span className="text-[#B32526]">*</span>
+                <span className="text-[#000000]">*</span>
               </label>
 
               <PremiumSelect
@@ -163,7 +162,7 @@ export default function InquiryForm() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="proficiency"
-                className="text-xs font-semibold text-[#514A45]"
+                className="font-body text-sm font-semibold text-[#514A45]"
               >
                 Current Language Proficiency
               </label>
@@ -181,9 +180,9 @@ export default function InquiryForm() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="message"
-                className="text-xs font-semibold text-[#514A45]"
+                className="font-body text-sm font-semibold text-[#514A45]"
               >
-                Your Message <span className="text-[#B32526]">*</span>
+                Your Message <span className="text-[#000000]">*</span>
               </label>
 
               <textarea
@@ -200,20 +199,15 @@ export default function InquiryForm() {
           </div>
 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xs text-xs leading-6 text-[#81766C]">
+            <p className="max-w-xs font-body text-sm font-normal leading-6 text-[#635B53]">
               Your information will only be used to respond to your enquiry.
             </p>
 
             <button
               type="submit"
-              className="group inline-flex min-h-14 items-center justify-center gap-3 bg-[#B32526] px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#781E24]"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-[#000000] px-8 py-3.5 font-body text-sm font-semibold text-white transition-colors hover:bg-[#B32625]"
             >
               Send Your Enquiry
-
-              <IconSend
-                size={17}
-                className="transition-transform group-hover:translate-x-1"
-              />
             </button>
           </div>
         </form>

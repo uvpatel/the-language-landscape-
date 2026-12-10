@@ -17,10 +17,10 @@ export function BlogBadge({
   className = "",
 }: BlogBadgeProps) {
   const variantStyles = {
-    default: "bg-[#B32526]/10 text-[#B32526] hover:bg-[#B32526] hover:text-white",
-    burgundy: "bg-[#781E24]/10 text-[#781E24] hover:bg-[#781E24] hover:text-white",
-    outline: "border border-[#292624]/15 text-[#514A45] hover:border-[#B32526] hover:text-[#B32526]",
-    gold: "bg-[#A58B64]/15 text-[#781E24] hover:bg-[#A58B64] hover:text-white",
+    default: "bg-[#000000]/10 text-[#000000] hover:bg-[#B32625] hover:text-white",
+    burgundy: "bg-[#000000]/10 text-[#000000] hover:bg-[#B32625] hover:text-white",
+    outline: "border border-[#292624]/15 text-[#514A45] hover:border-[#B32625] hover:text-[#B32625]",
+    gold: "bg-[#A58B64]/15 text-[#000000] hover:bg-[#A58B64] hover:text-white",
   };
 
   const sizeStyles = {
@@ -28,7 +28,7 @@ export function BlogBadge({
     md: "text-xs px-3.5 py-1.5 tracking-[0.18em]",
   };
 
-  const baseStyles = `inline-flex items-center font-sans font-semibold uppercase transition-all duration-300 rounded-xs select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
+  const baseStyles = `inline-flex items-center font-body font-semibold uppercase transition-all duration-300 rounded-sm select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
 
   if (href) {
     return (

@@ -8,7 +8,7 @@ import React, {
   type KeyboardEvent,
 } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { IconChevronDown, IconCheck } from "@tabler/icons-react";
+import { AnimatedChevronIcon } from "@/components/ui/animated-icons";
 
 export interface AdminSelectOption<T extends string = string> {
   value: T;
@@ -259,9 +259,9 @@ export function AdminSelect<T extends string = string>({
             : "min-h-[40px] py-2 px-3 text-xs sm:text-sm"
         } ${
           error
-            ? "border-[#B32526] bg-[#B32526]/5 ring-1 ring-[#B32526]/20"
+            ? "border-[#000000] bg-[#000000]/5 ring-1 ring-[#000000]/20"
             : isOpen || isFocused
-            ? "border-[#B32526] bg-white ring-1 ring-[#B32526]/20 shadow-xs"
+            ? "border-[#000000] bg-white ring-1 ring-[#000000]/20 shadow-xs"
             : "border-[#D9CFC2] bg-white hover:border-[#A58B64]"
         } ${
           disabled
@@ -274,7 +274,7 @@ export function AdminSelect<T extends string = string>({
           {icon && (
             <span
               className={`shrink-0 transition-colors ${
-                isOpen || isFocused ? "text-[#B32526]" : "text-[#81766C]"
+                isOpen || isFocused ? "text-[#000000]" : "text-[#81766C]"
               }`}
             >
               {icon}
@@ -310,7 +310,7 @@ export function AdminSelect<T extends string = string>({
           {/* Badge if present on selected option */}
           {selectedOption?.badge && (
             <span
-              className={`hidden sm:inline-block rounded-xs px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
+              className={`hidden sm:inline-block rounded-sm px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
                 selectedOption.badgeColor || "bg-[#EFE9DF] text-[#514A45]"
               }`}
             >
@@ -319,21 +319,20 @@ export function AdminSelect<T extends string = string>({
           )}
         </div>
 
-        {/* Chevron Icon with smooth rotation */}
-        <span className="shrink-0 pl-1 text-[#81766C] group-hover:text-[#292624]">
-          <IconChevronDown
-            size={isSmall ? 15 : 17}
-            stroke={1.8}
-            className={`transition-transform duration-200 ease-out ${
-              isOpen ? "rotate-180 text-[#B32526]" : ""
-            }`}
-          />
+        {/* Dropdown indicator */}
+        <span
+          aria-hidden="true"
+          className={`shrink-0 pl-1 flex items-center transition-colors ${
+            isOpen ? "text-[#000000]" : "text-[#81766C] group-hover:text-[#292624]"
+          }`}
+        >
+          <AnimatedChevronIcon isOpen={isOpen} size={13} />
         </span>
       </button>
 
       {/* Helper text or error */}
       {error ? (
-        <p id={`${id}-error`} className="mt-1 text-[11px] text-[#B32526]">
+        <p id={`${id}-error`} className="mt-1 text-[11px] text-[#000000]">
           {error}
         </p>
       ) : helperText ? (
@@ -360,12 +359,12 @@ export function AdminSelect<T extends string = string>({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.99 }}
             transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute top-full mt-1.5 z-50 min-w-full overflow-hidden rounded-md border border-[#D9CFC2] bg-[#FCFAF7] shadow-[0_14px_34px_-6px_rgba(41,38,36,0.14),0_4px_12px_rgba(41,38,36,0.06)] ${
+            className={`absolute top-full mt-1.5 z-50 min-w-full overflow-hidden rounded-sm border border-[#D9CFC2] bg-[#FCFAF7] shadow-[0_14px_34px_-6px_rgba(41,38,36,0.14),0_4px_12px_rgba(41,38,36,0.06)] ${
               align === "right" ? "right-0" : "left-0"
             } ${menuClassName}`}
           >
             {/* Top gold/burgundy accent line */}
-            <div className="h-[2px] w-full bg-gradient-to-r from-[#B32526] via-[#A58B64] to-[#B32526]" />
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#000000] via-[#A58B64] to-[#000000]" />
 
             <div className="max-h-64 overflow-y-auto p-1.5 space-y-0.5 custom-scrollbar">
               {normalizedOptions.length === 0 ? (
@@ -415,7 +414,7 @@ export function AdminSelect<T extends string = string>({
                         option.disabled
                           ? "cursor-not-allowed opacity-40 text-[#81766C]"
                           : isSelected
-                          ? "bg-[#EBE4D8] text-[#781E24] font-medium cursor-pointer"
+                          ? "bg-[#EBE4D8] text-[#000000] font-medium cursor-pointer"
                           : isHighlighted
                           ? "bg-[#F3EEE5] text-[#292624] cursor-pointer"
                           : "bg-transparent text-[#292624] hover:bg-[#F3EEE5] cursor-pointer"
@@ -439,7 +438,7 @@ export function AdminSelect<T extends string = string>({
                             <span
                               className={`truncate leading-snug ${
                                 isSelected
-                                  ? "font-semibold text-[#781E24]"
+                                  ? "font-semibold text-[#000000]"
                                   : "text-[#292624]"
                               }`}
                             >
@@ -448,7 +447,7 @@ export function AdminSelect<T extends string = string>({
 
                             {option.badge && (
                               <span
-                                className={`rounded-xs px-1.5 py-0.2 text-[9px] font-semibold uppercase tracking-wider ${
+                                className={`rounded-sm px-1.5 py-0.2 text-[9px] font-semibold uppercase tracking-wider ${
                                   option.badgeColor || "bg-[#EFE9DF] text-[#514A45]"
                                 }`}
                               >
@@ -465,12 +464,10 @@ export function AdminSelect<T extends string = string>({
                         </div>
                       </div>
 
-                      {/* Right Checkmark */}
+                      {/* Selection Indicator */}
                       <div className="shrink-0 pl-2">
                         {isSelected ? (
-                          <div className="flex h-4 w-4 items-center justify-center rounded-full bg-[#B32526] text-white">
-                            <IconCheck size={11} stroke={3} />
-                          </div>
+                          <div className="h-2 w-2 rounded-full bg-[#000000]" />
                         ) : (
                           <div
                             className={`h-1.5 w-1.5 rounded-full transition-colors ${

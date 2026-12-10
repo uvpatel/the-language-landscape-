@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { IconPlus } from "@tabler/icons-react";
+import { AnimatedPlusMinusIcon } from "@/components/ui/animated-icons";
 
 const faqs = [
   {
@@ -48,12 +48,12 @@ export default function FAQSection() {
           <h2 className="font-[family-name:var(--font-heading)] text-5xl leading-[1.08] text-[#292624] sm:text-6xl lg:text-7xl">
             A little clarity
             <br />
-            <span className="text-[#B32526]">
+            <span className="text-[#000000]">
               goes a long way.
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-[#81766C] sm:text-base">
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-[#635B53] sm:text-base">
             Everything you need to know before beginning
             your language learning journey with TLL.
           </p>
@@ -75,30 +75,30 @@ export default function FAQSection() {
                   onClick={() =>
                     setOpenIndex(isOpen ? null : index)
                   }
-                  className="flex w-full items-center gap-6 py-7 text-left sm:gap-10 sm:py-9"
+                  className="group flex w-full items-center gap-6 py-7 text-left sm:gap-10 sm:py-9"
                 >
-                  <span className="w-8 shrink-0 font-[family-name:var(--font-heading)] text-lg text-[#B32526] sm:text-xl">
+                  <span className="w-8 shrink-0 font-body text-lg text-[#000000] sm:text-xl">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span
-                    className={`flex-1 font-[family-name:var(--font-heading)] text-xl leading-snug transition-colors sm:text-2xl lg:text-3xl ${
+                    className={`flex-1 font-body text-xl leading-snug transition-colors sm:text-2xl lg:text-3xl ${
                       isOpen
-                        ? "text-[#B32526]"
-                        : "text-[#292624] hover:text-[#B32526]"
+                        ? "text-[#000000]"
+                        : "text-[#292624] hover:text-[#B32625]"
                     }`}
                   >
                     {faq.question}
                   </span>
 
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 sm:h-12 sm:w-12 ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] group-active:scale-95 sm:h-12 sm:w-12 ${
                       isOpen
-                        ? "rotate-45 bg-[#781E24] text-white"
-                        : "bg-[#EFE9DF] text-[#781E24]"
+                        ? "bg-[#B32625] text-white"
+                        : "bg-[#EFE9DF] text-[#000000]"
                     }`}
                   >
-                    <IconPlus size={20} stroke={1.5} />
+                    <AnimatedPlusMinusIcon isOpen={isOpen} size={17} />
                   </span>
                 </button>
 
@@ -114,7 +114,7 @@ export default function FAQSection() {
                       }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-3xl pb-8 pl-14 pr-12 text-sm leading-8 text-[#81766C] sm:pb-10 sm:pl-[4.5rem] sm:text-base">
+                      <p className="max-w-3xl pb-8 pl-14 pr-12 text-sm leading-8 text-[#635B53] sm:pb-10 sm:pl-[4.5rem] sm:text-base">
                         {faq.answer}
                       </p>
                     </motion.div>

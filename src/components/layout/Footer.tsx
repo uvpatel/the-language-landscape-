@@ -5,21 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  IconBrandFacebook,
-  IconBrandInstagram,
-  IconBrandLinkedin,
-  IconMail,
-  IconMapPin,
-  IconPhone,
-} from "@tabler/icons-react";
+import { IconBrandInstagram, IconBrandLinkedin } from "@tabler/icons-react";
 import { motion, useReducedMotion } from "motion/react";
+import logo from "../../../public/logo.png";
 
 const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Programs", href: "/programs" },
+  { label: "Blog", href: "/blog" },
+  { label: "Say Bonjour", href: "/contact" },
   { label: "FAQs", href: "/contact#faqs" },
+  { label: "Legal & Policies", href: "/legal" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -64,118 +61,123 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#F8F5EF] text-[#514A45]">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16">
+    <footer className="bg-[#F8F5EF] pb-[env(safe-area-inset-bottom)] text-[#514A45]">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
         <motion.div
           variants={stagger}
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView={shouldReduceMotion ? undefined : "visible"}
           viewport={viewport}
-          className="grid gap-8 border-t border-[#292624]/10 py-9 md:grid-cols-[1.35fr_1fr_1fr_1.15fr] md:gap-0"
+          className="grid grid-cols-1 gap-10 border-t border-[#292624]/10 py-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1.15fr_1.05fr_1fr] lg:gap-0"
         >
-          <motion.div variants={reveal} className="md:pr-10">
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <motion.div
-                whileHover={shouldReduceMotion ? undefined : { rotate: -5, scale: 1.05 }}
-                transition={{ duration: 0.4, ease }}
-              >
-                <Image
-                  src="/logo.png"
-                  alt="The Language Landscapes"
-                  width={42}
-                  height={42}
-                  className="h-14 w-14 object-contain"
-                />
-              </motion.div>
+          <motion.div variants={reveal} className="lg:pr-8 xl:pr-10">
+            <Link href="/" className="brand-logo-link group inline-flex items-center gap-3">
+              <Image
+                src={logo}
+                alt="The Language Landscapes"
+                width={56}
+                height={56}
+                className="brand-logo-icon h-12 w-12 rounded-full object-contain sm:h-14 sm:w-14"
+              />
 
-              <span className="font-body text-[19px] font-bold leading-tight tracking-[-0.04em] text-[#292624]">
-                The Language<br />
-                <span className="text-[13px] font-semibold tracking-[0.22em] text-[#A32429]">
-                  LANDSCAPES INC.
-                </span>
+              <span className="font-heading text-[20px] font-semibold leading-[1.02] tracking-[-0.02em] text-[#292624]">
+                The Language
+                <br />
+                Landscapes Inc<span className="text-[#B32625]">.</span>
               </span>
             </Link>
-            <p className="mt-4 max-w-[310px] text-sm leading-6 text-[#6F6963]">
+            <p className="mt-4 max-w-[310px] font-body text-sm font-normal leading-6 text-[#635B53] sm:text-base sm:leading-7">
               Step in curious. Step out multilingual.
             </p>
             <div className="mt-5 flex gap-3">
-              {[IconBrandInstagram, IconBrandLinkedin].map(
-                (Icon, index) => (
-                  <a
-                    key={index}
-                    href="#"
-                    aria-label={["Instagram", "LinkedIn"][index]}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[#292624]/10 text-[#514A45] transition-colors hover:border-[#A32429] hover:text-[#A32429]"
-                  >
-                    <Icon size={17} stroke={1.6} />
-                  </a>
-                ),
-              )}
+              {[
+                { label: "Instagram", Icon: IconBrandInstagram },
+                { label: "LinkedIn", Icon: IconBrandLinkedin },
+              ].map(({ label, Icon }) => (
+                <a
+                  key={label}
+                  href="#"
+                  aria-label={label}
+                  className="social-icon-link flex h-11 w-11 items-center justify-center rounded-full border border-[#292624]/10 text-[#514A45] hover:border-[#B32625] hover:text-[#B32625]"
+                >
+                  <Icon size={17} stroke={1.6} className="social-icon" />
+                </a>
+              ))}
             </div>
           </motion.div>
 
-          <motion.div variants={reveal} className="border-[#292624]/10 md:border-l md:px-10">
-            <h2 className="mb-5 text-[11px] font-bold tracking-[0.2em] text-[#A32429] uppercase">
-              Explore
+          <motion.div variants={reveal} className="border-[#292624]/10 lg:border-l lg:px-8 xl:px-10">
+            <h2 className="mb-5 font-heading text-base font-semibold tracking-[-0.01em] text-[#292624]">
+              Explore Pages
             </h2>
-            <ul className="space-y-3 text-[15px] text-[#6F6963]">
-              {navigation.map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="transition-colors hover:text-[#A32429]">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3 font-body text-sm font-normal text-[#635B53] sm:text-base lg:grid-cols-1 xl:grid-cols-2">
+              {navigation.map((item) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname?.startsWith(item.href.split("#")[0]);
+
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`inline-block py-0.5 transition-colors hover:text-[#B32625] ${
+                        isActive ? "text-[#292624] underline decoration-[#B32625]/60 underline-offset-4" : ""
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </motion.div>
 
-          <motion.div variants={reveal} className="border-[#292624]/10 md:border-l md:px-10">
-            <h2 className="mb-5 text-[11px] font-bold tracking-[0.2em] text-[#A32429] uppercase">
+          <motion.div variants={reveal} className="border-[#292624]/10 lg:border-l lg:px-8 xl:px-10">
+            <h2 className="mb-5 font-heading text-base font-semibold tracking-[-0.01em] text-[#292624]">
               Let&apos;s Talk Languages
             </h2>
-            <div className="space-y-3 text-[15px] leading-6 text-[#6F6963]">
-              <p className="font-medium text-[#292624]">
+            <div className="space-y-3 font-body text-sm font-normal leading-6 text-[#635B53]">
+              <p className="text-sm font-normal text-[#292624] sm:text-base">
                 Questions? Ideas? Collaborations?
               </p>
               <a
                 href="mailto:connect@thelanguagefoundation.com"
-                className="flex items-start gap-2 text-sm text-[#A32429] transition-colors hover:underline"
+                className="block text-sm font-normal text-[#000000] transition-colors hover:text-[#B32625] hover:underline"
               >
-                <IconMail size={16} stroke={1.5} className="mt-1 shrink-0" />
-                <span className="break-all">connect@thelanguagefoundation.com</span>
+                <span className="[overflow-wrap:anywhere]">connect@thelanguagefoundation.com</span>
               </a>
-              <p className="text-xs italic text-[#81766C]">
-                Or simply say bonjour — we’ll take it from there.
+              <p className="text-sm font-normal leading-6 text-[#635B53]">
+                Or simply say bonjour — we&apos;ll take it from there.
               </p>
             </div>
           </motion.div>
 
-          <motion.div variants={reveal} className="border-[#292624]/10 md:border-l md:pl-10">
-            <h2 className="mb-5 text-[11px] font-bold tracking-[0.2em] text-[#A32429] uppercase">
-              Connect with us
+          <motion.div variants={reveal} className="border-[#292624]/10 lg:border-l lg:pl-8 xl:pl-10">
+            <h2 className="mb-5 font-heading text-base font-semibold tracking-[-0.01em] text-[#292624]">
+              Connect With Us
             </h2>
-            <div className="space-y-4 text-[15px] leading-6 text-[#6F6963]">
+            <div className="space-y-3 font-body text-sm font-normal leading-6 text-[#635B53] sm:text-base">
               <a
                 href="https://wa.me/916353145434"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 transition-colors hover:text-[#A32429]"
+                className="block transition-colors hover:text-[#B32625]"
               >
-                <IconPhone size={18} stroke={1.5} className="shrink-0 text-[#A32429]" />
                 <span>+91 6353 145 434</span>
               </a>
               <a
                 href="https://wa.me/3673800601"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 transition-colors hover:text-[#A32429]"
+                className="block transition-colors hover:text-[#B32625]"
               >
-                <IconPhone size={18} stroke={1.5} className="shrink-0 text-[#A32429]" />
                 <span>+367-380-0601</span>
               </a>
-              <div className="pt-2 text-xs text-[#81766C]">
-                <p>Available on WhatsApp for inquiries and consultations.</p>
-              </div>
+              <p className="pt-1 text-sm font-normal leading-6 text-[#635B53]">
+                Available on WhatsApp for inquiries and consultations.
+              </p>
             </div>
           </motion.div>
         </motion.div>
@@ -185,18 +187,20 @@ export function Footer() {
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={viewport}
           transition={{ duration: 0.6, ease }}
-          className="flex flex-col justify-between gap-3 border-t border-[#292624]/10 py-5 text-[11px] tracking-[0.1em] text-[#81766C] sm:flex-row sm:items-center"
+          className="flex flex-col justify-between gap-4 border-t border-[#292624]/10 py-6 font-body text-sm font-normal text-[#635B53] md:flex-row md:items-center"
         >
-          <p>© {year ?? 2026} The Language Landscape. All rights reserved.</p>
+          <p className="text-sm font-normal">
+            © {year ?? 2026} The Language Landscapes Inc. All rights reserved.
+          </p>
 
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
-            <Link href="/legal#privacy-policy" className="transition-colors hover:text-[#A32429]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-normal">
+            <Link href="/legal#privacy-policy" className="transition-colors hover:text-[#B32625]">
               Privacy Policy
             </Link>
-            <Link href="/legal#terms-and-conditions" className="transition-colors hover:text-[#A32429]">
-              Terms & Conditions
+            <Link href="/legal#terms-and-conditions" className="transition-colors hover:text-[#B32625]">
+              Terms &amp; Conditions
             </Link>
-            <p className="font-serif text-base tracking-normal text-[#A32429]">
+            <p className="font-body text-sm font-normal text-[#000000] sm:text-base">
               A world beyond words.
             </p>
           </div>

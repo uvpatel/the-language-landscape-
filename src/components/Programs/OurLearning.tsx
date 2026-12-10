@@ -41,8 +41,8 @@ export default function OurLearning() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#F1EEE6] px-6 py-20 md:px-12 md:py-24">
-      <div className="mx-auto max-w-7xl">
+    <section className="bg-[#F1EEE6] px-5 py-16 sm:px-8 sm:py-20 md:px-10 lg:px-16 lg:py-24">
+      <div className="mx-auto max-w-[1440px]">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -50,18 +50,18 @@ export default function OurLearning() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mx-auto mb-12 max-w-2xl text-center md:mb-16"
         >
-          <h2 className="font-[var(--font-satoshi)] text-4xl leading-[1.12] tracking-[-0.04em] text-[#292620] sm:text-5xl md:text-6xl">
+          <h2 className="font-heading text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[#292620]">
             Every language journey begins with a foundation.
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#77736C] md:text-base md:leading-8">
+          <p className="mx-auto mt-5 max-w-xl font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8">
             Our learning approach focuses on developing practical language
             abilities through structured lessons, guided practice and
             meaningful interaction.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {pillars.map((pillar, index) => (
             <LearningPillar
               key={pillar.number}
@@ -78,11 +78,11 @@ export default function OurLearning() {
           transition={{ duration: 0.7 }}
           className="mt-12 flex items-center justify-center gap-3"
         >
-          <span className="h-px w-10 bg-[#B52A27]/30" />
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#A39B8E]">
+          <span className="h-px w-10 bg-[#000000]/30" />
+          <span className="font-body text-xs font-normal uppercase tracking-[0.2em] text-[#635B53]">
             Listen · Speak · Read · Write · Understand
           </span>
-          <span className="h-px w-10 bg-[#B52A27]/30" />
+          <span className="h-px w-10 bg-[#000000]/30" />
         </motion.div>
       </div>
     </section>

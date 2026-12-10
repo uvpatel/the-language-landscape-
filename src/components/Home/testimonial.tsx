@@ -1,10 +1,6 @@
 
 import React from 'react'
 import Link from 'next/link'
-import {
-  IconQuote,
-  IconArrowUpRight,
-} from '@tabler/icons-react'
 
 const testimonials = [
   {
@@ -32,23 +28,23 @@ const testimonials = [
 
 export default function Testimonial() {
   return (
-    <section className="relative overflow-hidden bg-[#F7F5F0] px-5 py-24 md:px-10 lg:px-16 lg:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative overflow-hidden bg-[#F7F5F0] px-5 py-16 sm:px-8 sm:py-24 md:px-10 lg:px-16 lg:py-32">
+      <div className="mx-auto max-w-[1440px]">
 
         {/* Section Header */}
-        <div className="mb-14 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end md:gap-8">
 
           <div className="max-w-2xl">
-            <h2 className="font-serif text-4xl leading-[1.08] tracking-tight text-[#24211F] md:text-5xl lg:text-6xl">
+            <h2 className="font-heading text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#24211F]">
               Stories of learning.
               <br />
-              <span className="text-[#781E24]">
+              <span className="text-[#000000]">
                 Journeys of growth.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-7 text-[#77716B] md:pb-1">
+          <p className="max-w-sm font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base md:pb-1">
             Every learner has a story. Discover how language learning has
             helped our students build confidence, achieve their goals and
             see the world differently.
@@ -61,47 +57,33 @@ export default function Testimonial() {
           {testimonials.map((testimonial, index) => (
             <article
               key={testimonial.name}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#E7E0D7] bg-[#EFE9DF] p-7 transition-all duration-500 hover:border-[#781E24]/30 hover:bg-[#F0E8DD] md:p-9 ${
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-sm border border-[#E7E0D7] bg-[#EFE9DF] p-6 transition-all duration-500 hover:border-[#B32625]/40 hover:bg-[#F0E8DD] sm:p-8 md:p-9 ${
                 testimonial.featured
-                  ? 'md:col-span-2 lg:min-h-[280px]'
-                  : 'min-h-[270px]'
+                  ? 'md:col-span-2 lg:min-h-[240px]'
+                  : 'min-h-[220px] sm:min-h-[250px]'
               }`}
             >
               <div className="flex items-start justify-between">
-                <span className="font-serif text-sm text-[#A69B90]">
+                <span className="font-body text-xs font-semibold tracking-wider text-[#7A6340]">
                   0{index + 1}
                 </span>
-
-                <IconQuote
-                  size={34}
-                  stroke={1}
-                  className="text-[#781E24]/60 transition-transform duration-500 group-hover:scale-110"
-                />
               </div>
 
-              <div className={`my-8 ${testimonial.featured ? 'max-w-4xl' : ''}`}>
-                <p className={`font-serif leading-relaxed text-[#302B27] ${
-                  testimonial.featured
-                    ? 'text-xl md:text-2xl lg:text-3xl'
-                    : 'text-lg md:text-xl'
-                }`}>
-                  “{testimonial.quote}”
-                </p>
+              <div className={`my-6 sm:my-8 ${testimonial.featured ? 'max-w-4xl' : ''}`}>
+                <blockquote className="font-body text-sm font-normal leading-7 text-[#302B27] sm:text-base sm:leading-8">
+                  {testimonial.quote}
+                </blockquote>
               </div>
 
-              <div className="flex items-center justify-between pt-5">
+              <div className="flex items-center justify-between pt-4">
                 <div>
-                  <p className="font-serif text-lg text-[#781E24]">
+                  <p className="font-body text-base font-normal text-[#000000]">
                     {testimonial.name}
                   </p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-[#898078]">
+                  <span className="mt-1 block font-body text-xs font-normal uppercase tracking-[0.16em] text-[#635B53]">
                     TLL Learner
-                  </p>
+                  </span>
                 </div>
-
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D9CFC3] text-[#781E24] transition-all duration-300 group-hover:border-[#781E24] group-hover:bg-[#781E24] group-hover:text-white">
-                  <IconArrowUpRight size={17} stroke={1.5} />
-                </span>
               </div>
             </article>
           ))}
@@ -109,21 +91,20 @@ export default function Testimonial() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 flex flex-col items-center pt-12 text-center">
-          <p className="mb-4 text-[10px] uppercase tracking-[0.2em] text-[#898078]">
+        <div className="mt-14 flex flex-col items-center pt-10 text-center sm:mt-16 sm:pt-12">
+          <span className="mb-4 font-body text-xs font-normal uppercase tracking-[0.2em] text-[#635B53]">
             Your story could be next
-          </p>
+          </span>
 
-          <h3 className="font-serif text-3xl text-[#781E24] md:text-4xl">
+          <h3 className="font-heading text-3xl font-semibold text-[#000000] md:text-4xl">
             Begin your language journey.
           </h3>
 
           <Link
-            href="/programs"
-            className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#781E24] px-7 py-3.5 text-xs font-medium text-white transition-all duration-300 hover:bg-[#922A32]"
+            href="/programs#all-programs"
+            className="mt-7 inline-flex min-h-11 items-center gap-3 rounded-sm bg-[#000000] px-7 py-3.5 font-body text-sm font-semibold text-white transition-all duration-300 hover:bg-[#B32625]"
           >
             Explore Our Programs
-            <IconArrowUpRight size={16} />
           </Link>
         </div>
 

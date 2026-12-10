@@ -32,19 +32,19 @@ export default function FAQAccordion({
       {/* Category header meta */}
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-[#D9CFC2] pb-4">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-semibold tracking-wider text-[#B32526]">
+          <span className="font-body text-xs font-semibold tracking-wider text-[#000000]">
             {formattedIndex}
           </span>
-          <span className="text-xs uppercase tracking-[0.2em] text-[#81766C]">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#635B53]">
             Category
           </span>
           <span className="h-1 w-1 rounded-full bg-[#D9CFC2]" />
-          <h3 className="font-[family-name:var(--font-heading)] text-xl font-medium text-[#292624] sm:text-2xl">
+          <h3 className="font-heading text-xl font-semibold text-[#292624] sm:text-2xl">
             {category}
           </h3>
         </div>
 
-        <span className="text-xs font-medium text-[#81766C]">
+        <span className="font-body text-xs font-normal text-[#635B53]">
           {questions.length} {questions.length === 1 ? "question" : "questions"}
         </span>
       </div>

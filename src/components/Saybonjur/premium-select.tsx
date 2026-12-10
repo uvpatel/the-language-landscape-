@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { IconChevronDown, IconCheck } from "@tabler/icons-react";
+import { AnimatedChevronIcon } from "@/components/ui/animated-icons";
 
 export interface SelectOption {
   value: string;
@@ -64,18 +64,16 @@ export default function PremiumSelect({
   const selectedOption =
     selectedIndex >= 0 ? normalizedOptions[selectedIndex] : null;
 
-  // Sync highlighted item with current selection when opened
+  // Scroll highlighted item into view when opened
   useEffect(() => {
-    if (isOpen) {
-      const initialIndex = selectedIndex >= 0 ? selectedIndex : 0;
-      setHighlightedIndex(initialIndex);
+    if (isOpen && highlightedIndex >= 0) {
       requestAnimationFrame(() => {
-        itemRefs.current[initialIndex]?.scrollIntoView({
+        itemRefs.current[highlightedIndex]?.scrollIntoView({
           block: "nearest",
         });
       });
     }
-  }, [isOpen, selectedIndex]);
+  }, [isOpen, highlightedIndex]);
 
   // Click outside listener
   useEffect(() => {
@@ -116,6 +114,7 @@ export default function PremiumSelect({
         event.key === " "
       ) {
         event.preventDefault();
+        setHighlightedIndex(selectedIndex >= 0 ? selectedIndex : 0);
         setIsOpen(true);
       }
       return;
@@ -215,6 +214,9 @@ export default function PremiumSelect({
         aria-describedby={hasError ? `${id}-error` : undefined}
         onClick={() => {
           if (!disabled) {
+            if (!isOpen) {
+              setHighlightedIndex(selectedIndex >= 0 ? selectedIndex : 0);
+            }
             setIsOpen((prev) => !prev);
             setHasError(false);
           }
@@ -224,38 +226,37 @@ export default function PremiumSelect({
         onKeyDown={handleKeyDown}
         className={`group relative flex w-full cursor-pointer items-center justify-between border-b bg-transparent py-4 text-left outline-none transition-colors duration-200 ${
           hasError
-            ? "border-[#B32526]"
+            ? "border-[#000000]"
             : isOpen || isFocused
-              ? "border-[#B32526]"
+              ? "border-[#000000]"
               : "border-[#D9CFC2] hover:border-[#81766C]"
         } ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
       >
         <span
-          className={`block truncate text-sm transition-colors ${
+          className={`block truncate font-body text-base transition-colors ${
             selectedOption
-              ? "font-medium text-[#292624]"
-              : "text-[#A69B90]"
+              ? "font-normal text-[#292624]"
+              : "font-normal text-[#635B53]"
           }`}
         >
           {selectedOption ? selectedOption.label : placeholder}
         </span>
 
-        <span className="flex items-center gap-2 pl-3">
-          <IconChevronDown
-            size={18}
-            stroke={1.75}
-            className={`transition-transform duration-300 ease-out ${
-              isOpen
-                ? "rotate-180 text-[#B32526]"
-                : "text-[#81766C] group-hover:text-[#292624]"
-            }`}
-          />
+        <span
+          aria-hidden="true"
+          className={`flex items-center pl-3 transition-colors ${
+            isOpen
+              ? "text-[#000000]"
+              : "text-[#635B53] group-hover:text-[#292624]"
+          }`}
+        >
+          <AnimatedChevronIcon isOpen={isOpen} size={14} />
         </span>
 
         {/* Animated active underline indicator */}
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute bottom-[-1px] left-0 h-[2px] bg-[#B32526] transition-all duration-300 ${
+          className={`pointer-events-none absolute bottom-[-1px] left-0 h-[2px] bg-[#000000] transition-all duration-300 ${
             isOpen || isFocused ? "w-full" : "w-0"
           }`}
         />
@@ -263,7 +264,7 @@ export default function PremiumSelect({
 
       {/* Error message */}
       {hasError && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-[#B32526]">
+        <p id={`${id}-error`} className="mt-1.5 font-body text-sm font-normal text-[#B32625]">
           Please select an option to continue.
         </p>
       )}
@@ -286,10 +287,10 @@ export default function PremiumSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.99 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-0 right-0 top-full mt-2.5 overflow-hidden rounded-xl border border-[#D9CFC2] bg-[#FCFAF7] shadow-[0_20px_45px_-10px_rgba(41,38,36,0.14),0_6px_18px_rgba(41,38,36,0.06)]"
+            className="absolute left-0 right-0 top-full mt-2.5 overflow-hidden rounded-sm border border-[#D9CFC2] bg-[#FCFAF7] shadow-[0_20px_45px_-10px_rgba(41,38,36,0.14),0_6px_18px_rgba(41,38,36,0.06)]"
           >
             {/* Top gold/burgundy accent line */}
-            <div className="h-[2px] w-full bg-gradient-to-r from-[#B32526] via-[#A58B64] to-[#B32526] opacity-90" />
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#000000] via-[#A58B64] to-[#000000] opacity-90" />
 
             <div className="custom-scrollbar max-h-72 overflow-y-auto p-1.5 space-y-0.5">
               {normalizedOptions.map((option, index) => {
@@ -308,9 +309,9 @@ export default function PremiumSelect({
                     }}
                     onMouseEnter={() => setHighlightedIndex(index)}
                     onClick={() => handleSelect(option.value)}
-                    className={`group relative flex cursor-pointer items-center justify-between rounded-lg px-3.5 py-3 transition-colors duration-150 ${
+                    className={`group relative flex cursor-pointer items-center justify-between rounded-sm px-3.5 py-3 transition-colors duration-150 ${
                       isSelected
-                        ? "bg-[#EBE4D8] text-[#781E24]"
+                        ? "bg-[#EBE4D8] text-[#000000]"
                         : isHighlighted
                           ? "bg-[#F3EEE5] text-[#292624]"
                           : "bg-transparent text-[#292624] hover:bg-[#F3EEE5]"
@@ -318,12 +319,12 @@ export default function PremiumSelect({
                   >
                     <div className="flex items-start gap-3 min-w-0 pr-3">
                       <span
-                        className={`font-mono text-[11px] font-medium tracking-wider pt-0.5 shrink-0 transition-colors ${
+                        className={`font-body text-xs font-normal tracking-wider pt-0.5 shrink-0 transition-colors ${
                           isSelected
-                            ? "text-[#B32526]"
+                            ? "text-[#000000]"
                             : isHighlighted
-                              ? "text-[#A58B64]"
-                              : "text-[#A69B90]"
+                              ? "text-[#7A6340]"
+                              : "text-[#635B53]"
                         }`}
                       >
                         {formattedIndex}
@@ -331,17 +332,17 @@ export default function PremiumSelect({
 
                       <div className="flex flex-col min-w-0">
                         <span
-                          className={`truncate text-sm leading-tight transition-colors ${
+                          className={`truncate font-body text-sm leading-tight transition-colors ${
                             isSelected
-                              ? "font-semibold text-[#781E24]"
-                              : "font-medium text-[#292624] group-hover:text-[#781E24]"
+                              ? "font-semibold text-[#000000]"
+                              : "font-normal text-[#292624] group-hover:text-[#B32625]"
                           }`}
                         >
                           {option.label}
                         </span>
 
                         {option.description && (
-                          <span className="mt-1 text-xs leading-relaxed text-[#81766C] line-clamp-2">
+                          <span className="mt-1 font-body text-sm font-normal leading-relaxed text-[#635B53] line-clamp-2">
                             {option.description}
                           </span>
                         )}
@@ -350,9 +351,7 @@ export default function PremiumSelect({
 
                     <div className="shrink-0 pl-2">
                       {isSelected ? (
-                        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#B32526] text-white shadow-xs">
-                          <IconCheck size={12} stroke={3} />
-                        </div>
+                        <div className="h-2.5 w-2.5 rounded-full bg-[#000000]" />
                       ) : (
                         <div
                           className={`h-1.5 w-1.5 rounded-full transition-colors ${

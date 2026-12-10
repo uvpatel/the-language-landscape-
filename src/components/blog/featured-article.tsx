@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconArrowUpRight, IconClock, IconFeather } from "@tabler/icons-react";
 import { Article } from "@/types/blog";
 import { formatEditorialDate } from "@/lib/blog/utils";
 import { SectionHeader } from "./shared/section-header";
@@ -9,15 +8,21 @@ import { BlogBadge } from "./shared/blog-badge";
 
 interface FeaturedArticleSectionProps {
   article: Article | null;
+  headingAs?: "h1" | "h2";
 }
 
-export function FeaturedArticleSection({ article }: FeaturedArticleSectionProps) {
+export function FeaturedArticleSection({
+  article,
+  headingAs = "h2",
+}: FeaturedArticleSectionProps) {
+  const CardTitleTag = headingAs === "h1" ? "h2" : "h3";
   return (
-    <section className="relative overflow-hidden border-b border-[#292624]/10 bg-[#FFFFFF] py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
+    <section className="relative overflow-hidden border-b border-[#292624]/10 bg-[#FFFFFF] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
         {/* Section Header */}
-        <div className="mb-14 sm:mb-16">
+        <div className="mb-10 sm:mb-14">
           <SectionHeader
+            as={headingAs}
             heading="Featured Perspective"
             description="A curated space for thought-provoking ideas, interesting discoveries and stories that explore the richness of language and human expression."
           />
@@ -25,7 +30,7 @@ export function FeaturedArticleSection({ article }: FeaturedArticleSectionProps)
 
         {/* Featured Content Layout */}
         {article ? (
-          <div className="group relative overflow-hidden rounded-sm border border-[#292624]/10 bg-[#F8F5EF] transition-all duration-500 hover:border-[#B32526]/30 hover:shadow-[0_20px_48px_rgba(41,38,36,0.06)]">
+          <div className="group relative overflow-hidden rounded-sm border border-[#292624]/10 bg-[#F8F5EF] transition-all duration-500 hover:border-[#B32625]/40 hover:shadow-[0_20px_48px_rgba(41,38,36,0.06)]">
             <div className="grid items-stretch lg:grid-cols-[1.2fr_1fr]">
               {/* Image side */}
               <Link
@@ -56,38 +61,37 @@ export function FeaturedArticleSection({ article }: FeaturedArticleSectionProps)
                       size="md"
                     />
                     {article.readingTime && (
-                      <span className="flex items-center gap-1.5 text-xs text-[#81766C]">
-                        <IconClock size={14} stroke={1.6} />
+                      <span className="text-xs text-[#635B53]">
                         {article.readingTime}
                       </span>
                     )}
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-serif text-2xl font-normal leading-tight tracking-tight text-[#292624] transition-colors duration-300 group-hover:text-[#B32526] sm:text-3xl lg:text-4xl">
+                  <CardTitleTag className="font-heading text-2xl font-semibold leading-tight tracking-tight text-[#292624] transition-colors duration-300 group-hover:text-[#B32625] sm:text-3xl lg:text-4xl">
                     <Link href={`/blog/${article.slug}`}>
                       {article.title}
                     </Link>
-                  </h3>
+                  </CardTitleTag>
 
                   {/* Description / Excerpt */}
                   {article.excerpt && (
-                    <p className="mt-5 text-base leading-relaxed text-[#514A45] sm:text-lg">
+                    <p className="mt-4 font-body text-sm font-normal leading-7 text-[#514A45] sm:mt-5 sm:text-base sm:leading-8">
                       {article.excerpt}
                     </p>
                   )}
                 </div>
 
                 {/* Author, Date & Read More */}
-                <div className="mt-10 border-t border-[#292624]/10 pt-6">
+                <div className="mt-8 border-t border-[#292624]/10 pt-6 sm:mt-10">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#292624]">
+                      <p className="font-body text-sm font-normal text-[#292624]">
                         {article.author}
                       </p>
                       <time
                         dateTime={article.publishedAt}
-                        className="text-xs text-[#81766C]"
+                        className="font-body text-xs font-normal text-[#635B53]"
                       >
                         {formatEditorialDate(article.publishedAt)}
                       </time>
@@ -95,13 +99,9 @@ export function FeaturedArticleSection({ article }: FeaturedArticleSectionProps)
 
                     <Link
                       href={`/blog/${article.slug}`}
-                      className="group/cta inline-flex items-center gap-2 rounded-xs bg-[#B32526] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-[#781E24]"
+                      className="group/cta inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#000000] px-5 py-2.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-[#B32625]"
                     >
                       <span>Read Perspective</span>
-                      <IconArrowUpRight
-                        size={15}
-                        className="transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-                      />
                     </Link>
                   </div>
                 </div>
@@ -109,14 +109,11 @@ export function FeaturedArticleSection({ article }: FeaturedArticleSectionProps)
             </div>
           </div>
         ) : (
-          <div className="relative overflow-hidden rounded-sm border border-[#292624]/10 bg-[#F8F5EF] p-12 text-center sm:p-16">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#B32526]/10 text-[#B32526]">
-              <IconFeather size={26} stroke={1.6} />
-            </div>
-            <h3 className="mt-6 font-serif text-2xl font-normal text-[#292624] sm:text-3xl">
+          <div className="relative overflow-hidden rounded-sm border border-[#292624]/10 bg-[#F8F5EF] p-10 text-center sm:p-16">
+            <h3 className="font-heading text-2xl font-semibold text-[#292624] sm:text-3xl">
               Inaugural Perspectives Forthcoming
             </h3>
-            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[#514A45]">
+            <p className="mx-auto mt-3 max-w-xl font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base">
               Our editorial contributors are preparing in-depth reflections on
               language, identity, and cultural nuances. Check back shortly for our
               first published piece.

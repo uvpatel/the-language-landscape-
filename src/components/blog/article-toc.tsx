@@ -1,5 +1,4 @@
 import React from "react";
-import { IconListTree } from "@tabler/icons-react";
 
 interface TocItem {
   id: string;
@@ -29,20 +28,19 @@ export function ArticleToc({ content }: ArticleTocProps) {
       aria-label="Table of Contents"
       className="my-10 rounded-sm border border-[#292624]/10 bg-[#EFE9DF]/50 p-6 sm:p-7"
     >
-      <div className="mb-4 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#781E24]">
-        <IconListTree size={16} stroke={2} />
+      <div className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#000000]">
         <span>Contents & Themes</span>
       </div>
 
       <ol className="space-y-2.5">
         {items.map((item, index) => (
           <li key={item.id} className="flex items-baseline gap-3 text-sm">
-            <span className="font-serif text-xs font-semibold text-[#A58B64]">
+            <span className="font-body text-xs font-semibold text-[#7A6340]">
               0{index + 1}
             </span>
             <a
               href={`#${item.id}`}
-              className="text-[#514A45] transition-colors duration-200 hover:text-[#B32526] hover:underline hover:decoration-[#B32526]/50 hover:underline-offset-4"
+              className="text-[#514A45] transition-colors duration-200 hover:text-[#B32625] hover:underline hover:decoration-[#B32625]/50 hover:underline-offset-4"
             >
               {item.title}
             </a>

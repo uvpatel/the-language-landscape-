@@ -29,22 +29,24 @@ export default function LearningPillar({
         ease: "easeOut",
       }}
       whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-      className="group flex min-h-[210px] flex-col justify-between border border-[#E3DED3] bg-[#F7F5EF] p-6 transition-colors duration-300 hover:border-[#B52A27]/50 md:p-7"
+      className={`group flex min-h-[190px] flex-col justify-between rounded-sm border border-[#E3DED3] bg-[#F7F5EF] p-6 transition-colors duration-300 hover:border-[#B32625]/50 sm:min-h-[210px] md:p-7 ${
+        index === 4 ? "sm:col-span-2 lg:col-span-1" : ""
+      }`}
     >
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-medium tracking-[0.2em] text-[#B52A27]">
+        <span className="font-body text-xs font-semibold tracking-[0.2em] text-[#000000]">
           {pillar.number}
         </span>
 
-        <span className="h-2 w-2 rounded-full bg-[#D8CFC1] transition-colors duration-300 group-hover:bg-[#B52A27]" />
+        <span className="h-2 w-2 rounded-full bg-[#D8CFC1] transition-colors duration-300 group-hover:bg-[#B32625]" />
       </div>
 
-      <div className="mt-10">
-        <h3 className="font-[var(--font-satoshi)] text-2xl tracking-[-0.03em] text-[#292620] transition-colors duration-300 group-hover:text-[#B52A27]">
+      <div className="mt-8 sm:mt-10">
+        <h3 className="font-heading text-2xl font-semibold tracking-[-0.03em] text-[#292620] transition-colors duration-300 group-hover:text-[#B32625]">
           {pillar.title}
         </h3>
 
-        <p className="mt-3 text-xs leading-6 text-[#77736C] md:text-sm">
+        <p className="mt-3 font-body text-sm font-normal leading-6 text-[#514A45]">
           {pillar.description}
         </p>
       </div>

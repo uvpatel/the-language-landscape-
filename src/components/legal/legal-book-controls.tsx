@@ -30,13 +30,13 @@ export function LegalBookControls({
       {/* Chapter & Page Metadata */}
       <div className="flex w-full items-center justify-between text-xs text-[#514A45]">
         <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#8A2424]" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A2424]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#000000]" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#000000]">
             {chapterTitle}
           </span>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-[11px] text-[#81766C]">
+        <div className="flex items-center gap-2 font-body text-[11px] text-[#635B53]">
           <span>{getPageLabel()}</span>
           <span>·</span>
           <span>Spread {currentSpread + 1} of {totalSpreads}</span>
@@ -53,13 +53,13 @@ export function LegalBookControls({
         className="relative h-1 w-full overflow-hidden rounded-full bg-[#292724]/10"
       >
         <div
-          className="h-full bg-[#8A2424] transition-all duration-300 ease-out"
+          className="h-full bg-[#000000] transition-all duration-300 ease-out"
           style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
         />
       </div>
 
       {/* Discrete Scroll Cue */}
-      <span className="text-[10px] tracking-widest uppercase text-[#81766C]/70">
+      <span className="text-[10px] tracking-widest uppercase text-[#635B53]/70">
         Scroll naturally to turn pages
       </span>
     </div>

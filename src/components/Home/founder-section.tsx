@@ -10,7 +10,6 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-import { IconArrowUpRight } from "@tabler/icons-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -72,7 +71,7 @@ export function FounderSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
-              className="absolute -left-5 -top-5 h-32 w-32 rounded-full border border-[#B32526]/30"
+              className="absolute -left-5 -top-5 h-32 w-32 rounded-full border border-[#000000]/30"
             />
 
             {/* Arch reveals upward */}
@@ -81,7 +80,7 @@ export function FounderSection() {
               whileInView={{ clipPath: "inset(0% 0% 0% 0% round 9999px 9999px 16px 16px)" }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 1.3, ease: EASE }}
-              className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-2xl bg-[#D9C6A5]"
+              className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-sm bg-[#D9C6A5]"
             >
               <motion.div
                 style={{ y: imageY, scale: imageScale }}
@@ -114,9 +113,9 @@ export function FounderSection() {
                   ease: "easeInOut",
                   delay: 1.8,
                 }}
-                className="rounded-xl border border-[#D9CFC2] bg-[#F8F5EF] px-6 py-5 shadow-lg shadow-[#292624]/5"
+                className="rounded-sm border border-[#D9CFC2] bg-[#F8F5EF] px-6 py-5 shadow-lg shadow-[#292624]/5"
               >
-                <p className="font-[family-name:var(--font-heading)] text-2xl text-[#B32526]">
+                <p className="font-body text-2xl font-normal text-[#000000]">
                   The vision behind TLL.
                 </p>
               </motion.div>
@@ -133,7 +132,7 @@ export function FounderSection() {
           >
             <motion.p
               variants={fadeUp}
-              className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B32526]"
+              className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#000000]"
             >
               The story begins with a belief
             </motion.p>
@@ -148,7 +147,7 @@ export function FounderSection() {
               <span className="block overflow-hidden pb-2">
                 <motion.span
                   variants={lineReveal}
-                  className="block text-[#B32526]"
+                  className="block text-[#000000]"
                 >
                   learning and inclusion.
                 </motion.span>
@@ -159,7 +158,7 @@ export function FounderSection() {
               <h3 className="font-[family-name:var(--font-heading)] text-3xl text-[#292624]">
                 Dr. Bansari Thakkar
               </h3>
-              <p className="mt-2 text-sm text-[#81766C]">
+              <p className="mt-2 text-sm text-[#635B53]">
                 Founder, The Language Landscapes · Ph.D. in French
               </p>
             </motion.div>
@@ -181,16 +180,12 @@ export function FounderSection() {
             <motion.div variants={fadeUp}>
               <Link
                 href="#approach"
-                className="group relative mt-9 inline-flex items-center gap-2 text-sm font-semibold text-[#B32526]"
+                className="group relative mt-9 inline-flex items-center gap-2 text-sm font-semibold text-[#000000]"
               >
                 <span className="relative">
                   Explore our learning philosophy
-                  <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-[#B32526] transition-transform duration-500 group-hover:scale-x-100" />
+                  <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-[#000000] transition-transform duration-500 group-hover:scale-x-100" />
                 </span>
-                <IconArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                />
               </Link>
             </motion.div>
           </motion.div>

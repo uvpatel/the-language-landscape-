@@ -1,13 +1,6 @@
 
 "use client";
 
-import {
-  IconMessageCircle,
-  IconHandStop,
-  IconMusic,
-  IconWorld,
-  IconArrowUpRight,
-} from "@tabler/icons-react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -16,25 +9,21 @@ const expressions = [
     number: "01",
     title: "Spoken",
     description: "Words, conversations and voices that bring ideas to life.",
-    icon: IconMessageCircle,
   },
   {
     number: "02",
     title: "Unspoken",
     description: "Gestures, expressions and the language of silence.",
-    icon: IconHandStop,
   },
   {
     number: "03",
     title: "Artistic",
     description: "Music, dance, film and theatre as forms of expression.",
-    icon: IconMusic,
   },
   {
     number: "04",
     title: "Cultural",
     description: "Traditions, identity and the stories that connect us.",
-    icon: IconWorld,
   },
 ];
 
@@ -90,12 +79,12 @@ export function IntroductionSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#F8F5EF] py-24 sm:py-32"
+      className="relative overflow-hidden bg-[#F8F5EF] py-16 sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
 
         {/* Main editorial layout */}
-        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
 
           {/* Left column */}
           <div>
@@ -103,7 +92,7 @@ export function IntroductionSection() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.35 }}
-              className="max-w-2xl font-[family-name:var(--font-heading)] text-5xl font-normal leading-[1.12] tracking-[-0.035em] text-[#292624] sm:text-6xl lg:text-[68px]"
+              className="max-w-2xl font-heading text-[clamp(2rem,4.5vw,4rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#292624]"
             >
               <motion.span variants={revealVariants} className="block">
                 Language is not just what we speak.
@@ -111,7 +100,7 @@ export function IntroductionSection() {
 
               <motion.span
                 variants={revealVariants}
-                className="mt-2 block text-[#B32526]"
+                className="mt-2 block text-[#000000]"
               >
                 It is everything we express.
               </motion.span>
@@ -123,7 +112,7 @@ export function IntroductionSection() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.5 }}
               variants={revealVariants}
-              className="mt-10 flex items-start gap-5"
+              className="mt-8 flex items-start gap-5 sm:mt-10"
             >
               <motion.span
                 initial={{ scaleY: 0 }}
@@ -131,10 +120,10 @@ export function IntroductionSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.2 }}
                 style={{ originY: 0 }}
-                className="mt-2 h-16 w-[2px] shrink-0 bg-[#B32526]"
+                className="mt-1.5 h-14 w-[2px] shrink-0 bg-[#000000]"
               />
 
-              <p className="max-w-lg text-lg leading-8 text-[#514A45]">
+              <p className="max-w-lg font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8">
                 Language, in all its forms — spoken and unspoken — serves as a
                 bridge to understanding oneself and the world.
               </p>
@@ -146,9 +135,9 @@ export function IntroductionSection() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               variants={revealVariants}
-              className="mt-12"
+              className="mt-8 sm:mt-10"
             >
-              <p className="max-w-lg text-[15px] leading-8 text-[#81766C]">
+              <p className="max-w-lg font-body text-sm font-normal leading-7 text-[#635B53] sm:text-base sm:leading-8">
                 From music to gestures, dance, film, theatre and even silence,
                 every form of human expression carries the depth of language.
                 It’s what transforms experience into meaning, and meaning into
@@ -156,17 +145,10 @@ export function IntroductionSection() {
               </p>
 
               <Link
-                href="#programs"
-                className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#B32526]"
+                href="/programs"
+                className="group mt-8 inline-flex min-h-11 items-center gap-2 font-body text-sm font-semibold text-[#000000] underline decoration-[#000000]/30 underline-offset-4 transition-colors hover:text-[#B32625] hover:decoration-[#B32625]"
               >
                 Discover what we offer
-
-                <motion.span
-                  whileHover={shouldReduceMotion ? undefined : { x: 4, y: -4 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <IconArrowUpRight size={18} />
-                </motion.span>
               </Link>
             </motion.div>
           </div>
@@ -177,11 +159,9 @@ export function IntroductionSection() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2"
           >
             {expressions.map((item) => {
-              const Icon = item.icon;
-
               return (
                 <motion.article
                   key={item.number}
@@ -197,33 +177,20 @@ export function IntroductionSection() {
                           },
                         }
                   }
-                  className="group flex min-h-[210px] flex-col justify-between rounded-2xl border border-[#E4DDD3] bg-[#EFE9DF] p-7 transition-colors duration-500 hover:border-[#B32526]/30 hover:bg-white"
+                  className="group flex min-h-[168px] flex-col justify-between rounded-sm border border-[#E4DDD3] bg-[#EFE9DF] p-6 transition-colors duration-500 hover:border-[#B32625]/40 hover:bg-white sm:min-h-[205px] sm:p-7"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs tracking-widest text-[#A58B64]">
+                    <span className="font-body text-xs font-semibold tracking-widest text-[#7A6340]">
                       {item.number}
                     </span>
-
-                    <motion.span
-                      whileHover={
-                        shouldReduceMotion ? undefined : { rotate: 8, scale: 1.12 }
-                      }
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Icon
-                        size={27}
-                        stroke={1.4}
-                        className="text-[#B32526]"
-                      />
-                    </motion.span>
                   </div>
 
-                  <div>
-                    <h3 className="font-[family-name:var(--font-heading)] text-3xl text-[#292624] transition-transform duration-300 group-hover:translate-x-1">
+                  <div className="mt-6">
+                    <h3 className="font-heading text-2xl font-semibold text-[#292624] transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
                       {item.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-6 text-[#81766C]">
+                    <p className="mt-2 font-body text-sm font-normal leading-6 text-[#635B53]">
                       {item.description}
                     </p>
                   </div>

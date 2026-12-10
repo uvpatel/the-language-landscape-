@@ -23,19 +23,19 @@ export function LegalSection({
       <div className="mx-auto max-w-[1440px]">
         {/* Section Header */}
         <div className="mb-14 max-w-4xl sm:mb-16">
-          <h2 className="font-[family-name:var(--font-heading)] text-4xl font-medium tracking-tight text-[#292724] sm:text-5xl md:text-6xl">
+          <h2 className="font-[family-name:var(--font-heading)] text-4xl font-normal tracking-tight text-[#292724] sm:text-5xl md:text-6xl">
             {title}
           </h2>
 
           {effectiveDate && (
-            <div className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#81766C]">
+            <div className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#635B53]">
               <span>Effective Date:</span>
               <span className="text-[#292724]">{effectiveDate}</span>
             </div>
           )}
 
           {openingStatement && (
-            <div className="mt-8 border-l-2 border-[#8A2424] bg-[#F7F5F0] p-6 sm:p-7">
+            <div className="mt-8 border-l-2 border-[#000000] bg-[#F7F5F0] p-6 sm:p-7">
               <p className="text-[15px] leading-relaxed text-[#292724] sm:text-base">
                 {openingStatement}
               </p>

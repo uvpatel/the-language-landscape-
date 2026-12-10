@@ -1,13 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  /* Typography Fallbacks */
-  --font-heading: "Playfair Display", serif;
-  --font-body: "Manrope", sans-serif;
-
   /* Brand */
-  --color-primary: #B32526;
-  --color-primary-dark: #781E24;
+  --color-primary: #000000;
+  --color-primary-dark: #B32625;
 
   /* Backgrounds */
   --color-background: #F8F5EF;
@@ -17,13 +13,18 @@
   /* Typography colors */
   --color-heading: #292624;
   --color-text: #514A45;
-  --color-muted: #81766C;
+  --color-muted: #635B53;
 
   /* Accents */
   --color-gold: #A58B64;
   --color-sage: #788477;
   --color-dusty-rose: #B9A9A0;
   --color-sand: #D9C6A5;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -48,64 +49,103 @@
   --color-sand: var(--color-sand);
 
   /* Typography */
-  --font-heading: var(--font-heading);
-  --font-body: var(--font-body);
-  --font-serif: var(--font-heading);
-  --font-sans: var(--font-body);
+  --font-heading: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-mono: var(--font-manrope), "Manrope", system-ui, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
 
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  font-weight: 400;
-  background: var(--color-background);
-  color: var(--color-text);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.65;
+    background: var(--color-background);
+    color: var(--color-text);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
 
-button,
-input,
-textarea,
-select {
-  font-family: var(--font-body);
-}
+  h1 {
+    font-weight: 700;
+  }
 
-::selection {
-  background: var(--color-primary);
-  color: white;
-}
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+  }
 
-a {
-  text-decoration: none;
-}
+  p,
+  blockquote,
+  li,
+  dd,
+  dt,
+  figcaption {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-style: normal;
+    text-wrap: pretty;
+  }
 
-button {
-  cursor: pointer;
-}
+  em,
+  i,
+  cite {
+    font-style: normal;
+  }
 
-img {
-  max-width: 100%;
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img {
+    max-width: 100%;
+  }
 }
 
 /* Custom luxury scrollbar for dropdowns */
@@ -134,7 +174,7 @@ img {
 
 .language-word {
   position: absolute;
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: clamp(1rem, 2vw, 1.5rem);
   color: rgba(248, 245, 239, 0.35);
   transition:
@@ -169,10 +209,197 @@ img {
   transform: translateY(8px) rotate(3deg);
 }
 
+.w-md-editor,
+.w-md-editor-text-pre,
+.w-md-editor-text-input,
+.wmde-markdown {
+  --md-editor-font-family: var(--font-body);
+  font-family: var(--font-body) !important;
+}
+
+.wmde-markdown h1 {
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+}
+
+.wmde-markdown h2,
+.wmde-markdown h3,
+.wmde-markdown h4,
+.wmde-markdown h5,
+.wmde-markdown h6 {
+  font-family: var(--font-heading) !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+}
+
+.wmde-markdown p,
+.wmde-markdown blockquote,
+.wmde-markdown li {
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+}
+
+.wmde-markdown code,
+.wmde-markdown pre {
+  font-family: var(--font-body) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .language-word,
   .group:hover .language-word {
     transition: none;
     transform: none;
+  }
+}
+
+/* Shared icon animations */
+.icon-plus-minus {
+  transition: transform 200ms var(--ease-out);
+}
+
+.icon-plus-minus-vertical {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+.icon-plus-minus[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+.icon-plus-minus[data-open="true"] .icon-plus-minus-vertical {
+  transform: scaleY(0.15);
+  opacity: 0;
+}
+
+.icon-chevron {
+  transition: transform 200ms var(--ease-out);
+}
+
+.icon-chevron[data-open="true"],
+[aria-expanded="true"] .icon-chevron {
+  transform: rotate(180deg);
+}
+
+.social-icon-link {
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.social-icon-link .social-icon {
+  transition: transform 200ms var(--ease-out);
+}
+
+.social-icon-link:active {
+  transform: scale(0.95);
+}
+
+.brand-logo-link .brand-logo-icon {
+  transition: transform 240ms var(--ease-out);
+}
+
+.brand-logo-link:active .brand-logo-icon {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-icon-link:hover .social-icon {
+    transform: translateY(-1px) scale(1.1) rotate(-4deg);
+  }
+
+  .brand-logo-link:hover .brand-logo-icon {
+    transform: scale(1.05) rotate(-4deg);
+  }
+
+  .group:hover .icon-plus-minus[data-open="false"] {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes icon-float-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+.icon-float-y {
+  animation: icon-float-y 1.6s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes icon-check-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes icon-check-draw {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.icon-check-enter {
+  animation: icon-check-enter 200ms var(--ease-out) both;
+}
+
+.icon-check-path {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  animation: icon-check-draw 240ms var(--ease-out) 60ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-plus-minus,
+  .icon-plus-minus-vertical,
+  .icon-chevron,
+  .social-icon-link,
+  .social-icon-link .social-icon,
+  .brand-logo-link .brand-logo-icon {
+    transition-duration: 120ms;
+  }
+
+  .icon-plus-minus[data-open="true"],
+  .group:hover .icon-plus-minus[data-open="false"],
+  .social-icon-link:hover .social-icon,
+  .brand-logo-link:hover .brand-logo-icon,
+  .social-icon-link:active,
+  .brand-logo-link:active .brand-logo-icon {
+    transform: none;
+  }
+
+  .icon-float-y {
+    animation: none;
+  }
+
+  .icon-check-enter {
+    animation: fade 150ms ease-out both;
+  }
+
+  .icon-check-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }

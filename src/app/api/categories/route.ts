@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
       slug,
       subtitle: validated.subtitle || "",
       description: validated.description || "",
-      accentColor: validated.accentColor || "#B32526",
+      accentColor: validated.accentColor || "#000000",
     });
 
     return NextResponse.json({ success: true, category }, { status: 201 });

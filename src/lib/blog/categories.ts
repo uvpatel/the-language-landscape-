@@ -7,7 +7,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     subtitle: "Grammar, Vocabulary & Fluency",
     description:
       "Discover French grammar, vocabulary, pronunciation and practical language-learning tips.",
-    accentColor: "#B32526",
+    accentColor: "#000000",
   },
   {
     title: "Language & Linguistics",

@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { IconChevronRight } from "@tabler/icons-react";
 
 interface ArticleBreadcrumbsProps {
   categoryTitle: string;
@@ -15,39 +14,39 @@ export function ArticleBreadcrumbs({
 }: ArticleBreadcrumbsProps) {
   return (
     <nav aria-label="Breadcrumbs" className="mb-8">
-      <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#81766C]">
+      <ol className="flex flex-wrap items-center gap-2 font-body text-xs font-normal text-[#635B53]">
         <li>
           <Link
             href="/"
-            className="transition-colors hover:text-[#B32526]"
+            className="transition-colors hover:text-[#B32625]"
           >
             Home
           </Link>
         </li>
-        <li aria-hidden="true">
-          <IconChevronRight size={13} stroke={2} className="text-[#81766C]/60" />
+        <li aria-hidden="true" className="text-[#635B53]/60">
+          /
         </li>
         <li>
           <Link
             href="/blog"
-            className="transition-colors hover:text-[#B32526]"
+            className="transition-colors hover:text-[#B32625]"
           >
             Blog
           </Link>
         </li>
-        <li aria-hidden="true">
-          <IconChevronRight size={13} stroke={2} className="text-[#81766C]/60" />
+        <li aria-hidden="true" className="text-[#635B53]/60">
+          /
         </li>
         <li>
           <Link
             href={`/blog/category/${categorySlug}`}
-            className="transition-colors hover:text-[#B32526]"
+            className="transition-colors hover:text-[#B32625]"
           >
             {categoryTitle}
           </Link>
         </li>
-        <li aria-hidden="true">
-          <IconChevronRight size={13} stroke={2} className="text-[#81766C]/60" />
+        <li aria-hidden="true" className="text-[#635B53]/60">
+          /
         </li>
         <li
           aria-current="page"

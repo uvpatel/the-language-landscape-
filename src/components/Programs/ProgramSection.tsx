@@ -21,11 +21,11 @@ export default function ProgramSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-14 max-w-2xl md:mb-20"
         >
-          <h2 className="font-[var(--font-satoshi)] text-4xl leading-[1.12] tracking-[-0.04em] text-[#292620] sm:text-5xl md:text-6xl">
+          <h2 className="font-heading text-4xl leading-[1.12] tracking-[-0.04em] text-[#292620] sm:text-5xl md:text-6xl">
             Find the learning path that moves you forward.
           </h2>
 
-          <p className="mt-5 max-w-xl text-sm leading-7 text-[#77736C] md:text-base md:leading-8">
+          <p className="mt-5 max-w-xl text-sm leading-7 text-[#635B53] md:text-base md:leading-8">
             From international examinations to professional development and
             early language learning, discover a program designed around your
             aspirations.

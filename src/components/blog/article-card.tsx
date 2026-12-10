@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconArrowUpRight, IconClock } from "@tabler/icons-react";
 import { Article } from "@/types/blog";
 import { formatEditorialDate } from "@/lib/blog/utils";
 import { BlogBadge } from "./shared/blog-badge";
@@ -14,7 +13,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
   const formattedDate = formatEditorialDate(article.publishedAt);
 
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#292624]/10 bg-[#FFFFFF] transition-all duration-500 hover:border-[#B32526]/30 hover:shadow-[0_12px_32px_rgba(41,38,36,0.06)]">
+    <article className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#292624]/10 bg-[#FFFFFF] transition-all duration-500 hover:border-[#B32625]/40 hover:shadow-[0_12px_32px_rgba(41,38,36,0.06)]">
       <div>
         {/* Thumbnail container */}
         <Link
@@ -42,15 +41,14 @@ export function ArticleCard({ article }: ArticleCardProps) {
               href={`/blog/category/${article.categorySlug}`}
             />
             {article.readingTime && (
-              <span className="flex items-center gap-1.5 text-xs text-[#81766C]">
-                <IconClock size={14} stroke={1.6} />
+              <span className="text-xs text-[#635B53]">
                 {article.readingTime}
               </span>
             )}
           </div>
 
           {/* Title */}
-          <h3 className="font-serif text-xl font-normal tracking-[-0.01em] text-[#292624] transition-colors duration-300 group-hover:text-[#B32526] sm:text-2xl">
+          <h3 className="font-heading text-xl font-semibold tracking-[-0.01em] text-[#292624] transition-colors duration-300 group-hover:text-[#B32625] sm:text-2xl">
             <Link href={`/blog/${article.slug}`} className="focus:outline-none">
               {article.title}
             </Link>
@@ -58,7 +56,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
           {/* Excerpt */}
           {article.excerpt && (
-            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#514A45]">
+            <p className="mt-3 line-clamp-3 font-body text-sm font-normal leading-relaxed text-[#514A45]">
               {article.excerpt}
             </p>
           )}
@@ -67,18 +65,14 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
       {/* Footer / Meta */}
       <div className="border-t border-[#292624]/10 px-6 py-4 sm:px-7">
-        <div className="flex items-center justify-between text-xs text-[#81766C]">
+        <div className="flex items-center justify-between font-body text-xs font-normal text-[#635B53]">
           <time dateTime={article.publishedAt}>{formattedDate}</time>
           <Link
             href={`/blog/${article.slug}`}
-            className="inline-flex items-center gap-1.5 font-medium text-[#292624] transition-colors duration-300 group-hover:text-[#B32526]"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#292624] transition-colors duration-300 group-hover:text-[#B32625]"
             aria-label={`Read article: ${article.title}`}
           >
             <span>Read Article</span>
-            <IconArrowUpRight
-              size={15}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
           </Link>
         </div>
       </div>

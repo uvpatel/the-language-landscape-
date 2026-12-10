@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { IconArrowUpRight } from "@tabler/icons-react";
 
 import { faqGroups } from "@/data/say-bonjur/data";
 import FAQCategoryNavigation from "./faq-category-navigation";
@@ -34,19 +33,19 @@ export default function FAQSection() {
     <section
       id="faqs"
       aria-label="Frequently Asked Questions"
-      className="scroll-mt-24 bg-[#F8F5EF] px-6 py-20 sm:px-10 sm:py-28 lg:px-16"
+      className="scroll-mt-24 bg-[#F8F5EF] px-5 py-16 sm:px-8 sm:py-24 md:px-10 lg:px-16 lg:py-28"
     >
       <div className="mx-auto max-w-[1440px]">
         {/* Editorial Header */}
-        <div className="mb-14 grid gap-6 border-b border-[#D9CFC2] pb-12 lg:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <div className="mb-12 grid gap-6 border-b border-[#D9CFC2] pb-10 lg:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16 lg:pb-12">
           <div>
-            <h2 className="font-[family-name:var(--font-heading)] text-4xl leading-[1.1] font-medium tracking-tight text-[#292624] sm:text-5xl lg:text-6xl">
+            <h2 className="font-heading text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#292624]">
               Curious? We&apos;ve got{" "}
-              <span className="text-[#B32526]">answers.</span>
+              <span className="text-[#000000]">answers.</span>
             </h2>
           </div>
 
-          <p className="max-w-lg text-[15px] leading-relaxed text-[#514A45] lg:justify-self-end sm:text-base">
+          <p className="max-w-lg font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8 lg:justify-self-end">
             A few things you might want to know before beginning your
             language journey. Can&apos;t find your answer? We&apos;re always
             happy to help.
@@ -54,21 +53,19 @@ export default function FAQSection() {
         </div>
 
         {/* Asymmetric 2-Column Main Layout */}
-        <div className="grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16 xl:grid-cols-[400px_1fr] xl:gap-20">
-          {/* Left Column: Category Navigation + Desktop Contact Card */}
+        <div className="grid gap-10 lg:grid-cols-[360px_1fr] lg:gap-14 xl:grid-cols-[400px_1fr] xl:gap-20">
+          {/* Left Column: Category Navigation */}
           <div className="flex flex-col gap-8">
             <div>
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#81766C]">
+              <span className="mb-3 block font-body text-xs font-normal uppercase tracking-[0.2em] text-[#635B53]">
                 Explore By Topic
-              </p>
+              </span>
               <FAQCategoryNavigation
                 categories={faqGroups}
                 selectedIndex={selectedCategoryIndex}
                 onSelectCategory={handleSelectCategory}
               />
             </div>
-
-           
           </div>
 
           {/* Right Column: Selected Category Accordion */}
@@ -83,26 +80,18 @@ export default function FAQSection() {
           </div>
         </div>
 
-        {/* Mobile Contact Support Card (placed cleanly below questions) */}
-    
-
         {/* Closing Editorial Detail */}
-        <div className="mt-16 border-t border-[#D9CFC2] pt-8 sm:mt-20">
+        <div className="mt-14 border-t border-[#D9CFC2] pt-8 sm:mt-20">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#81766C]">
-              The Language Landscapes — Inquiries & Guidance
+            <p className="font-body text-sm font-normal text-[#635B53]">
+              The Language Landscapes — Inquiries &amp; Guidance
             </p>
 
             <Link
               href="#inquiry"
-              className="group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#B32526] transition-colors hover:text-[#781E24]"
+              className="group inline-flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold text-[#000000] underline decoration-[#000000]/30 underline-offset-4 transition-colors hover:text-[#B32625] hover:decoration-[#B32625]"
             >
               <span>Have a different query? Contact our academic team</span>
-              <IconArrowUpRight
-                size={14}
-                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
             </Link>
           </div>
         </div>

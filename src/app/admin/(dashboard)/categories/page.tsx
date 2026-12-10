@@ -2,14 +2,6 @@
 
 
 import React, { useState, useEffect } from "react";
-import {
-  IconPlus,
-  IconEdit,
-  IconTrash,
-  IconAlertCircle,
-  IconCheck,
-  IconX,
-} from "@tabler/icons-react";
 
 interface CategoryItem {
   _id: string;
@@ -34,7 +26,7 @@ export default function AdminCategoriesPage() {
   const [formSlug, setFormSlug] = useState("");
   const [formSubtitle, setFormSubtitle] = useState("");
   const [formDescription, setFormDescription] = useState("");
-  const [formAccentColor, setFormAccentColor] = useState("#B32526");
+  const [formAccentColor, setFormAccentColor] = useState("#000000");
   const [submitting, setSubmitting] = useState(false);
 
   // Delete modal state
@@ -69,7 +61,7 @@ export default function AdminCategoriesPage() {
     setFormSlug("");
     setFormSubtitle("");
     setFormDescription("");
-    setFormAccentColor("#B32526");
+    setFormAccentColor("#000000");
     setError(null);
     setIsModalOpen(true);
   };
@@ -80,7 +72,7 @@ export default function AdminCategoriesPage() {
     setFormSlug(cat.slug);
     setFormSubtitle(cat.subtitle || "");
     setFormDescription(cat.description || "");
-    setFormAccentColor(cat.accentColor || "#B32526");
+    setFormAccentColor(cat.accentColor || "#000000");
     setError(null);
     setIsModalOpen(true);
   };
@@ -165,10 +157,10 @@ export default function AdminCategoriesPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[#E6E0D5] pb-6 sm:flex-row sm:items-end">
         <div>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#B32526]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#000000]">
             Taxonomy
           </span>
-          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight text-[#292624]">
+          <h1 className="mt-1 font-serif text-3xl font-normal tracking-tight text-[#292624]">
             Editorial Categories
           </h1>
           <p className="mt-1 text-sm text-[#81766C]">
@@ -179,9 +171,8 @@ export default function AdminCategoriesPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-sm bg-[#B32526] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F] transition-colors"
+          className="inline-flex items-center gap-2 rounded-sm bg-[#000000] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F] transition-colors"
         >
-          <IconPlus size={16} stroke={2} />
           <span>New Category</span>
         </button>
       </div>
@@ -190,14 +181,15 @@ export default function AdminCategoriesPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-start justify-between rounded-sm border border-[#B32526]/30 bg-[#B32526]/10 p-4 text-xs text-[#781E24]"
+          className="flex items-start justify-between rounded-sm border border-[#000000]/30 bg-[#000000]/10 p-4 text-xs text-[#781E24]"
         >
-          <div className="flex items-center gap-2">
-            <IconAlertCircle size={18} className="shrink-0 text-[#B32526]" />
-            <span>{error}</span>
-          </div>
-          <button onClick={() => setError(null)}>
-            <IconX size={16} />
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className="text-[11px] font-semibold uppercase tracking-[0.1em]"
+          >
+            Dismiss
           </button>
         </div>
       )}
@@ -207,12 +199,13 @@ export default function AdminCategoriesPage() {
           role="alert"
           className="flex items-start justify-between rounded-sm border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-800"
         >
-          <div className="flex items-center gap-2">
-            <IconCheck size={18} className="shrink-0 text-emerald-600" />
-            <span>{success}</span>
-          </div>
-          <button onClick={() => setSuccess(null)}>
-            <IconX size={16} />
+          <span>{success}</span>
+          <button
+            type="button"
+            onClick={() => setSuccess(null)}
+            className="text-[11px] font-semibold uppercase tracking-[0.1em]"
+          >
+            Dismiss
           </button>
         </div>
       )}
@@ -238,24 +231,24 @@ export default function AdminCategoriesPage() {
                   <div className="flex items-center gap-2.5">
                     <span
                       className="h-3.5 w-3.5 rounded-full border border-black/10 shrink-0"
-                      style={{ backgroundColor: cat.accentColor || "#B32526" }}
+                      style={{ backgroundColor: cat.accentColor || "#000000" }}
                     />
-                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#81766C]">
+                    <span className="text-[10px] font-body uppercase tracking-[0.14em] text-[#81766C]">
                       {cat.slug}
                     </span>
                   </div>
 
-                  <span className="rounded-xs bg-[#EFE9DF] px-2 py-0.5 text-[10px] font-semibold text-[#514A45]">
+                  <span className="rounded-sm bg-[#EFE9DF] px-2 py-0.5 text-[10px] font-semibold text-[#514A45]">
                     {cat.count || 0} {cat.count === 1 ? "article" : "articles"}
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-serif text-xl font-medium text-[#292624]">
+                <h3 className="mt-4 font-serif text-xl font-normal text-[#292624]">
                   {cat.title}
                 </h3>
 
                 {cat.subtitle && (
-                  <p className="mt-1 text-xs font-medium text-[#A58B64]">
+                  <p className="mt-1 text-xs font-normal text-[#A58B64]">
                     {cat.subtitle}
                   </p>
                 )}
@@ -271,18 +264,16 @@ export default function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={() => openEditModal(cat)}
-                  className="inline-flex items-center gap-1 rounded-sm border border-[#E6E0D5] bg-white px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#292624] hover:border-[#B32526] hover:text-[#B32526]"
+                  className="inline-flex items-center gap-1 rounded-sm border border-[#E6E0D5] bg-white px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#292624] hover:border-[#000000] hover:text-[#000000]"
                 >
-                  <IconEdit size={14} />
                   <span>Edit</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(cat)}
-                  className="inline-flex items-center gap-1 rounded-sm border border-transparent px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#B32526] hover:bg-[#B32526]/10"
+                  className="inline-flex items-center gap-1 rounded-sm border border-transparent px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#000000] hover:bg-[#000000]/10"
                 >
-                  <IconTrash size={14} />
                   <span>Delete</span>
                 </button>
               </div>
@@ -300,14 +291,15 @@ export default function AdminCategoriesPage() {
         >
           <div className="w-full max-w-lg rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-6 shadow-xl sm:p-8">
             <div className="flex items-center justify-between border-b border-[#E6E0D5] pb-4">
-              <h2 className="font-serif text-xl font-medium text-[#292624]">
+              <h2 className="font-serif text-xl font-normal text-[#292624]">
                 {editingCategory ? "Edit Category" : "Create New Category"}
               </h2>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-[#81766C] hover:text-[#292624]"
+                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766C] hover:text-[#292624]"
               >
-                <IconX size={20} />
+                Close
               </button>
             </div>
 
@@ -322,7 +314,7 @@ export default function AdminCategoriesPage() {
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="e.g. Learn French"
-                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#B32526]"
+                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -335,7 +327,7 @@ export default function AdminCategoriesPage() {
                   value={formSlug}
                   onChange={(e) => setFormSlug(e.target.value)}
                   placeholder="e.g. learn-french"
-                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#B32526]"
+                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -348,7 +340,7 @@ export default function AdminCategoriesPage() {
                   value={formSubtitle}
                   onChange={(e) => setFormSubtitle(e.target.value)}
                   placeholder="e.g. Grammar, Vocabulary & Fluency"
-                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#B32526]"
+                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -361,7 +353,7 @@ export default function AdminCategoriesPage() {
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Short thematic summary for readers..."
-                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#B32526]"
+                  className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-sm text-[#292624] outline-none focus:border-[#000000]"
                 />
               </div>
 
@@ -374,13 +366,13 @@ export default function AdminCategoriesPage() {
                     type="color"
                     value={formAccentColor}
                     onChange={(e) => setFormAccentColor(e.target.value)}
-                    className="h-9 w-12 cursor-pointer rounded-xs border border-[#D9CFC2] bg-white p-0.5"
+                    className="h-9 w-12 cursor-pointer rounded-sm border border-[#D9CFC2] bg-white p-0.5"
                   />
                   <input
                     type="text"
                     value={formAccentColor}
                     onChange={(e) => setFormAccentColor(e.target.value)}
-                    className="w-32 rounded-sm border border-[#D9CFC2] bg-white px-3 py-1.5 font-mono text-xs text-[#292624] uppercase outline-none focus:border-[#B32526]"
+                    className="w-32 rounded-sm border border-[#D9CFC2] bg-white px-3 py-1.5 font-body text-xs text-[#292624] uppercase outline-none focus:border-[#000000]"
                   />
                 </div>
               </div>
@@ -396,7 +388,7 @@ export default function AdminCategoriesPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-sm bg-[#B32526] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F] disabled:opacity-50"
+                  className="rounded-sm bg-[#000000] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F] disabled:opacity-50"
                 >
                   {submitting ? "Saving..." : editingCategory ? "Update" : "Create"}
                 </button>
@@ -414,8 +406,8 @@ export default function AdminCategoriesPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#292624]/50 p-4 backdrop-blur-xs"
         >
           <div className="w-full max-w-md rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-6 shadow-xl">
-            <h3 className="font-serif text-lg font-medium text-[#292624]">
-              Delete Category &ldquo;{deleteTarget.title}&rdquo;?
+            <h3 className="font-serif text-lg font-normal text-[#292624]">
+              Delete Category {deleteTarget.title}?
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-[#77736C]">
               This action cannot be undone. Categories with associated articles cannot be deleted.
@@ -433,7 +425,7 @@ export default function AdminCategoriesPage() {
                 type="button"
                 disabled={deleting}
                 onClick={handleDelete}
-                className="rounded-sm bg-[#B32526] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#92211F] disabled:opacity-50"
+                className="rounded-sm bg-[#000000] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#92211F] disabled:opacity-50"
               >
                 {deleting ? "Deleting..." : "Confirm Delete"}
               </button>

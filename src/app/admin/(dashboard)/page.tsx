@@ -1,14 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import {
-  IconArticle,
-  IconCheck,
-  IconFileText,
-  IconCategory,
-  IconPlus,
-  IconArrowUpRight,
-  IconClock,
-} from "@tabler/icons-react";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Blog } from "@/models/Blog";
 import { Category, ensureDefaultCategories } from "@/models/Category";
@@ -37,30 +28,18 @@ export default async function AdminDashboardPage() {
     {
       label: "Total Articles",
       value: totalBlogs,
-      icon: IconArticle,
-      color: "text-[#292624]",
-      bg: "bg-[#EFE9DF]",
     },
     {
       label: "Published",
       value: publishedBlogs,
-      icon: IconCheck,
-      color: "text-[#B32526]",
-      bg: "bg-[#B32526]/10",
     },
     {
       label: "Drafts",
       value: draftBlogs,
-      icon: IconFileText,
-      color: "text-[#A58B64]",
-      bg: "bg-[#A58B64]/10",
     },
     {
       label: "Categories",
       value: totalCategories,
-      icon: IconCategory,
-      color: "text-[#788477]",
-      bg: "bg-[#788477]/10",
     },
   ];
 
@@ -69,10 +48,10 @@ export default async function AdminDashboardPage() {
       {/* Welcome Banner */}
       <div className="flex flex-col justify-between gap-4 border-b border-[#E6E0D5] pb-8 sm:flex-row sm:items-end">
         <div>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#B32526]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#000000]">
             Editorial Hub
           </span>
-          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight text-[#292624] sm:text-4xl">
+          <h1 className="mt-1 font-serif text-3xl font-normal tracking-tight text-[#292624] sm:text-4xl">
             Welcome back, Editor.
           </h1>
           <p className="mt-2 text-sm text-[#81766C]">
@@ -82,112 +61,80 @@ export default async function AdminDashboardPage() {
 
         <Link
           href="/admin/blogs/create"
-          className="inline-flex items-center gap-2 rounded-sm bg-[#B32526] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#92211F]"
+          className="inline-flex items-center gap-2 rounded-sm bg-[#000000] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#92211F]"
         >
-          <IconPlus size={16} stroke={2} />
           <span>Write New Article</span>
         </Link>
       </div>
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-        {stats.map((stat) => {
-          const Icon = stat.icon;
-          return (
-            <div
-              key={stat.label}
-              className="rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-6 shadow-sm"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#81766C]">
-                  {stat.label}
-                </span>
-                <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-sm ${stat.bg} ${stat.color}`}
-                >
-                  <Icon size={18} stroke={1.8} />
-                </div>
-              </div>
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-6 shadow-sm"
+          >
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#81766C]">
+              {stat.label}
+            </span>
 
-              <div className="mt-4">
-                <span className="font-serif text-3xl font-medium text-[#292624] sm:text-4xl">
-                  {stat.value}
-                </span>
-              </div>
+            <div className="mt-4">
+              <span className="font-body text-3xl font-medium text-[#292624] sm:text-4xl">
+                {stat.value}
+              </span>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       {/* Quick Access Actions */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link
           href="/admin/blogs"
-          className="group flex items-center justify-between rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-5 transition-all hover:border-[#B32526] hover:shadow-sm"
+          className="group rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-5 transition-all hover:border-[#000000] hover:shadow-sm"
         >
-          <div>
-            <h2 className="font-serif text-lg font-medium text-[#292624] group-hover:text-[#B32526]">
-              All Blogs
-            </h2>
-            <p className="mt-1 text-xs text-[#81766C]">
-              Review, filter, edit and manage articles
-            </p>
-          </div>
-          <IconArrowUpRight
-            size={18}
-            className="text-[#81766C] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#B32526]"
-          />
+          <h2 className="font-serif text-lg font-normal text-[#292624] group-hover:text-[#000000]">
+            All Blogs
+          </h2>
+          <p className="mt-1 text-xs text-[#81766C]">
+            Review, filter, edit and manage articles
+          </p>
         </Link>
 
         <Link
           href="/admin/categories"
-          className="group flex items-center justify-between rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-5 transition-all hover:border-[#B32526] hover:shadow-sm"
+          className="group rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-5 transition-all hover:border-[#000000] hover:shadow-sm"
         >
-          <div>
-            <h2 className="font-serif text-lg font-medium text-[#292624] group-hover:text-[#B32526]">
-              Categories
-            </h2>
-            <p className="mt-1 text-xs text-[#81766C]">
-              Manage editorial topics and accent colors
-            </p>
-          </div>
-          <IconArrowUpRight
-            size={18}
-            className="text-[#81766C] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#B32526]"
-          />
+          <h2 className="font-serif text-lg font-normal text-[#292624] group-hover:text-[#000000]">
+            Categories
+          </h2>
+          <p className="mt-1 text-xs text-[#81766C]">
+            Manage editorial topics and accent colors
+          </p>
         </Link>
 
         <Link
           href="/admin/media"
-          className="group flex items-center justify-between rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-5 transition-all hover:border-[#B32526] hover:shadow-sm"
+          className="group rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-5 transition-all hover:border-[#000000] hover:shadow-sm"
         >
-          <div>
-            <h2 className="font-serif text-lg font-medium text-[#292624] group-hover:text-[#B32526]">
-              Media Library
-            </h2>
-            <p className="mt-1 text-xs text-[#81766C]">
-              Upload and manage Cloudinary imagery
-            </p>
-          </div>
-          <IconArrowUpRight
-            size={18}
-            className="text-[#81766C] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#B32526]"
-          />
+          <h2 className="font-serif text-lg font-normal text-[#292624] group-hover:text-[#000000]">
+            Media Library
+          </h2>
+          <p className="mt-1 text-xs text-[#81766C]">
+            Upload and manage Cloudinary imagery
+          </p>
         </Link>
       </div>
 
       {/* Recent Publishing Activity */}
       <div className="rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] shadow-sm">
         <div className="flex items-center justify-between border-b border-[#E6E0D5] px-6 py-4">
-          <div className="flex items-center gap-2">
-            <IconClock size={18} stroke={1.6} className="text-[#B32526]" />
-            <h2 className="font-serif text-lg font-medium text-[#292624]">
-              Recent Editorial Activity
-            </h2>
-          </div>
+          <h2 className="font-serif text-lg font-normal text-[#292624]">
+            Recent Editorial Activity
+          </h2>
           <Link
             href="/admin/blogs"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B32526] hover:underline"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#000000] hover:underline"
           >
             View all
           </Link>
@@ -198,7 +145,7 @@ export default async function AdminDashboardPage() {
             <p className="text-sm text-[#81766C]">No articles composed yet.</p>
             <Link
               href="/admin/blogs/create"
-              className="mt-4 inline-flex items-center gap-2 rounded-sm bg-[#B32526] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#92211F]"
+              className="mt-4 inline-flex items-center gap-2 rounded-sm bg-[#000000] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#92211F]"
             >
               Create your first article
             </Link>
@@ -213,9 +160,9 @@ export default async function AdminDashboardPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className={`inline-block rounded-xs px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] ${
+                      className={`inline-block rounded-sm px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] ${
                         blog.status === "published"
-                          ? "bg-[#B32526]/10 text-[#B32526]"
+                          ? "bg-[#000000]/10 text-[#000000]"
                           : "bg-[#A58B64]/15 text-[#78613D]"
                       }`}
                     >
@@ -226,7 +173,7 @@ export default async function AdminDashboardPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-1 font-serif text-base font-medium text-[#292624] truncate">
+                  <h3 className="mt-1 font-serif text-base font-normal text-[#292624] truncate">
                     {blog.title}
                   </h3>
                 </div>
@@ -239,7 +186,7 @@ export default async function AdminDashboardPage() {
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/admin/blogs/${blog._id}/edit`}
-                      className="rounded-sm border border-[#E6E0D5] bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#292624] hover:border-[#B32526] hover:text-[#B32526] transition-colors"
+                      className="rounded-sm border border-[#E6E0D5] bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#292624] hover:border-[#000000] hover:text-[#000000] transition-colors"
                     >
                       Edit
                     </Link>
@@ -247,10 +194,9 @@ export default async function AdminDashboardPage() {
                       <Link
                         href={`/blog/${blog.slug}`}
                         target="_blank"
-                        className="rounded-sm p-1.5 text-[#81766C] hover:text-[#292624]"
-                        title="View Public Article"
+                        className="rounded-sm border border-[#E6E0D5] bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#514A45] hover:border-[#292624] hover:text-[#292624] transition-colors"
                       >
-                        <IconArrowUpRight size={16} stroke={1.6} />
+                        View
                       </Link>
                     )}
                   </div>

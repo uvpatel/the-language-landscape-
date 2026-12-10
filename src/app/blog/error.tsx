@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { IconAlertTriangle, IconRefresh, IconArrowLeft } from "@tabler/icons-react";
 
 export default function BlogError({
   error,
@@ -18,11 +17,7 @@ export default function BlogError({
   return (
     <div className="flex min-h-[70vh] items-center justify-center bg-[#F8F5EF] px-6 py-24">
       <div className="max-w-md text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#B32526]/10 text-[#B32526]">
-          <IconAlertTriangle size={28} stroke={1.8} />
-        </div>
-
-        <h1 className="mt-6 font-serif text-3xl font-normal text-[#292624]">
+        <h1 className="font-serif text-3xl font-normal text-[#292624]">
           Unable to Load Stories
         </h1>
 
@@ -35,17 +30,15 @@ export default function BlogError({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex items-center gap-2 rounded-xs bg-[#B32526] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#781E24]"
+            className="inline-flex items-center gap-2 rounded-sm bg-[#000000] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#781E24]"
           >
-            <IconRefresh size={15} />
             <span>Try Again</span>
           </button>
 
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 rounded-xs border border-[#292624]/20 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#292624] transition-colors hover:border-[#B32526] hover:text-[#B32526]"
+            className="inline-flex items-center gap-2 rounded-sm border border-[#292624]/20 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#292624] transition-colors hover:border-[#000000] hover:text-[#000000]"
           >
-            <IconArrowLeft size={15} />
             <span>Blog Home</span>
           </Link>
         </div>

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { IconUpload, IconX, IconAlertCircle } from "@tabler/icons-react";
+import { AnimatedCheckIcon } from "@/components/ui/animated-icons";
 
 interface InlineImageModalProps {
   isOpen: boolean;
@@ -72,17 +72,21 @@ export function InlineImageModal({
     >
       <div className="w-full max-w-md rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-6 shadow-xl sm:p-8">
         <div className="flex items-center justify-between border-b border-[#E6E0D5] pb-4">
-          <h2 className="font-serif text-lg font-medium text-[#292624]">
+          <h2 className="font-serif text-lg font-normal text-[#292624]">
             Insert Inline Image
           </h2>
-          <button onClick={onClose} className="text-[#81766C] hover:text-[#292624]">
-            <IconX size={20} />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766C] hover:text-[#292624]"
+          >
+            Close
           </button>
         </div>
 
         {error && (
-          <div className="mt-4 flex items-center gap-2 text-xs text-[#B32526]">
-            <IconAlertCircle size={16} />
+          <div className="mt-4 text-xs text-[#000000]">
             <span>{error}</span>
           </div>
         )}
@@ -97,7 +101,7 @@ export function InlineImageModal({
               value={altText}
               onChange={(e) => setAltText(e.target.value)}
               placeholder="e.g. Map of French dialect regions"
-              className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+              className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#000000]"
             />
           </div>
 
@@ -111,14 +115,14 @@ export function InlineImageModal({
                   className="object-cover"
                 />
               </div>
-              <p className="text-[11px] text-emerald-700">
-                ✓ Image uploaded successfully to Cloudinary.
+              <p className="inline-flex items-center gap-1.5 text-[11px] text-emerald-700">
+                <AnimatedCheckIcon size={13} />
+                <span>Image uploaded successfully to Cloudinary.</span>
               </p>
             </div>
           ) : (
-            <label className="flex aspect-video w-full cursor-pointer flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#D9CFC2] bg-white p-6 text-center hover:border-[#B32526]">
-              <IconUpload size={28} stroke={1.5} className="text-[#B32526]" />
-              <span className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#292624]">
+            <label className="flex aspect-video w-full cursor-pointer flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#D9CFC2] bg-white p-6 text-center hover:border-[#B32625]">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#292624]">
                 {isUploading ? "Uploading..." : "Select Image to Upload"}
               </span>
               <span className="mt-1 text-[11px] text-[#81766C]">
@@ -147,7 +151,7 @@ export function InlineImageModal({
             type="button"
             disabled={!uploadedUrl}
             onClick={handleConfirm}
-            className="rounded-sm bg-[#B32526] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#92211F] disabled:opacity-40"
+            className="rounded-sm bg-[#000000] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#B32625] disabled:opacity-40"
           >
             Insert at Cursor
           </button>

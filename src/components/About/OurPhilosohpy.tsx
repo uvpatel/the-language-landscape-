@@ -26,20 +26,23 @@ export default function OurPhilosohpy() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[#EFE9DF] py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
+    <section
+      id="our-story"
+      className="relative scroll-mt-24 overflow-hidden bg-[#EFE9DF] py-16 sm:py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
           <Reveal>
-            <h2 className="font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl lg:text-6xl">
+            <h2 className="font-heading text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#292624]">
               Language goes
-              <span className="mt-1 block text-[#B32526]">
+              <span className="mt-1 block text-[#000000]">
                 beyond communication.
               </span>
             </h2>
           </Reveal>
 
           <Reveal delay={0.12}>
-            <p className="max-w-xl text-base leading-8 text-[#514A45] sm:text-lg">
+            <p className="max-w-xl font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8">
               Our programs embrace the full spectrum of language: spoken,
               written and audio-visual. We collaborate with educators, artists,
               researchers and communities to celebrate the richness of
@@ -49,15 +52,19 @@ export default function OurPhilosohpy() {
         </div>
 
         {/* Three book-inspired pages */}
-        <div className="mt-16 grid gap-6 md:grid-cols-3 md:gap-5 lg:gap-7">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {beliefs.map((item, i) => (
-            <Reveal key={item.no} delay={i * 0.12}>
+            <Reveal
+              key={item.no}
+              delay={i * 0.12}
+              className={i === beliefs.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}
+            >
               <motion.article
                 whileHover={
                   shouldReduceMotion ? undefined : { y: -8, rotateX: 1 }
                 }
                 transition={{ duration: 0.35, ease }}
-                className="group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[3px] border border-[#DED5C9] bg-[#F8F5EF] p-8 shadow-[2px_4px_12px_rgba(67,48,34,0.035),0_18px_35px_rgba(67,48,34,0.04)] transition-shadow duration-500 hover:shadow-[4px_16px_35px_rgba(67,48,34,0.10)] sm:p-9 lg:min-h-[340px] lg:p-10"
+                className="group relative flex h-full min-h-[250px] flex-col overflow-hidden rounded-sm border border-[#DED5C9] bg-[#F8F5EF] p-7 shadow-[2px_4px_12px_rgba(67,48,34,0.035),0_18px_35px_rgba(67,48,34,0.04)] transition-shadow duration-500 hover:shadow-[4px_16px_35px_rgba(67,48,34,0.10)] sm:p-8 lg:min-h-[320px] lg:p-10"
                 style={{ transformPerspective: 1000 }}
               >
                 {/* Book spine */}
@@ -68,37 +75,37 @@ export default function OurPhilosohpy() {
 
                 {/* Page number */}
                 <div className="relative flex items-center justify-between">
-                  <span className="font-[family-name:var(--font-body)] text-xs font-semibold tracking-[0.22em] text-[#A58B64]">
+                  <span className="font-body text-xs font-semibold tracking-[0.22em] text-[#7A6340]">
                     {item.no}
                   </span>
 
-                  <span className="h-px w-10 bg-[#D9C6A5] transition-all duration-500 group-hover:w-16 group-hover:bg-[#B32526]" />
+                  <span className="h-px w-10 bg-[#D9C6A5] transition-all duration-500 group-hover:w-16 group-hover:bg-[#B32625]" />
                 </div>
 
                 {/* Main content */}
-                <div className="relative mt-auto pt-16">
-                  <h3 className="font-[family-name:var(--font-heading)] text-[27px] font-medium leading-[1.2] tracking-[-0.035em] text-[#292624] sm:text-3xl">
+                <div className="relative mt-auto pt-12 sm:pt-16">
+                  <h3 className="font-heading text-2xl font-semibold leading-[1.2] tracking-[-0.03em] text-[#292624] sm:text-3xl">
                     {item.title}
                   </h3>
 
-                  <p className="mt-5 max-w-sm text-[15px] leading-8 text-[#6B6259]">
+                  <p className="mt-4 max-w-sm font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8">
                     {item.text}
                   </p>
                 </div>
 
                 {/* Bottom page detail */}
-                <div className="relative mt-9 flex items-center justify-between border-t border-[#E5DDD2] pt-5">
-                  <span className="font-[family-name:var(--font-body)] text-[9px] font-semibold uppercase tracking-[0.2em] text-[#A69A8B]">
+                <div className="relative mt-8 flex items-center justify-between border-t border-[#E5DDD2] pt-5">
+                  <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#635B53]">
                     The Language Landscapes
                   </span>
 
-                  <span className="font-[family-name:var(--font-heading)] text-sm text-[#B32526]">
+                  <span className="font-body text-sm font-normal text-[#000000]">
                     {item.no}
                   </span>
                 </div>
 
                 {/* Decorative page edge */}
-<div className="absolute bottom-0 right-0 h-8 w-8 border-l border-t border-[#D8CFC2] bg-[#E2D9CD] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="absolute bottom-0 right-0 h-8 w-8 border-l border-t border-[#D8CFC2] bg-[#E2D9CD] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </motion.article>
             </Reveal>
           ))}
@@ -106,15 +113,15 @@ export default function OurPhilosohpy() {
 
         {/* Closing statement */}
         <Reveal delay={0.1}>
-          <div className="mt-20 border-t border-[#D9CFC2] pt-12 text-center lg:mt-24">
-            <p className="mx-auto max-w-3xl font-[family-name:var(--font-heading)] text-2xl leading-snug text-[#514A45] sm:text-3xl">
+          <div className="mt-16 border-t border-[#D9CFC2] pt-10 text-center sm:mt-20 sm:pt-12 lg:mt-24">
+            <blockquote className="mx-auto max-w-3xl font-body text-base font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8">
               In a world that is becoming both smaller and more fragmented,
               language is the thread that can stitch us back together.
-            </p>
+            </blockquote>
 
-            <p className="mt-8 font-[family-name:var(--font-heading)] text-xl text-[#292624] sm:text-2xl">
+            <p className="mt-5 font-body text-sm font-normal text-[#292624] sm:text-base">
               We don&apos;t just teach language.{" "}
-              <span className="text-[#B32526]">
+              <span className="font-semibold text-[#000000]">
                 We honour it. We live it. We pass it on.
               </span>
             </p>

@@ -5,7 +5,7 @@ export const CreateCategorySchema = z.object({
   slug: z.string().optional(),
   subtitle: z.string().max(150).optional().default(""),
   description: z.string().max(500).optional().default(""),
-  accentColor: z.string().regex(/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/, "Must be a valid hex color code").default("#B32526"),
+  accentColor: z.string().regex(/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/, "Must be a valid hex color code").default("#000000"),
 });
 
 export const UpdateCategorySchema = CreateCategorySchema.partial();

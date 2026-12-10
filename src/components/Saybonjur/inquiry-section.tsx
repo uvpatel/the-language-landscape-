@@ -5,24 +5,24 @@ export default function InquirySection() {
   return (
     <section
       id="inquiry"
-      className="scroll-mt-24 bg-[#EFE9DF] px-6 py-20 sm:px-10 sm:py-28 lg:px-16"
+      className="scroll-mt-24 bg-[#EFE9DF] px-5 py-16 sm:px-8 sm:py-24 md:px-10 lg:px-16 lg:py-28"
     >
-      <div className="mx-auto grid max-w-[1440px] items-start gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-        <div className="lg:sticky lg:top-32">
-          <h2 className="font-[family-name:var(--font-heading)] text-5xl leading-[1.05] tracking-tight text-[#292624] sm:text-6xl">
+      <div className="mx-auto grid max-w-[1440px] items-start gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28">
+          <h2 className="font-heading text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#292624]">
             Tell us what you&apos;re{" "}
-            <span className="text-[#B32526]">looking for.</span>
+            <span className="text-[#000000]">looking for.</span>
           </h2>
 
-          <p className="mt-7 max-w-md text-sm leading-8 text-[#514A45]">
+          <p className="mt-6 max-w-md font-body text-sm font-normal leading-7 text-[#514A45] sm:mt-7 sm:text-base sm:leading-8">
             Share a little about yourself and your learning goals. Our team
             will help you find the right way forward.
           </p>
 
-          <div className="mt-12 hidden border-l border-[#B32526]/40 pl-6 lg:block">
-            <p className="font-[family-name:var(--font-heading)] text-2xl text-[#781E24]">
+          <div className="mt-10 hidden border-l border-[#000000]/40 pl-6 lg:block">
+            <blockquote className="font-body text-base font-normal text-[#000000]">
               Every great journey begins with a first step.
-            </p>
+            </blockquote>
           </div>
         </div>
 

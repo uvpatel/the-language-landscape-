@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { IconLock, IconUser, IconArrowRight, IconAlertCircle } from "@tabler/icons-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -52,11 +51,11 @@ export default function AdminLoginPage() {
               alt="The Language Landscapes logo"
               width={42}
               height={42}
-              className="h-10 w-10 object-contain"
+              className="h-10 w-10 rounded-full object-contain"
             />
           </div>
 
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#B32526]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#000000]">
             Editorial Management
           </span>
           <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#292624]">
@@ -72,9 +71,8 @@ export default function AdminLoginPage() {
           {error && (
             <div
               role="alert"
-              className="mb-6 flex items-start gap-3 rounded-sm border border-[#B32526]/30 bg-[#B32526]/10 p-3.5 text-xs text-[#781E24]"
+              className="mb-6 rounded-sm border border-[#000000]/30 bg-[#000000]/10 p-3.5 text-xs text-[#781E24]"
             >
-              <IconAlertCircle size={18} className="mt-0.5 shrink-0 text-[#B32526]" />
               <p>{error}</p>
             </div>
           )}
@@ -87,21 +85,16 @@ export default function AdminLoginPage() {
               >
                 Username
               </label>
-              <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#81766C]">
-                  <IconUser size={17} stroke={1.5} />
-                </span>
-                <input
-                  id="username"
-                  type="text"
-                  required
-                  autoComplete="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
-                  className="w-full rounded-sm border border-[#D9CFC2] bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#292624] placeholder-[#A58B64]/50 outline-none transition-colors focus:border-[#B32526] focus:ring-1 focus:ring-[#B32526]"
-                />
-              </div>
+              <input
+                id="username"
+                type="text"
+                required
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="admin"
+                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3.5 py-2.5 text-sm text-[#292624] placeholder-[#A58B64]/50 outline-none transition-colors focus:border-[#000000] focus:ring-1 focus:ring-[#000000]"
+              />
             </div>
 
             <div>
@@ -111,34 +104,24 @@ export default function AdminLoginPage() {
               >
                 Password
               </label>
-              <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#81766C]">
-                  <IconLock size={17} stroke={1.5} />
-                </span>
-                <input
-                  id="password"
-                  type="password"
-                  required
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full rounded-sm border border-[#D9CFC2] bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#292624] placeholder-[#A58B64]/50 outline-none transition-colors focus:border-[#B32526] focus:ring-1 focus:ring-[#B32526]"
-                />
-              </div>
+              <input
+                id="password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3.5 py-2.5 text-sm text-[#292624] placeholder-[#A58B64]/50 outline-none transition-colors focus:border-[#000000] focus:ring-1 focus:ring-[#000000]"
+              />
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="group mt-2 flex w-full items-center justify-center gap-2 rounded-sm bg-[#B32526] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#92211F] disabled:opacity-50"
+              className="group mt-2 flex w-full items-center justify-center gap-2 rounded-sm bg-[#000000] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#92211F] disabled:opacity-50"
             >
               <span>{isLoading ? "Verifying Credentials..." : "Authenticate"}</span>
-              <IconArrowRight
-                size={16}
-                stroke={1.8}
-                className="transition-transform group-hover:translate-x-1"
-              />
             </button>
           </form>
         </div>

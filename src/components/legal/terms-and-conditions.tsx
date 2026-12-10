@@ -65,28 +65,28 @@ export function TermsAndConditions() {
         {/* Document Running Header & Identification */}
         <div className="mb-12 border-b border-[#292724]/10 pb-8 sm:mb-16">
           <div className="flex flex-wrap items-center justify-end gap-4">
-            <span className="text-xs uppercase tracking-[0.16em] text-[#81766C]">
+            <span className="text-xs uppercase tracking-[0.16em] text-[#635B53]">
               12 Binding Clauses
             </span>
           </div>
 
           <h2
             id="terms-heading"
-            className="mt-5 font-[family-name:var(--font-heading)] text-4xl font-medium tracking-tight text-[#292724] sm:text-5xl lg:text-6xl"
+            className="mt-5 font-heading text-3xl font-semibold tracking-tight text-[#292724] sm:text-5xl lg:text-6xl"
           >
-            Terms & Conditions
+            Terms &amp; Conditions
           </h2>
 
-          <p className="mt-3 text-base text-[#514A45] sm:text-lg">
+          <p className="mt-3 font-body text-sm font-normal text-[#514A45] sm:text-base">
             The agreement governing your use of The Language Landscapes services.
           </p>
 
           {/* Opening Statement */}
-          <div className="mt-8 border-l-2 border-[#8A2424] bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(41,39,36,0.02)] sm:p-7">
-            <p className="text-[15px] leading-relaxed text-[#292724] sm:text-base">
+          <div className="mt-8 border-l-2 border-[#000000] bg-[#FFFFFF] p-5 shadow-[0_2px_12px_rgba(41,39,36,0.02)] sm:p-7">
+            <p className="font-body text-sm font-normal leading-7 text-[#292724] sm:text-base">
               Welcome to The Language Landscapes Inc. (TLL). By accessing our
               website, enrolling in our courses or using our services, you agree
-              to comply with and be bound by the following Terms & Conditions. If
+              to comply with and be bound by the following Terms &amp; Conditions. If
               you do not agree, kindly refrain from using our services.
             </p>
           </div>
@@ -125,10 +125,10 @@ export function TermsAndConditions() {
                 >
                   {/* Chapter Meta Bar */}
                   <div className="mb-10 flex items-center justify-between border-b border-[#292724]/10 pb-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8A2424]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#000000]">
                       {group.tag}
                     </span>
-                    <span className="text-[11px] font-mono text-[#81766C]">
+                    <span className="text-[11px] font-body text-[#635B53]">
                       Part {groupIdx + 1} of {chapterGroups.length}
                     </span>
                   </div>
@@ -157,10 +157,10 @@ export function TermsAndConditions() {
                           >
                             {/* Animated Timeline Marker */}
                             <span
-                              className={`absolute -left-8 sm:-left-11 top-1 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border text-[10px] sm:text-[11px] font-mono font-semibold transition-all duration-300 ${
+                              className={`absolute -left-8 sm:-left-11 top-1 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border text-[10px] sm:text-[11px] font-body font-semibold transition-all duration-300 ${
                                 isActive
-                                  ? "border-[#8A2424] bg-[#8A2424] text-white shadow-xs scale-105"
-                                  : "border-[#292724]/20 bg-[#FFFFFF] text-[#81766C]"
+                                  ? "border-[#000000] bg-[#000000] text-white shadow-xs scale-105"
+                                  : "border-[#292724]/20 bg-[#FFFFFF] text-[#635B53]"
                               }`}
                               aria-hidden="true"
                             >
@@ -168,7 +168,7 @@ export function TermsAndConditions() {
                             </span>
 
                             {/* Clause Heading */}
-                            <h3 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight text-[#292724] sm:text-3xl">
+                            <h3 className="font-heading text-xl font-semibold tracking-tight text-[#292724] sm:text-2xl">
                               {clause.title}
                             </h3>
 
@@ -177,7 +177,7 @@ export function TermsAndConditions() {
                               {clause.paragraphs.map((p, pIdx) => (
                                 <p
                                   key={pIdx}
-                                  className="text-[15px] leading-8 text-[#514A45] sm:text-base"
+                                  className="font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base sm:leading-8"
                                 >
                                   {p}
                                 </p>
@@ -186,7 +186,7 @@ export function TermsAndConditions() {
 
                             {/* Sub-list if present */}
                             {clause.list && clause.list.length > 0 && (
-                              <ul className="mt-4 space-y-2.5 pl-5 text-[15px] leading-7 text-[#514A45]">
+                              <ul className="mt-4 space-y-2.5 pl-5 font-body text-sm font-normal leading-7 text-[#514A45] sm:text-base">
                                 {clause.list.map((item, itemIdx) => (
                                   <li key={itemIdx} className="list-disc pl-1">
                                     {item}

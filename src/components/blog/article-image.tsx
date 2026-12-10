@@ -21,7 +21,7 @@ export function ArticleImage({ src, alt, priority = true }: ArticleImageProps) {
         />
       </div>
       {alt && (
-        <figcaption className="mt-3.5 text-center font-sans text-xs tracking-wide text-[#81766C]">
+        <figcaption className="mt-3.5 text-center font-sans text-xs tracking-wide text-[#635B53]">
           {alt}
         </figcaption>
       )}

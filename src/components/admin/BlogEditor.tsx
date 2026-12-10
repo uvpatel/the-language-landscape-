@@ -4,16 +4,6 @@ import React, { useState, useEffect, useRef, useTransition } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  IconArrowLeft,
-  IconDeviceFloppy,
-  IconCheck,
-  IconPhoto,
-  IconEye,
-  IconAlertCircle,
-  IconX,
-  IconCategory,
-} from "@tabler/icons-react";
 import CoverImageUploader, { CoverImageData } from "./CoverImageUploader";
 import InlineImageModal from "./InlineImageModal";
 import { calculateReadingTime } from "@/lib/blog/utils";
@@ -273,12 +263,11 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
             href="/admin/blogs"
             className="flex items-center gap-1.5 rounded-sm border border-[#E6E0D5] bg-white px-3 py-1.5 text-xs font-medium uppercase tracking-[0.1em] text-[#514A45] hover:border-[#292624]"
           >
-            <IconArrowLeft size={16} />
             <span>Articles</span>
           </Link>
 
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B32526]">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#000000]">
               {isEditMode ? "Editing Post" : "Drafting Post"}
             </span>
             <div className="flex items-center gap-2">
@@ -287,7 +276,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                   status === "published" ? "bg-emerald-600" : "bg-[#A58B64]"
                 }`}
               />
-              <span className="text-xs font-mono uppercase text-[#81766C]">
+              <span className="text-xs font-body uppercase text-[#81766C]">
                 {status}
               </span>
               {lastSavedTime && (
@@ -310,9 +299,8 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
             <Link
               href={`/blog/${slug}`}
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[#E6E0D5] bg-white px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#292624] hover:border-[#B32526]"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[#E6E0D5] bg-white px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#292624] hover:border-[#B32625]"
             >
-              <IconEye size={16} />
               <span>Live Article</span>
             </Link>
           )}
@@ -323,7 +311,6 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
             onClick={() => handleSave("draft")}
             className="inline-flex items-center gap-1.5 rounded-sm border border-[#D9CFC2] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#514A45] hover:border-[#292624] disabled:opacity-40"
           >
-            <IconDeviceFloppy size={16} />
             <span>{isSaving ? "Saving..." : "Save Draft"}</span>
           </button>
 
@@ -331,9 +318,8 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
             type="button"
             disabled={isSaving}
             onClick={() => handleSave("published")}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[#B32526] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#000000] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#B32625] disabled:opacity-40"
           >
-            <IconCheck size={16} stroke={2} />
             <span>{status === "published" ? "Update Live" : "Publish"}</span>
           </button>
         </div>
@@ -343,14 +329,15 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
       {error && (
         <div
           role="alert"
-          className="flex items-start justify-between rounded-sm border border-[#B32526]/30 bg-[#B32526]/10 p-4 text-xs text-[#781E24]"
+          className="flex items-start justify-between rounded-sm border border-[#000000]/30 bg-[#000000]/10 p-4 text-xs text-[#000000]"
         >
-          <div className="flex items-center gap-2">
-            <IconAlertCircle size={18} className="shrink-0 text-[#B32526]" />
-            <span>{error}</span>
-          </div>
-          <button onClick={() => setError(null)}>
-            <IconX size={16} />
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className="text-[11px] font-semibold uppercase tracking-[0.1em]"
+          >
+            Dismiss
           </button>
         </div>
       )}
@@ -360,12 +347,13 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
           role="alert"
           className="flex items-start justify-between rounded-sm border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-800"
         >
-          <div className="flex items-center gap-2">
-            <IconCheck size={18} className="shrink-0 text-emerald-600" />
-            <span>{success}</span>
-          </div>
-          <button onClick={() => setSuccess(null)}>
-            <IconX size={16} />
+          <span>{success}</span>
+          <button
+            type="button"
+            onClick={() => setSuccess(null)}
+            className="text-[11px] font-semibold uppercase tracking-[0.1em]"
+          >
+            Dismiss
           </button>
         </div>
       )}
@@ -385,7 +373,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="e.g. The Nuances of French Subjunctive"
-              className="w-full rounded-sm border border-[#D9CFC2] bg-white px-4 py-3 font-serif text-2xl font-normal text-[#292624] placeholder-[#A58B64]/50 outline-none focus:border-[#B32526] sm:text-3xl"
+              className="w-full rounded-sm border border-[#D9CFC2] bg-white px-4 py-3 font-body text-2xl font-normal text-[#292624] placeholder-[#A58B64]/50 outline-none focus:border-[#000000] sm:text-3xl"
             />
           </div>
 
@@ -403,7 +391,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                 setHasUnsavedChanges(true);
               }}
               placeholder="A compelling, succinct 2-sentence summary that appears in blog listings and search engines..."
-              className="w-full rounded-sm border border-[#D9CFC2] bg-white p-3.5 text-sm leading-relaxed text-[#292624] placeholder-[#A58B64]/50 outline-none focus:border-[#B32526]"
+              className="w-full rounded-sm border border-[#D9CFC2] bg-white p-3.5 text-sm leading-relaxed text-[#292624] placeholder-[#A58B64]/50 outline-none focus:border-[#000000]"
             />
           </div>
 
@@ -418,13 +406,12 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                 <button
                   type="button"
                   onClick={() => setIsInlineModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#D9CFC2] bg-white px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[#292624] hover:border-[#B32526] hover:text-[#B32526]"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#D9CFC2] bg-white px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[#292624] hover:border-[#B32625] hover:text-[#B32625]"
                 >
-                  <IconPhoto size={15} />
                   <span>Insert Image</span>
                 </button>
 
-                <div className="text-[11px] font-mono text-[#81766C]">
+                <div className="text-[11px] font-body text-[#81766C]">
                   {wordCount} words · {charCount} chars · {readingTime}
                 </div>
               </div>
@@ -460,7 +447,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
 
           {/* Category & Tags Card */}
           <div className="space-y-4 rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-5 shadow-sm">
-            <h2 className="font-serif text-base font-medium text-[#292624]">
+            <h2 className="font-serif text-base font-normal text-[#292624]">
               Publishing Metadata
             </h2>
 
@@ -475,11 +462,10 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                 options={categories.map((c) => ({
                   value: c.title,
                   label: c.title,
-                  dotColor: c.accentColor || "#B32526",
+                  dotColor: c.accentColor || "#000000",
                   description: c.subtitle || undefined,
                 }))}
                 placeholder="Select an editorial category..."
-                icon={<IconCategory size={15} stroke={1.6} />}
                 size="md"
               />
             </div>
@@ -493,7 +479,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                 value={slug}
                 onChange={(e) => handleSlugChange(e.target.value)}
                 placeholder="the-nuances-of-french"
-                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 font-mono text-xs text-[#292624] outline-none focus:border-[#B32526]"
+                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 font-body text-xs text-[#292624] outline-none focus:border-[#000000]"
               />
               <span className="mt-1 block text-[10px] text-[#81766C]">
                 URL: /blog/{slug || "slug"}
@@ -512,7 +498,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                   setHasUnsavedChanges(true);
                 }}
                 placeholder="French, Grammar, DELF, Linguistics"
-                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#000000]"
               />
             </div>
 
@@ -528,7 +514,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                   setHasUnsavedChanges(true);
                 }}
                 placeholder="The Language Landscapes"
-                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+                className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#000000]"
               />
             </div>
           </div>
@@ -540,10 +526,10 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
               onClick={() => setShowSeo(!showSeo)}
               className="flex w-full items-center justify-between text-left"
             >
-              <h2 className="font-serif text-base font-medium text-[#292624]">
+              <h2 className="font-serif text-base font-normal text-[#292624]">
                 SEO & Open Graph
               </h2>
-              <span className="text-xs text-[#B32526]">
+              <span className="text-xs text-[#000000]">
                 {showSeo ? "Hide" : "Configure"}
               </span>
             </button>
@@ -562,7 +548,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                       setHasUnsavedChanges(true);
                     }}
                     placeholder={title || "SEO Title..."}
-                    className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+                    className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#000000]"
                   />
                 </div>
 
@@ -578,7 +564,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                       setHasUnsavedChanges(true);
                     }}
                     placeholder={excerpt || "Search description..."}
-                    className="w-full rounded-sm border border-[#D9CFC2] bg-white p-2.5 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+                    className="w-full rounded-sm border border-[#D9CFC2] bg-white p-2.5 text-xs text-[#292624] outline-none focus:border-[#000000]"
                   />
                 </div>
 
@@ -594,7 +580,7 @@ export function BlogEditor({ initialData, isEditMode = false }: BlogEditorProps)
                       setHasUnsavedChanges(true);
                     }}
                     placeholder="french lessons, online language school, tll blog"
-                    className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+                    className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#000000]"
                   />
                 </div>
               </div>

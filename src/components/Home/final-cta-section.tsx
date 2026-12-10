@@ -2,12 +2,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  IconArrowUpRight,
-  IconArrowDown,
-  IconMessageCircle,
-  IconWorld,
-} from "@tabler/icons-react";
 
 const languages = [
   { word: "Bonjour", position: "top-10 left-[8%]", rotate: "-rotate-12" },
@@ -42,7 +36,7 @@ export default function FinalCTASection() {
   return (
     <section
       id="start-journey"
-      className="relative overflow-hidden bg-[#781E24] px-5 py-28 text-[#F8F5EF] sm:px-8 lg:px-16 lg:py-36"
+      className="relative overflow-hidden bg-[#040708] px-5 py-28 text-[#FFFFFF] sm:px-8 lg:px-16 lg:py-36"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full border border-white/[0.07]" />
@@ -62,7 +56,7 @@ export default function FinalCTASection() {
         whileInView={shouldReduceMotion ? undefined : { opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease }}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B32526]/20 blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B32625]/20 blur-[120px]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -105,7 +99,7 @@ export default function FinalCTASection() {
                   },
                   rotate: { duration: 0.8, ease },
                 }}
-                className={`absolute ${item.position} ${item.rotate} font-[family-name:var(--font-heading)] text-2xl text-[#D9C6A5]`}
+                className={`absolute ${item.position} ${item.rotate} font-body text-2xl text-[#FFFFFF]/35`}
               >
                 {item.word}.
               </motion.span>
@@ -118,28 +112,6 @@ export default function FinalCTASection() {
             whileInView={shouldReduceMotion ? undefined : "visible"}
             viewport={{ once: true, amount: 0.3 }}
           >
-            {/* World icon */}
-            <motion.div
-              variants={revealUp}
-              className="mb-8 flex justify-center"
-            >
-              <motion.div
-                animate={
-                  shouldReduceMotion
-                    ? undefined
-                    : { rotate: [0, 8, 0, -8, 0] }
-                }
-                transition={{
-                  duration: 12,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 text-[#D9C6A5]"
-              >
-                <IconWorld size={27} stroke={1.3} />
-              </motion.div>
-            </motion.div>
-
             {/* Heading */}
             <motion.h2
               variants={revealUp}
@@ -147,7 +119,7 @@ export default function FinalCTASection() {
             >
               Every language
               <br />
-              <span className="text-[#D9C6A5]">
+              <span className="text-[#B32625]">
                 opens a new world.
               </span>
             </motion.h2>
@@ -155,7 +127,7 @@ export default function FinalCTASection() {
             {/* Description */}
             <motion.p
               variants={revealUp}
-              className="mx-auto mt-8 max-w-2xl text-base leading-8 text-[#F0E4DD]/80 sm:text-lg"
+              className="mx-auto mt-8 max-w-2xl text-base leading-8 text-[#FFFFFF]/80 sm:text-lg"
             >
               Whether you are taking your first step, preparing for an
               examination or exploring a new culture, your language journey
@@ -184,13 +156,9 @@ export default function FinalCTASection() {
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               transition={{ duration: 0.3, ease }}
-              className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#F8F5EF] px-8 py-4 text-sm font-semibold text-[#781E24] transition-colors duration-300 hover:bg-[#D9C6A5] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-3 rounded-sm bg-[#FFFFFF] px-8 py-4 text-sm font-semibold text-[#040708] transition-colors duration-300 hover:bg-[#B32625] hover:text-[#FFFFFF] sm:w-auto"
             >
               Let's Talk
-              <IconArrowUpRight
-                size={19}
-                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
             </motion.a>
 
             <motion.a
@@ -202,13 +170,9 @@ export default function FinalCTASection() {
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               transition={{ duration: 0.3, ease }}
-              className="group inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/30 px-8 py-4 text-sm font-semibold text-[#F8F5EF] transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-3 rounded-sm border border-white/30 px-8 py-4 text-sm font-semibold text-[#FFFFFF] transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
             >
               Explore programs
-              <IconArrowDown
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-y-1"
-              />
             </motion.a>
           </motion.div>
         </div>
@@ -226,19 +190,11 @@ export default function FinalCTASection() {
           className="mt-24 pt-8"
         >
           <div className="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
-            <div className="flex items-center gap-3">
-              <IconMessageCircle
-                size={20}
-                stroke={1.4}
-                className="text-[#D9C6A5]"
-              />
+            <p className="text-sm text-[#FFFFFF]/80">
+              One conversation can begin a new journey.
+            </p>
 
-              <p className="text-sm text-[#F0E4DD]/80">
-                One conversation can begin a new journey.
-              </p>
-            </div>
-
-            <p className="font-[family-name:var(--font-heading)] text-xl text-[#D9C6A5]">
+            <p className="font-body text-xl text-[#FFFFFF]">
               Step in curious. Step out multilingual.
             </p>
           </div>

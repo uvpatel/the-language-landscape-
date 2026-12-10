@@ -35,7 +35,7 @@ export default async function BlogPage() {
       {/* Section 01 — Blog Hero */}
      
       {/* Section 02 — Featured Article */}
-      <FeaturedArticleSection article={featuredArticle} />
+      <FeaturedArticleSection article={featuredArticle} headingAs="h1" />
 
       {/* Section 03 — Blog Categories */}
       <BlogCategoriesSection counts={categoryCounts} />

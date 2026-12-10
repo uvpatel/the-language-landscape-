@@ -4,20 +4,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  IconPlus,
-  IconSearch,
-  IconEdit,
-  IconTrash,
-  IconArrowUpRight,
-  IconAlertCircle,
-  IconCheck,
-  IconChevronLeft,
-  IconChevronRight,
-  IconX,
-  IconFilter,
-  IconCategory,
-} from "@tabler/icons-react";
 import { formatEditorialDate } from "@/lib/blog/utils";
 import { AdminSelect, AdminSelectOption } from "@/components/admin/AdminSelect";
 
@@ -177,7 +163,7 @@ export default function AdminBlogsPage() {
     ...categories.map((c) => ({
       value: c.title,
       label: c.title,
-      dotColor: c.accentColor || "#B32526",
+      dotColor: c.accentColor || "#000000",
     })),
   ];
 
@@ -186,10 +172,10 @@ export default function AdminBlogsPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[#E6E0D5] pb-6 sm:flex-row sm:items-end">
         <div>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#B32526]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#000000]">
             Articles Catalog
           </span>
-          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight text-[#292624]">
+          <h1 className="mt-1 font-serif text-3xl font-normal tracking-tight text-[#292624]">
             Manage Blog Posts
           </h1>
           <p className="mt-1 text-sm text-[#81766C]">
@@ -199,9 +185,8 @@ export default function AdminBlogsPage() {
 
         <Link
           href="/admin/blogs/create"
-          className="inline-flex items-center gap-2 rounded-sm bg-[#B32526] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F] transition-colors"
+          className="inline-flex items-center gap-2 rounded-sm bg-[#000000] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F] transition-colors"
         >
-          <IconPlus size={16} stroke={2} />
           <span>Compose New Article</span>
         </Link>
       </div>
@@ -210,14 +195,15 @@ export default function AdminBlogsPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-start justify-between rounded-sm border border-[#B32526]/30 bg-[#B32526]/10 p-4 text-xs text-[#781E24]"
+          className="flex items-start justify-between rounded-sm border border-[#000000]/30 bg-[#000000]/10 p-4 text-xs text-[#781E24]"
         >
-          <div className="flex items-center gap-2">
-            <IconAlertCircle size={18} className="shrink-0 text-[#B32526]" />
-            <span>{error}</span>
-          </div>
-          <button onClick={() => setError(null)}>
-            <IconX size={16} />
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className="text-[11px] font-semibold uppercase tracking-[0.1em]"
+          >
+            Dismiss
           </button>
         </div>
       )}
@@ -227,12 +213,13 @@ export default function AdminBlogsPage() {
           role="alert"
           className="flex items-start justify-between rounded-sm border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-800"
         >
-          <div className="flex items-center gap-2">
-            <IconCheck size={18} className="shrink-0 text-emerald-600" />
-            <span>{success}</span>
-          </div>
-          <button onClick={() => setSuccess(null)}>
-            <IconX size={16} />
+          <span>{success}</span>
+          <button
+            type="button"
+            onClick={() => setSuccess(null)}
+            className="text-[11px] font-semibold uppercase tracking-[0.1em]"
+          >
+            Dismiss
           </button>
         </div>
       )}
@@ -240,10 +227,7 @@ export default function AdminBlogsPage() {
       {/* Search & Filter Bar */}
       <div className="grid grid-cols-1 gap-3 rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-4 sm:grid-cols-12 sm:items-center">
         {/* Search */}
-        <div className="relative sm:col-span-6">
-          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[#81766C]">
-            <IconSearch size={16} stroke={1.6} />
-          </span>
+        <div className="sm:col-span-6">
           <input
             type="text"
             value={searchTerm}
@@ -252,7 +236,7 @@ export default function AdminBlogsPage() {
               setPage(1);
             }}
             placeholder="Search by title, excerpt or tag..."
-            className="w-full rounded-sm border border-[#D9CFC2] bg-white py-2 pl-9 pr-3 text-xs text-[#292624] outline-none focus:border-[#B32526]"
+            className="w-full rounded-sm border border-[#D9CFC2] bg-white px-3 py-2 text-xs text-[#292624] outline-none focus:border-[#000000]"
           />
         </div>
 
@@ -267,7 +251,6 @@ export default function AdminBlogsPage() {
             options={statusOptions}
             placeholder="All Statuses"
             size="sm"
-            icon={<IconFilter size={14} stroke={1.6} />}
           />
         </div>
 
@@ -282,7 +265,6 @@ export default function AdminBlogsPage() {
             options={categoryOptions}
             placeholder="All Categories"
             size="sm"
-            icon={<IconCategory size={14} stroke={1.6} />}
           />
         </div>
       </div>
@@ -300,9 +282,8 @@ export default function AdminBlogsPage() {
             </p>
             <Link
               href="/admin/blogs/create"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[#B32526] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F]"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[#000000] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#92211F]"
             >
-              <IconPlus size={15} />
               <span>Compose Article</span>
             </Link>
           </div>
@@ -315,7 +296,7 @@ export default function AdminBlogsPage() {
               >
                 {/* Left: Thumbnail & Info */}
                 <div className="flex items-start gap-4 min-w-0 flex-1">
-                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xs border border-[#E6E0D5] bg-[#EFE9DF]">
+                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-sm border border-[#E6E0D5] bg-[#EFE9DF]">
                     {blog.coverImage?.url ? (
                       <Image
                         src={blog.coverImage.url}
@@ -333,9 +314,9 @@ export default function AdminBlogsPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`inline-block rounded-xs px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] ${
+                        className={`inline-block rounded-sm px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] ${
                           blog.status === "published"
-                            ? "bg-[#B32526]/10 text-[#B32526]"
+                            ? "bg-[#000000]/10 text-[#000000]"
                             : "bg-[#A58B64]/15 text-[#78613D]"
                         }`}
                       >
@@ -346,7 +327,7 @@ export default function AdminBlogsPage() {
                       </span>
                     </div>
 
-                    <h2 className="mt-1 font-serif text-lg font-medium text-[#292624] truncate">
+                    <h2 className="mt-1 font-serif text-lg font-normal text-[#292624] truncate">
                       {blog.title}
                     </h2>
 
@@ -374,9 +355,8 @@ export default function AdminBlogsPage() {
 
                   <Link
                     href={`/admin/blogs/${blog._id}/edit`}
-                    className="inline-flex items-center gap-1 rounded-sm border border-[#E6E0D5] bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#292624] hover:border-[#B32526] hover:text-[#B32526] transition-colors"
+                    className="inline-flex items-center gap-1 rounded-sm border border-[#E6E0D5] bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#292624] hover:border-[#000000] hover:text-[#000000] transition-colors"
                   >
-                    <IconEdit size={14} />
                     <span>Edit</span>
                   </Link>
 
@@ -384,20 +364,18 @@ export default function AdminBlogsPage() {
                     <Link
                       href={`/blog/${blog.slug}`}
                       target="_blank"
-                      className="rounded-sm border border-[#E6E0D5] bg-white p-1.5 text-[#514A45] hover:text-[#292624]"
-                      title="View Live Article"
+                      className="rounded-sm border border-[#E6E0D5] bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#514A45] hover:border-[#292624] hover:text-[#292624]"
                     >
-                      <IconArrowUpRight size={16} stroke={1.6} />
+                      View
                     </Link>
                   )}
 
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(blog)}
-                    className="rounded-sm p-1.5 text-[#81766C] hover:bg-[#B32526]/10 hover:text-[#B32526] transition-colors"
-                    title="Delete Article"
+                    className="rounded-sm border border-transparent px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#81766C] hover:bg-[#000000]/10 hover:text-[#000000] transition-colors"
                   >
-                    <IconTrash size={16} stroke={1.6} />
+                    Delete
                   </button>
                 </div>
               </div>
@@ -419,7 +397,6 @@ export default function AdminBlogsPage() {
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 className="flex items-center gap-1 rounded-sm border border-[#E6E0D5] bg-white px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-[#292624] disabled:opacity-40"
               >
-                <IconChevronLeft size={16} />
                 <span>Prev</span>
               </button>
 
@@ -430,7 +407,6 @@ export default function AdminBlogsPage() {
                 className="flex items-center gap-1 rounded-sm border border-[#E6E0D5] bg-white px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-[#292624] disabled:opacity-40"
               >
                 <span>Next</span>
-                <IconChevronRight size={16} />
               </button>
             </div>
           </div>
@@ -445,8 +421,8 @@ export default function AdminBlogsPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#292624]/50 p-4 backdrop-blur-xs"
         >
           <div className="w-full max-w-md rounded-sm border border-[#E6E0D5] bg-[#FBFAF6] p-6 shadow-xl">
-            <h3 className="font-serif text-lg font-medium text-[#292624]">
-              Delete Article &ldquo;{deleteTarget.title}&rdquo;?
+            <h3 className="font-serif text-lg font-normal text-[#292624]">
+              Delete Article {deleteTarget.title}?
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-[#77736C]">
               This action permanently deletes this article from MongoDB. If published, it will no longer be visible to readers.
@@ -464,7 +440,7 @@ export default function AdminBlogsPage() {
                 type="button"
                 disabled={isDeleting}
                 onClick={handleDelete}
-                className="rounded-sm bg-[#B32526] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#92211F] disabled:opacity-50"
+                className="rounded-sm bg-[#000000] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#92211F] disabled:opacity-50"
               >
                 {isDeleting ? "Deleting..." : "Confirm Delete"}
               </button>

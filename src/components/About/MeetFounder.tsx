@@ -9,9 +9,9 @@ export default function MeetFounder() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#EFE9DF] py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <div className="grid items-center gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <section className="overflow-hidden bg-[#EFE9DF] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           {/* Portrait */}
           <Reveal>
             <div className="relative mx-auto w-full max-w-[420px]">
@@ -22,10 +22,10 @@ export default function MeetFounder() {
                 }
                 viewport={{ once: true }}
                 transition={{ duration: 1.2, delay: 0.3, ease }}
-                className="absolute -left-8 -top-8 h-36 w-36 rounded-full border border-[#B32526]/20"
+                className="pointer-events-none absolute -left-6 -top-6 h-32 w-32 rounded-full border border-[#000000]/20 sm:-left-8 sm:-top-8 sm:h-36 sm:w-36"
               />
 
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[50%] rounded-b-2xl bg-[#E4DDD3]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[50%] rounded-b-sm bg-[#E4DDD3]">
                 {/* Replace with the approved founder photo */}
                 <Image
                   src="/banasarithakkar.png"
@@ -39,12 +39,12 @@ export default function MeetFounder() {
               <motion.div
                 whileHover={shouldReduceMotion ? undefined : { y: -5 }}
                 transition={{ duration: 0.3, ease }}
-                className="absolute -bottom-5 -right-2 rounded-xl border border-[#E4DDD3] bg-[#F8F5EF] px-5 py-4 shadow-lg shadow-[#292624]/5 sm:-right-6"
+                className="absolute bottom-3 right-3 rounded-sm border border-[#E4DDD3] bg-[#F8F5EF] px-4 py-3 shadow-lg shadow-[#292624]/5 sm:-bottom-5 sm:-right-6 sm:px-5 sm:py-4"
               >
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#81766C]">
+                <span className="block font-body text-xs font-normal uppercase tracking-[0.16em] text-[#635B53]">
                   The vision behind TLL
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-heading)] text-xl text-[#B32526]">
+                </span>
+                <p className="mt-1 font-body text-sm font-normal text-[#000000] sm:text-base">
                   One language at a time.
                 </p>
               </motion.div>
@@ -54,20 +54,20 @@ export default function MeetFounder() {
           {/* Copy */}
           <div>
             <Reveal>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B32526]">
+              <span className="block font-body text-xs font-semibold uppercase tracking-[0.22em] text-[#000000]">
                 The mind behind the vision
-              </p>
+              </span>
 
-              <h2 className="mt-4 font-[family-name:var(--font-heading)] text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-[#292624] sm:text-5xl">
+              <h2 className="mt-4 font-heading text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#292624]">
                 Bansari Thakkar
               </h2>
 
-              <p className="mt-3 font-[family-name:var(--font-heading)] text-xl text-[#B32526]">
+              <p className="mt-3 font-body text-sm font-normal text-[#000000] sm:text-base">
                 Linguist | Cultural Explorer | Eternal Go-Getter
               </p>
             </Reveal>
 
-            <div className="mt-8 space-y-5 text-base leading-8 text-[#514A45]">
+            <div className="mt-6 max-w-[62ch] space-y-4 font-body text-sm font-normal leading-7 text-[#514A45] sm:mt-8 sm:space-y-5 sm:text-base sm:leading-8">
               <Reveal delay={0.08}>
                 <p>
                   Known for her intellectual depth and gentle presence, she is
@@ -110,10 +110,10 @@ export default function MeetFounder() {
             </div>
 
             <Reveal delay={0.34}>
-              <p className="mt-9 border-l-2 border-[#B32526] pl-6 font-[family-name:var(--font-heading)] text-xl leading-snug text-[#292624] sm:text-2xl">
+              <blockquote className="mt-8 border-l-2 border-[#000000] pl-5 font-body text-sm font-normal leading-7 text-[#292624] sm:mt-9 sm:pl-6 sm:text-base sm:leading-8">
                 At the core of it all, she is here to make a difference - one
                 language, one idea, and one meaningful connection at a time.
-              </p>
+              </blockquote>
             </Reveal>
           </div>
         </div>

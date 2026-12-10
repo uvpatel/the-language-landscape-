@@ -7,16 +7,16 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 const playfair = Playfair_Display({
-  variable: "--font-heading",
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
 const manrope = Manrope({
-  variable: "--font-body",
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
@@ -29,6 +29,14 @@ export const metadata: Metadata = {
   description:
     "Discover languages, explore cultures and find your voice with The Language Landscapes. Explore French courses, TEF, TCF, DELF preparation and multilingual learning.",
   applicationName: "The Language Landscapes",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
   keywords: [
     "The Language Landscapes",
     "French language courses",
@@ -62,6 +70,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#F8F5EF",
   colorScheme: "light",
 };
@@ -76,7 +85,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${manrope.variable}`}
     >
-      <body className="min-h-screen bg-[#F8F5EF] text-[#292624] antialiased">
+      <body className="min-h-dvh bg-[#F8F5EF] font-body text-sm font-normal text-[#292624] antialiased sm:text-base">
         <Suspense fallback={null}>
           <Navbar />
         </Suspense>

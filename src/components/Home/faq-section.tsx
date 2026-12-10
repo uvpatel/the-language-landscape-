@@ -3,11 +3,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  IconArrowUpRight,
-  IconChevronDown,
-  IconMessageCircleQuestion,
-} from "@tabler/icons-react";
+import { AnimatedPlusMinusIcon } from "@/components/ui/animated-icons";
 
 const faqCategories = [
   {
@@ -148,7 +144,7 @@ export default function FAQSection() {
           <div>
             <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-5xl leading-[1.05] text-[#292624] sm:text-6xl lg:text-7xl">
               Questions are the
-              <span className="text-[#B32526]"> beginning.</span>
+              <span className="text-[#000000]"> beginning.</span>
             </h2>
           </div>
 
@@ -163,7 +159,7 @@ export default function FAQSection() {
         <div className="grid gap-12 lg:grid-cols-[280px_1fr] lg:gap-20">
           {/* Category navigation */}
           <aside>
-            <span className="mb-5 block text-xs font-semibold uppercase tracking-[0.18em] text-[#81766C]">
+            <span className="mb-5 block text-xs font-semibold uppercase tracking-[0.18em] text-[#635B53]">
               Explore by topic
             </span>
 
@@ -178,16 +174,16 @@ export default function FAQSection() {
                       setActiveCategory(category.id);
                       setOpenQuestion(null);
                     }}
-                    className={`flex shrink-0 items-center justify-between gap-5 rounded-full px-5 py-3 text-sm transition-all duration-300 lg:w-full lg:rounded-xl lg:px-4 ${
+                    className={`flex shrink-0 items-center justify-between gap-5 rounded-sm px-5 py-3 text-sm transition-all duration-300 lg:w-full lg:px-4 ${
                       active
-                        ? "bg-[#781E24] text-[#F8F5EF]"
+                        ? "bg-[#040708] text-[#FFFFFF]"
                         : "bg-[#EFE9DF] text-[#514A45] hover:bg-[#E5D7C5]"
                     }`}
                   >
                     <span>{category.label}</span>
                     <span
                       className={`text-xs ${
-                        active ? "text-[#D9C6A5]" : "text-[#A58B64]"
+                        active ? "text-[#B32625]" : "text-[#7A6340]"
                       }`}
                     >
                       0{index + 1}
@@ -197,25 +193,19 @@ export default function FAQSection() {
               })}
             </div>
 
-            <div className="mt-10 hidden rounded-2xl border border-[#292624]/10 p-6 lg:block">
-              <IconMessageCircleQuestion
-                size={28}
-                stroke={1.3}
-                className="mb-5 text-[#B32526]"
-              />
+            <div className="mt-10 hidden rounded-sm border border-[#292624]/10 p-6 lg:block">
               <h3 className="font-[family-name:var(--font-heading)] text-2xl text-[#292624]">
                 Still curious?
               </h3>
-              <p className="mt-3 text-sm leading-7 text-[#81766C]">
+              <p className="mt-3 text-sm leading-7 text-[#635B53]">
                 Every learning journey is different. Talk to TLL about your
                 questions.
               </p>
               <a
                 href="#contact"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#B32526]"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#000000]"
               >
                 Contact us
-                <IconArrowUpRight size={17} />
               </a>
             </div>
           </aside>
@@ -226,7 +216,7 @@ export default function FAQSection() {
               <h3 className="font-[family-name:var(--font-heading)] text-3xl text-[#292624] sm:text-4xl">
                 {selectedCategory?.label}
               </h3>
-              <span className="text-xs tracking-widest text-[#A58B64]">
+              <span className="text-xs tracking-widest text-[#7A6340]">
                 {String(selectedCategory?.questions.length ?? 0).padStart(
                   2,
                   "0"
@@ -250,28 +240,28 @@ export default function FAQSection() {
                       onClick={() =>
                         setOpenQuestion(isOpen ? null : item.question)
                       }
-                      className="flex w-full items-center gap-5 py-6 text-left sm:py-7"
+                      className="group flex w-full items-center gap-5 py-6 text-left sm:py-7"
                     >
-                      <span className="font-[family-name:var(--font-heading)] text-lg text-[#B32526]">
+                      <span className="font-body text-lg text-[#000000]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
                       <span
-                        className={`flex-1 font-[family-name:var(--font-heading)] text-xl leading-snug transition-colors sm:text-2xl ${
-                          isOpen ? "text-[#B32526]" : "text-[#292624]"
+                        className={`flex-1 font-body text-xl leading-snug transition-colors sm:text-2xl ${
+                          isOpen ? "text-[#000000]" : "text-[#292624]"
                         }`}
                       >
                         {item.question}
                       </span>
 
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] group-active:scale-95 ${
                           isOpen
-                            ? "rotate-180 bg-[#B32526] text-white"
-                            : "bg-[#EFE9DF] text-[#781E24]"
+                            ? "bg-[#B32625] text-white"
+                            : "bg-[#EFE9DF] text-[#000000]"
                         }`}
                       >
-                        <IconChevronDown size={18} stroke={1.7} />
+                        <AnimatedPlusMinusIcon isOpen={isOpen} size={15} />
                       </span>
                     </button>
 
@@ -287,7 +277,7 @@ export default function FAQSection() {
                           }}
                           className="overflow-hidden"
                         >
-                          <p className="max-w-2xl pb-7 pl-10 pr-10 text-sm leading-8 text-[#81766C] sm:pl-12">
+                          <p className="max-w-2xl pb-7 pl-10 pr-10 text-sm leading-8 text-[#635B53] sm:pl-12">
                             {item.answer}
                           </p>
                         </motion.div>
@@ -301,10 +291,10 @@ export default function FAQSection() {
         </div>
 
         {/* Contact panel */}
-        <div className="mt-20 overflow-hidden rounded-[2rem] bg-[#781E24] p-8 text-[#F8F5EF] sm:p-12 lg:p-14">
+        <div className="mt-20 overflow-hidden rounded-sm bg-[#040708] p-8 text-[#FFFFFF] sm:p-12 lg:p-14">
           <div className="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-center">
             <div>
-              <span className="mb-4 block text-xs uppercase tracking-[0.2em] text-[#D9C6A5]">
+              <span className="mb-4 block text-xs uppercase tracking-[0.2em] text-[#B32625]">
                 Your question matters
               </span>
 
@@ -312,7 +302,7 @@ export default function FAQSection() {
                 Didn't find what you were looking for?
               </h3>
 
-              <p className="mt-4 max-w-xl text-sm leading-7 text-[#F0E4DD]/75">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-[#FFFFFF]/75">
                 Reach out to The Language Landscapes. Let's talk about your
                 questions and the language journey you have in mind.
               </p>
@@ -320,13 +310,9 @@ export default function FAQSection() {
 
             <a
               href="#contact"
-              className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#F8F5EF] px-6 py-3.5 text-sm font-semibold text-[#781E24] transition-colors hover:bg-[#D9C6A5]"
+              className="group inline-flex w-fit items-center gap-3 rounded-sm bg-[#FFFFFF] px-6 py-3.5 text-sm font-semibold text-[#040708] transition-colors hover:bg-[#B32625] hover:text-[#FFFFFF]"
             >
               Ask us anything
-              <IconArrowUpRight
-                size={18}
-                className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
             </a>
           </div>
         </div>

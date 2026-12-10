@@ -2,16 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  IconMenu2,
-  IconPlus,
-  IconExternalLink,
-  IconArticle,
-  IconCategory,
-  IconPhoto,
-  IconChevronDown,
-} from "@tabler/icons-react";
 import { AdminDropdownMenu, AdminDropdownMenuItem } from "./AdminDropdownMenu";
+import { AnimatedChevronIcon } from "@/components/ui/animated-icons";
 
 interface AdminHeaderProps {
   onToggleMobileSidebar: () => void;
@@ -26,26 +18,22 @@ export function AdminHeader({
     {
       label: "New Article",
       href: "/admin/blogs/create",
-      icon: <IconArticle size={16} stroke={1.6} />,
       description: "Compose a new editorial blog post",
       badge: "Draft",
     },
     {
       label: "New Category",
       href: "/admin/categories",
-      icon: <IconCategory size={16} stroke={1.6} />,
       description: "Manage and create editorial taxonomies",
     },
     {
       label: "Upload Media",
       href: "/admin/media",
-      icon: <IconPhoto size={16} stroke={1.6} />,
       description: "Add image assets to Cloudinary library",
     },
     {
       label: "View Live Site",
       href: "/blog",
-      icon: <IconExternalLink size={16} stroke={1.5} />,
       description: "Open the public blog page in new tab",
       dividerBefore: true,
     },
@@ -58,13 +46,13 @@ export function AdminHeader({
           type="button"
           onClick={onToggleMobileSidebar}
           aria-label="Open navigation menu"
-          className="rounded-sm p-1.5 text-[#514A45] transition-colors hover:bg-[#EFE9DF] lg:hidden"
+          className="rounded-sm px-2.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#514A45] transition-colors hover:bg-[#EFE9DF] lg:hidden"
         >
-          <IconMenu2 size={22} stroke={1.6} />
+          Menu
         </button>
 
         {title && (
-          <h1 className="font-serif text-lg font-semibold tracking-tight text-[#292624] sm:text-xl">
+          <h1 className="font-serif text-lg font-normal tracking-tight text-[#292624] sm:text-xl">
             {title}
           </h1>
         )}
@@ -78,17 +66,15 @@ export function AdminHeader({
           className="hidden items-center gap-1.5 rounded-sm border border-[#E6E0D5] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#514A45] transition-colors hover:border-[#292624] sm:inline-flex"
         >
           <span>Live Site</span>
-          <IconExternalLink size={14} stroke={1.5} />
         </Link>
 
         {/* Quick Actions Dropdown Menu */}
         <AdminDropdownMenu
           align="right"
           trigger={
-            <div className="inline-flex items-center gap-1.5 rounded-sm bg-[#B32526] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#92211F]">
-              <IconPlus size={15} stroke={1.8} />
+            <div className="inline-flex items-center gap-1.5 rounded-sm bg-[#000000] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#B32625]">
               <span>Actions</span>
-              <IconChevronDown size={13} stroke={2} className="opacity-80" />
+              <AnimatedChevronIcon size={12} className="opacity-85" />
             </div>
           }
           items={quickActionItems}
